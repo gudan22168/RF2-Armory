@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.pistol",
+  "tooltip": "rf2.gun.pistol.desc",
+  "display": "rf2:pistol",
+  "data": "rf2:pistol",
+  "type": "pistol",
+  "sort": 1
+}

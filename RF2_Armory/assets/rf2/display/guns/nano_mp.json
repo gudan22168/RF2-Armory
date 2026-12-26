@@ -1,0 +1,71 @@
+{
+  "model": "rf2:gun/nano_mp",
+  "texture": "rf2:gun/nano_mp",
+  "hud": "rf2:gun/hud/nano_mp",
+  "slot": "rf2:gun/slot/nano_mp",
+  "animation": "rf2:nano_mp",
+  "use_default_animation": "pistol",
+  "state_machine": "tacz:default_state_machine",
+  "player_animator_3rd": "tacz:pistol_default.player_animation",
+  "iron_zoom": 1.18,
+  "model_fov": 60,
+  "zoom_model_fov": 50,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "ground": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "fixed": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "scale": 0.48,
+    "smoke_scale": 0.45,
+    "smoke_particle_count": 3
+  },
+  "sounds": {
+    "shoot": "rf2:nano_mp/fire",
+    "shoot_3p": "rf2:nano_mp/fire",
+    "draw": "rf2:nano_mp/draw",
+    "put_away": "rf2:pistol/holster",
+    "dry_fire": "rf2:pistol/empty",
+    "reload_empty": "rf2:nano_mp/reload",
+    "reload_tactical": "rf2:nano_mp/reload"
+  },
+  "shell": {
+    "initial_velocity": [
+      5.4,
+      4.2,
+      -0.72
+    ],
+    "random_velocity": [
+      1.6,
+      1.2,
+      0.25
+    ],
+    "acceleration": [
+      0,
+      -23,
+      0
+    ],
+    "angular_velocity": [
+      360,
+      -720,
+      90
+    ],
+    "living_time": 0.86
+  },
+  "show_crosshair": true
+}

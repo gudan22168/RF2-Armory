@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.silenced_smg",
+  "tooltip": "rf2.gun.silenced_smg.desc",
+  "display": "rf2:silenced_smg",
+  "data": "rf2:silenced_smg",
+  "type": "smg",
+  "sort": 11
+}

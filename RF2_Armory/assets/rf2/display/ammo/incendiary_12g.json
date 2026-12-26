@@ -1,0 +1,34 @@
+{
+  "model": "rf2:ammo/incendiary_12g",
+  "texture": "rf2:ammo/uv/incendiary_12g",
+  "slot": "rf2:ammo/slot/incendiary_12g",
+  "shell": {
+    "model": "tacz:shell/12g_shell",
+    "texture": "tacz:shell/12g_shell"
+  },
+  "hit_block_particle_count": 1,
+  "hit_surface_particles": [
+    {
+      "name": "minecraft:flame",
+      "count": 1,
+      "life_time": 11,
+      "scale": 0.83,
+      "surface_offset": 0.055,
+      "random_offset": 0.025,
+      "normal_speed": 0.086,
+      "random_speed": 0.028,
+      "spread_angle": 29
+    },
+    {
+      "name": "minecraft:smoke",
+      "count": 1,
+      "life_time": 17,
+      "scale": 0.71,
+      "surface_offset": 0.055,
+      "random_offset": 0.025,
+      "normal_speed": 0.034,
+      "random_speed": 0.028,
+      "spread_angle": 29
+    }
+  ]
+}

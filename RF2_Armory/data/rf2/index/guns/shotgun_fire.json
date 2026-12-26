@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.shotgun_fire",
+  "tooltip": "rf2.gun.shotgun.desc",
+  "display": "rf2:shotgun_fire",
+  "data": "rf2:shotgun_fire",
+  "type": "shotgun",
+  "sort": 9
+}

@@ -1,0 +1,68 @@
+{
+  "model": "rf2:gun/precision_rifle",
+  "texture": "rf2:gun/precision_rifle",
+  "hud": "rf2:gun/hud/precision_rifle",
+  "slot": "rf2:gun/slot/precision_rifle",
+  "animation": "rf2:precision_rifle",
+  "use_default_animation": "rifle",
+  "state_machine": "tacz:default_state_machine",
+  "player_animator_3rd": "tacz:rifle_default.player_animation",
+  "iron_zoom": 2,
+  "model_fov": 60,
+  "zoom_model_fov": 50,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ground": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "fixed": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "scale": 0.31,
+    "smoke_scale": 0.45,
+    "smoke_particle_count": 2
+  },
+  "sounds": {
+    "shoot": "rf2:precision_rifle/fire",
+    "shoot_3p": "rf2:precision_rifle/fire",
+    "draw": "rf2:pistol/draw",
+    "put_away": "rf2:pistol/holster",
+    "dry_fire": "rf2:pistol/empty"
+  },
+  "shell": {
+    "initial_velocity": [
+      -5.8,
+      3.2,
+      -0.92
+    ],
+    "random_velocity": [
+      1.6,
+      1.2,
+      0.25
+    ],
+    "acceleration": [
+      0,
+      -23,
+      0
+    ],
+    "angular_velocity": [
+      360,
+      -720,
+      90
+    ],
+    "living_time": 0.86
+  }
+}

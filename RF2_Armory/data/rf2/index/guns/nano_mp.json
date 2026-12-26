@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.nano_mp",
+  "tooltip": "rf2.gun.nano_mp.desc",
+  "display": "rf2:nano_mp",
+  "data": "rf2:nano_mp",
+  "type": "pistol",
+  "sort": 5
+}

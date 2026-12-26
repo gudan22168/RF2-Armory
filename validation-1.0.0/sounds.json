@@ -1,0 +1,331 @@
+{
+  "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+  "rail": "6b8f52197e135fc94cf4935c35599ca13851982c27c70e4ac8ef110d63510c86",
+  "synthesized": 52,
+  "tracks": {
+    "assets/rf2_reticles/sounds/arc.ogg": {
+      "rate": 48000,
+      "frames": 56304,
+      "peak": 0.84826,
+      "sha256": "12996ca16cea0b1baa296a34eff8325b12eab4ce56e4f74650cccfbfa80d7e9b"
+    },
+    "assets/rf2_reticles/sounds/attach.ogg": {
+      "rate": 48000,
+      "frames": 7680,
+      "peak": 0.31955,
+      "sha256": "887761772163138524dfd83445db92024b41d4f46f6b853448a1b760ce2a9b94"
+    },
+    "assets/rf2_reticles/sounds/cast.ogg": {
+      "rate": 48000,
+      "frames": 19536,
+      "peak": 0.36193,
+      "sha256": "201ed56d3d1ad341fc9f04f0f208c326736c225cf5f31195cd4b2036ef66c070"
+    },
+    "assets/rf2_reticles/sounds/pin.ogg": {
+      "rate": 48000,
+      "frames": 11424,
+      "peak": 0.58982,
+      "sha256": "e003ad99057b31dde16926365b5849b87989c5a5e64cb5a720be884a2ead74ad"
+    },
+    "assets/rf2_reticles/sounds/select.ogg": {
+      "rate": 48000,
+      "frames": 6432,
+      "peak": 0.37437,
+      "sha256": "d8af575cdd1580d50dab2f73322a7ae25b5d567ebd1f8a3a41415f399df3c7ab"
+    },
+    "assets/rf2_reticles/sounds/servo.ogg": {
+      "rate": 48000,
+      "frames": 153600,
+      "peak": 0.46041,
+      "sha256": "c6cf44d952c4bc16b962fffc47b5c05785f2b8f12d1079581005b618eb6a71e6"
+    },
+    "assets/rf2_reticles/sounds/skip.ogg": {
+      "rate": 48000,
+      "frames": 7968,
+      "peak": 0.31463,
+      "sha256": "29d8b13b17c3132e5b076b5adc3a7210d38095074014788658d1d272f5da6b53"
+    },
+    "assets/rf2_reticles/sounds/spring.ogg": {
+      "rate": 48000,
+      "frames": 13152,
+      "peak": 0.75893,
+      "sha256": "6970ca60766a33640f05bb63420d53ebaea45ebef1b6f13004f2813ab926f141"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/assault_rifle/fire.ogg": {
+      "rate": 48000,
+      "frames": 49920,
+      "peak": 0.68723,
+      "sha256": "34a132bf2f6a0e77b9ffcc86a85bda50d065ec31dd888de8e8299f02d105a985"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/assault_rifle/reload.ogg": {
+      "rate": 48000,
+      "frames": 157008,
+      "peak": 0.37829,
+      "sha256": "2660630c6cd7bc80f7fe5ec601ba004b994dabdff7d4e35bad870ff55ab7f18d"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/hmg/fire.ogg": {
+      "rate": 48000,
+      "frames": 36480,
+      "peak": 0.77817,
+      "sha256": "217ebd214ad37aa0338488a0b0c6d161b6d81446d17101a4e2515176bc5636dd"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/hmg/reload.ogg": {
+      "rate": 48000,
+      "frames": 218736,
+      "peak": 0.45814,
+      "sha256": "56836b32a1433ad6c0d7905b8f16999e4c965485244b16b07bfb595f3caa7178"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/machine_pistol/fire.ogg": {
+      "rate": 48000,
+      "frames": 9120,
+      "peak": 0.47391,
+      "sha256": "d27bd01af1c3119108132378be84dd53d7cd32614f0608e768b9387c6c2235f0"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/machine_pistol/reload.ogg": {
+      "rate": 48000,
+      "frames": 89280,
+      "peak": 0.48941,
+      "sha256": "e8d4ed31b297875898fe0a00b0e9055c33734c9ef30a1fdc693a59494390fb32"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/mkap97/launch.ogg": {
+      "rate": 48000,
+      "frames": 63840,
+      "peak": 0.79942,
+      "sha256": "a12bfe92ad744835167107100633f65c843ae895c10f9de19ca4b2e0f5c7b400"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/mkap97/load.ogg": {
+      "rate": 48000,
+      "frames": 177600,
+      "peak": 0.46109,
+      "sha256": "7023f74ac0a9d061d28caa92e7fe44e74ba1465a78bb4d2bd79b9318861cfb36"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nano_gl/fire.ogg": {
+      "rate": 48000,
+      "frames": 71040,
+      "peak": 0.8021,
+      "sha256": "065a94489b31c882a3de86b3fde98cf607fb25fb78be4bd01875176bf9678274"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nano_gl/reload.ogg": {
+      "rate": 48000,
+      "frames": 121584,
+      "peak": 0.43408,
+      "sha256": "97e6a75157a62e4e8c2346f5e2a94bb4256c5ca2b3e40e408a87c2eb172896b4"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nano_mp/draw.ogg": {
+      "rate": 48000,
+      "frames": 26880,
+      "peak": 0.1949,
+      "sha256": "55bbbc81fea86cdb68057d881ec756b0a782bc6887e0661e7aa7c6cb77c6440f"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nano_mp/fire.ogg": {
+      "rate": 48000,
+      "frames": 12000,
+      "peak": 0.6206,
+      "sha256": "73b20e1c54a7dc1138f55046cc3f3310a7b0b09da397a91b05d322990fe2ad54"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nano_mp/reload.ogg": {
+      "rate": 48000,
+      "frames": 79200,
+      "peak": 0.27004,
+      "sha256": "878ddb8fbf67bcbb5b08b44f50f5abaa16c69ed77f688265c839d644e50d2082"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nicw/alt_fire.ogg": {
+      "rate": 48000,
+      "frames": 44640,
+      "peak": 0.75826,
+      "sha256": "dac3d3eb524ecf753cf290188fab2787843f8105be7a9b5b0475fdcf876ccb01"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nicw/alt_reload.ogg": {
+      "rate": 48000,
+      "frames": 92880,
+      "peak": 0.48363,
+      "sha256": "b65c81e225c50a252b591e3baafb1fa1629caae0cfcc1178ff294a94643058c9"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nicw/check.ogg": {
+      "rate": 48000,
+      "frames": 12144,
+      "peak": 0.13532,
+      "sha256": "37a6edef81db32567db8096f8edb285bd5a1d3278ece8711b595ff19f97bb45a"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nicw/check_gl.ogg": {
+      "rate": 48000,
+      "frames": 13584,
+      "peak": 0.16084,
+      "sha256": "64af8507ce5352c57d4fbb06f350d175d3d8e0b384b925e31a9a72cb76d36c34"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nicw/fire.ogg": {
+      "rate": 48000,
+      "frames": 14880,
+      "peak": 0.6379,
+      "sha256": "aa78dfb734408fcb681e313a43860d025ac43a071a87d5d87e9405853ea54e1f"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/nicw/reload.ogg": {
+      "rate": 48000,
+      "frames": 92880,
+      "peak": 0.46218,
+      "sha256": "896d0b38e4834f3f32917c1fba32581e24f440b11eefebbea98a7056c778ccde"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/draw.ogg": {
+      "rate": 48000,
+      "frames": 17040,
+      "peak": 0.27507,
+      "sha256": "291934d7e2aa173f84233f17d458e4b820b93111b6dd6e0396d428b81888458b"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/ease.ogg": {
+      "rate": 48000,
+      "frames": 7824,
+      "peak": 0.12066,
+      "sha256": "a0b9783f8c80f486d51fac16a868d80f574b363c413379e88d157ffcba0fcf5a"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/empty.ogg": {
+      "rate": 48000,
+      "frames": 6096,
+      "peak": 0.41683,
+      "sha256": "ceac717bcff2410fa1b0741f46758469c8a3af0a99aa54ca8437a0885f69a6a8"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/fire.ogg": {
+      "rate": 48000,
+      "frames": 45120,
+      "peak": 0.84752,
+      "sha256": "98a44fa0f3e4536dfb98ce57fa085ca4409dacf945eedcf14b27e5fe06d876f8"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/grip.ogg": {
+      "rate": 48000,
+      "frames": 14112,
+      "peak": 0.1012,
+      "sha256": "9d14fdcfe0295295e913e9b9dfd162283078fb47357a517eee34490381573223"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/holster.ogg": {
+      "rate": 48000,
+      "frames": 14880,
+      "peak": 0.1569,
+      "sha256": "da3c0925e0fb8af1ae2990e47e5f1f86de0444b4984ec64ec589fe2949498408"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/reload.ogg": {
+      "rate": 48000,
+      "frames": 92880,
+      "peak": 0.52611,
+      "sha256": "fbfb10b8c2559895e8303b91c7de16f33a0c0562d9c15531d07e974e8d2a1ca1"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/pistol/return.ogg": {
+      "rate": 48000,
+      "frames": 13200,
+      "peak": 0.18344,
+      "sha256": "a32d7264ba2a18013ccd41bd12ecbf4f20d7c7c5daafb61a270400f0f47efc9a"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/precision_rifle/fire.ogg": {
+      "rate": 48000,
+      "frames": 45120,
+      "peak": 0.69426,
+      "sha256": "2db1771104fc3f148b2ec41f03120a714d791626fdd351a7dfdab94dbe1a7896"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/brace.ogg": {
+      "rate": 48000,
+      "frames": 23472,
+      "peak": 0.09246,
+      "sha256": "f88423a28c4a0898a0400e9698308265f6bd27705ac31c84966f71e9c1ded26a"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/draw.ogg": {
+      "rate": 48000,
+      "frames": 25440,
+      "peak": 0.21125,
+      "sha256": "f818460680e4d3455c0c2371f5421fc81373b15be778e12a4be20d2a87431bb5"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/fire.ogg": {
+      "rate": 48000,
+      "frames": 56160,
+      "peak": 0.90515,
+      "sha256": "6b8f52197e135fc94cf4935c35599ca13851982c27c70e4ac8ef110d63510c86"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/holster.ogg": {
+      "rate": 48000,
+      "frames": 14880,
+      "peak": 0.11,
+      "sha256": "24f3b29fc2b42c8f21fbaa0939d9f68631c9f73060c9e0f488fc34be5058514a"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/lift.ogg": {
+      "rate": 48000,
+      "frames": 23520,
+      "peak": 0.13997,
+      "sha256": "e6654e045e883e26feab4313de156defab2dfb694b548cd018320ec4b7bb1394"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/lock.ogg": {
+      "rate": 48000,
+      "frames": 36096,
+      "peak": 0.3933,
+      "sha256": "807c8029ed95e1614a8fa0c01ad8bd23354835f1b0411a75e178b2a36be819c0"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/reload.ogg": {
+      "rate": 48000,
+      "frames": 33120,
+      "peak": 0.305,
+      "sha256": "bd7d10abf65119a3256867b051445626448a46077d7a874664cfa84e34442e0e"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/seat.ogg": {
+      "rate": 48000,
+      "frames": 22896,
+      "peak": 0.39379,
+      "sha256": "be3a30ddf07e54b0fc5025eb362ab1e0f119946915df7fe3fb5cae29d4baf291"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/railgun/withdraw.ogg": {
+      "rate": 48000,
+      "frames": 29280,
+      "peak": 0.19706,
+      "sha256": "609c164ca6f80234a7242396cbc6c90653823be36a0966b636d50e87f3bcd6ad"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/shotgun/fire.ogg": {
+      "rate": 48000,
+      "frames": 49920,
+      "peak": 0.84497,
+      "sha256": "a86c98ddf2a78550580f80f8d2630ebc83909e250d69aa49ff3faa1ba7a6c9fc"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/shotgun/incendiary.ogg": {
+      "rate": 48000,
+      "frames": 58080,
+      "peak": 0.79492,
+      "sha256": "2b84a0beb504ecf457f5d7c20472aabd99a122629df01c1bcf4a5ccbc1e8ee7c"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/shotgun/reload.ogg": {
+      "rate": 48000,
+      "frames": 129120,
+      "peak": 0.53739,
+      "sha256": "d7458c826d068c20a95fdb457bc16b20c8a91de100e4543366603ad7a181dbb7"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/silenced_smg/fire.ogg": {
+      "rate": 48000,
+      "frames": 27360,
+      "peak": 0.31907,
+      "sha256": "cf97bd7d985906cab2944f995e922acc2720b5a028f1370cb7a0faab4452f173"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/silenced_smg/reload.ogg": {
+      "rate": 48000,
+      "frames": 143664,
+      "peak": 0.4627,
+      "sha256": "28569338211d58b4962d16e9d8650686767cb28d0f20ece9b16567d789f3d7c8"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/sniper_rifle/fire.ogg": {
+      "rate": 48000,
+      "frames": 72960,
+      "peak": 0.78511,
+      "sha256": "e1a2e42099c909f55a220348fbca28eb3b99c22b320fbd933b14d04e7510b439"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/sniper_rifle/reload.ogg": {
+      "rate": 48000,
+      "frames": 158832,
+      "peak": 0.34389,
+      "sha256": "df03de7ca9ab9f700dfdfcae2d41d313779a66e546a16cf07b4f8f0c9d8688af"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/wasp/fire.ogg": {
+      "rate": 48000,
+      "frames": 117600,
+      "peak": 0.93793,
+      "sha256": "e5c64b99b26ad190208cd14868eb7bc675a89e29891f60c128b40f8f9780c08b"
+    },
+    "packs/rf2_armory/assets/rf2/tacz_sounds/wasp/reload.ogg": {
+      "rate": 48000,
+      "frames": 127200,
+      "peak": 0.43865,
+      "sha256": "db43489c609cb0086ef0443dc8118a777b524abe58259eff78d7ac878aae3af3"
+    }
+  }
+}

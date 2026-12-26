@@ -1,0 +1,5 @@
+Pillow==11.1.0
+numpy==1.26.4
+scipy==1.15.1
+opencv-python==4.11.0.86
+soundfile==0.12.1

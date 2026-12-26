@@ -1,0 +1,46 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "minecraft:netherite_scrap"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:diamond"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:copper_block"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:redstone_block"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:spyglass"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "rf2:railgun",
+    "group": "tacz:sniper"
+  }
+}

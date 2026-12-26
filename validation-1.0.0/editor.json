@@ -1,0 +1,41 @@
+{
+  "htmlSha256": "a5f38afdf850e71e58b7e3ed86fedfc38dbd6dd527c90f54ddafc547b79fdcf2",
+  "form": true,
+  "controls": 146,
+  "recipes": 30,
+  "displays": [
+    {
+      "view": "default",
+      "width": 1320
+    },
+    {
+      "view": "gun",
+      "width": 1060
+    },
+    {
+      "view": "field",
+      "width": 1344
+    },
+    {
+      "view": "ammo",
+      "width": 828
+    },
+    {
+      "view": "plate",
+      "width": 770
+    },
+    {
+      "view": "pocket",
+      "width": 375
+    },
+    {
+      "view": "small",
+      "width": 320
+    },
+    {
+      "view": "json",
+      "width": 990
+    }
+  ],
+  "exportSha256": "e77150b6b678ce69a7690b8d991920730ae57c90cd9c291840820308aa41fd36"
+}

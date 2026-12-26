@@ -1,0 +1,9 @@
+{
+  "model": "rf2:ammo/ap_charge",
+  "texture": "rf2:ammo_entity/ap_charge",
+  "slot": "rf2:ammo/slot/ap_charge",
+  "entity": {
+    "model": "rf2:ammo_entity/ap_charge",
+    "texture": "rf2:ammo_entity/ap_charge"
+  }
+}

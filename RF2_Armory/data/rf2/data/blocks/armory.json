@@ -1,0 +1,75 @@
+{
+  "filter": "rf2:armory",
+  "tabs": [
+    {
+      "id": "tacz:pistol",
+      "name": "tacz.type.pistol.name",
+      "icon": {
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "rf2:pistol"
+        }
+      }
+    },
+    {
+      "id": "tacz:rifle",
+      "name": "tacz.type.rifle.name",
+      "icon": {
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "rf2:nicw"
+        }
+      }
+    },
+    {
+      "id": "tacz:sniper",
+      "name": "tacz.type.sniper.name",
+      "icon": {
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "rf2:railgun"
+        }
+      }
+    },
+    {
+      "id": "tacz:rpg",
+      "name": "tacz.type.rpg.name",
+      "icon": {
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "rf2:mkap97"
+        }
+      }
+    },
+    {
+      "id": "tacz:shotgun",
+      "name": "tacz.type.shotgun.name",
+      "icon": {
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "rf2:shotgun"
+        }
+      }
+    },
+    {
+      "id": "rf2:machine_guns",
+      "name": "rf2.tab.machine_guns",
+      "icon": {
+        "item": "tacz:modern_kinetic_gun",
+        "nbt": {
+          "GunId": "rf2:hmg"
+        }
+      }
+    },
+    {
+      "id": "rf2:ammo",
+      "name": "rf2.tab.ammo",
+      "icon": {
+        "item": "tacz:ammo",
+        "nbt": {
+          "AmmoId": "tacz:9mm"
+        }
+      }
+    }
+  ]
+}

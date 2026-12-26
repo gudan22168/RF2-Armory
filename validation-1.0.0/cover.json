@@ -1,0 +1,25 @@
+{
+  "boxHeights": [
+    0.54,
+    0.49996,
+    0.40448,
+    0.29052,
+    0.19504,
+    0.155
+  ],
+  "dimensions": [
+    0.56,
+    0.155
+  ],
+  "floor": [
+    "block",
+    "glass",
+    "bottom_slab",
+    "top_slab"
+  ],
+  "dropped": 2,
+  "rebury": true,
+  "lowCeilingHeld": true,
+  "shallowWater": 0.415,
+  "pistolShorted": true
+}

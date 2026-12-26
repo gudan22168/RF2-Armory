@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.wasp",
+  "tooltip": "rf2.gun.wasp.desc",
+  "display": "rf2:wasp",
+  "data": "rf2:wasp",
+  "type": "rpg",
+  "sort": 15
+}

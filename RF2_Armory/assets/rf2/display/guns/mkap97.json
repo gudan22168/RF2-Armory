@@ -1,0 +1,46 @@
+{
+  "model": "rf2:gun/mkap97",
+  "texture": "rf2:gun/mkap97",
+  "hud": "rf2:gun/hud/mkap97",
+  "slot": "rf2:gun/slot/mkap97",
+  "animation": "rf2:mkap97",
+  "use_default_animation": "rifle",
+  "state_machine": "tacz:default_state_machine",
+  "player_animator_3rd": "tacz:rifle_default.player_animation",
+  "iron_zoom": 1.25,
+  "model_fov": 60,
+  "zoom_model_fov": 54,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ground": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "fixed": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "scale": 0.73,
+    "smoke_scale": 0.21,
+    "smoke_particle_count": 2
+  },
+  "sounds": {
+    "shoot": "rf2:mkap97/launch",
+    "shoot_3p": "rf2:mkap97/launch",
+    "draw": "rf2:railgun/draw",
+    "put_away": "rf2:pistol/holster",
+    "dry_fire": "rf2:pistol/empty"
+  },
+  "show_crosshair": true
+}

@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.precision_rifle",
+  "tooltip": "rf2.gun.precision_rifle.desc",
+  "display": "rf2:precision_rifle",
+  "data": "rf2:precision_rifle",
+  "type": "sniper",
+  "sort": 7
+}

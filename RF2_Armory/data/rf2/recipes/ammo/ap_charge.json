@@ -1,0 +1,29 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:gunpowder"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:slime_ball"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "rf2:ammo",
+    "id": "rf2:ap_charge",
+    "count": 15
+  }
+}

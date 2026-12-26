@@ -1,0 +1,8 @@
+{
+  "name": "rf2.block.armory",
+  "data": "rf2:armory",
+  "display": "rf2:armory",
+  "id": "tacz:workbench_b",
+  "tooltip": "rf2.block.armory.desc",
+  "sort": 10
+}

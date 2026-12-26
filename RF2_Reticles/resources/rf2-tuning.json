@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "parameters": {
+    "damage": {
+      "path": "bullet.damage",
+      "min": 0.05,
+      "max": 1000,
+      "integer": false
+    },
+    "rpm": {
+      "path": "rpm",
+      "min": 10,
+      "max": 1200,
+      "integer": true
+    },
+    "ammo_amount": {
+      "path": "ammo_amount",
+      "min": 1,
+      "max": 250,
+      "integer": true
+    },
+    "headshot": {
+      "path": "bullet.extra_damage.head_shot_multiplier",
+      "min": 0,
+      "max": 10,
+      "integer": false
+    },
+    "armor_ignore": {
+      "path": "bullet.extra_damage.armor_ignore",
+      "min": 0,
+      "max": 1,
+      "integer": false
+    },
+    "speed": {
+      "path": "bullet.speed",
+      "min": 5,
+      "max": 500,
+      "integer": false
+    },
+    "blast_damage": {
+      "path": "bullet.explosion.damage",
+      "min": 0.1,
+      "max": 500,
+      "integer": false
+    },
+    "blast_radius": {
+      "path": "bullet.explosion.radius",
+      "min": 0.5,
+      "max": 12,
+      "integer": false
+    },
+    "burst_bpm": {
+      "path": "burst_data.bpm",
+      "min": 60,
+      "max": 1200,
+      "integer": true
+    }
+  },
+  "guns": {
+    "assault_rifle": {
+      "damage": 6.6,
+      "rpm": 390,
+      "ammo_amount": 48,
+      "headshot": 1.55,
+      "armor_ignore": 0.17,
+      "speed": 315,
+      "burst_bpm": 720
+    },
+    "hmg": {
+      "damage": 7.4,
+      "rpm": 490,
+      "ammo_amount": 99,
+      "headshot": 1.38,
+      "armor_ignore": 0.22,
+      "speed": 335
+    },
+    "machine_pistol": {
+      "damage": 4.65,
+      "rpm": 400,
+      "ammo_amount": 32,
+      "headshot": 1.45,
+      "armor_ignore": 0,
+      "speed": 150
+    },
+    "mkap97": {
+      "damage": 5,
+      "rpm": 47,
+      "ammo_amount": 15,
+      "headshot": 1,
+      "armor_ignore": 0,
+      "speed": 20,
+      "blast_damage": 18.75,
+      "blast_radius": 2.8
+    },
+    "nano_gl": {
+      "damage": 4,
+      "rpm": 56,
+      "ammo_amount": 6,
+      "headshot": 1,
+      "armor_ignore": 0,
+      "speed": 29,
+      "blast_damage": 21.5,
+      "blast_radius": 3.25
+    },
+    "nano_mp": {
+      "damage": 3.55,
+      "rpm": 600,
+      "ammo_amount": 64,
+      "headshot": 1.4,
+      "armor_ignore": 0,
+      "speed": 150
+    },
+    "nicw": {
+      "damage": 5.95,
+      "rpm": 660,
+      "ammo_amount": 48,
+      "headshot": 1.5,
+      "armor_ignore": 0.14,
+      "speed": 240
+    },
+    "nicw_gl": {
+      "damage": 3,
+      "rpm": 120,
+      "ammo_amount": 5,
+      "headshot": 1,
+      "armor_ignore": 0,
+      "speed": 55,
+      "blast_damage": 15,
+      "blast_radius": 2.85
+    },
+    "pistol": {
+      "damage": 6.2,
+      "rpm": 360,
+      "ammo_amount": 16,
+      "headshot": 1.5,
+      "armor_ignore": 0,
+      "speed": 150
+    },
+    "precision_rifle": {
+      "damage": 10.8,
+      "rpm": 180,
+      "ammo_amount": 32,
+      "headshot": 1.72,
+      "armor_ignore": 0.21,
+      "speed": 350
+    },
+    "railgun": {
+      "damage": 28,
+      "rpm": 30,
+      "ammo_amount": 6,
+      "headshot": 1.25,
+      "armor_ignore": 0.33
+    },
+    "shotgun": {
+      "damage": 25.2,
+      "rpm": 150,
+      "ammo_amount": 8,
+      "headshot": 1.18,
+      "armor_ignore": 0.025,
+      "speed": 140
+    },
+    "shotgun_fire": {
+      "damage": 14,
+      "rpm": 120,
+      "ammo_amount": 8,
+      "headshot": 1.13,
+      "armor_ignore": 0,
+      "speed": 117
+    },
+    "silenced_smg": {
+      "damage": 4.25,
+      "rpm": 795,
+      "ammo_amount": 64,
+      "headshot": 1.4,
+      "armor_ignore": 0.07,
+      "speed": 214
+    },
+    "sniper_rifle": {
+      "damage": 22,
+      "rpm": 32,
+      "ammo_amount": 6,
+      "headshot": 1.84,
+      "armor_ignore": 0.26,
+      "speed": 420
+    },
+    "wasp": {
+      "damage": 7,
+      "rpm": 40,
+      "ammo_amount": 6,
+      "headshot": 1,
+      "armor_ignore": 0,
+      "speed": 54,
+      "blast_damage": 32,
+      "blast_radius": 3.9
+    }
+  },
+  "recipes": {
+    "ammo/ap_charge": 30,
+    "ammo/buckshot": 36,
+    "ammo/fire_grenade": 16,
+    "ammo/frag_grenade": 16,
+    "ammo/heavy_belt": 60,
+    "ammo/incendiary_12g": 32,
+    "ammo/light": 60,
+    "ammo/nicw_grenade": 6,
+    "ammo/nicw_rifle": 48,
+    "ammo/rail_cell": 24,
+    "ammo/satchel": 16,
+    "ammo/shock_grenade": 16,
+    "ammo/sniper_round": 30,
+    "ammo/spider_bomb": 16,
+    "ammo/spider_bomb_pvp": 16,
+    "ammo/wasp_rocket": 6,
+    "gun/assault_rifle": 1,
+    "gun/hmg": 1,
+    "gun/machine_pistol": 1,
+    "gun/mkap97": 1,
+    "gun/nano_gl": 1,
+    "gun/nano_mp": 1,
+    "gun/nicw": 1,
+    "gun/pistol": 1,
+    "gun/precision_rifle": 1,
+    "gun/railgun": 1,
+    "gun/shotgun": 1,
+    "gun/silenced_smg": 1,
+    "gun/sniper_rifle": 1,
+    "gun/wasp": 1
+  },
+  "field": {
+    "frag_grenade": {
+      "damage": {
+        "base": 18.5,
+        "min": 0.1,
+        "max": 500,
+        "integer": false
+      },
+      "radius": {
+        "base": 4.85,
+        "min": 1.5,
+        "max": 12,
+        "integer": false
+      },
+      "fuse_ticks": {
+        "base": 56,
+        "min": 2,
+        "max": 400,
+        "integer": true
+      }
+    },
+    "fire_grenade": {
+      "damage": {
+        "base": 8.5,
+        "min": 0.1,
+        "max": 500,
+        "integer": false
+      },
+      "radius": {
+        "base": 4.15,
+        "min": 1.5,
+        "max": 12,
+        "integer": false
+      },
+      "fuse_ticks": {
+        "base": 20,
+        "min": 2,
+        "max": 400,
+        "integer": true
+      },
+      "burn_seconds": {
+        "base": 6,
+        "min": 0,
+        "max": 60,
+        "integer": true
+      }
+    },
+    "shock_grenade": {
+      "radius": {
+        "base": 5.7,
+        "min": 1.5,
+        "max": 12,
+        "integer": false
+      },
+      "fuse_ticks": {
+        "base": 31,
+        "min": 2,
+        "max": 400,
+        "integer": true
+      },
+      "duration_ticks": {
+        "base": 96,
+        "min": 4,
+        "max": 600,
+        "integer": true
+      },
+      "stagger_ticks": {
+        "base": 6,
+        "min": 0,
+        "max": 14,
+        "integer": true
+      }
+    },
+    "satchel": {
+      "damage": {
+        "base": 24,
+        "min": 0.1,
+        "max": 500,
+        "integer": false
+      },
+      "radius": {
+        "base": 3.25,
+        "min": 1,
+        "max": 12,
+        "integer": false
+      },
+      "fuse_ticks": {
+        "base": 70,
+        "min": 2,
+        "max": 600,
+        "integer": true
+      }
+    },
+    "spider_bomb": {
+      "damage": {
+        "base": 18,
+        "min": 0.1,
+        "max": 500,
+        "integer": false
+      },
+      "radius": {
+        "base": 3.35,
+        "min": 1.1,
+        "max": 12,
+        "integer": false
+      },
+      "detect": {
+        "base": 11.5,
+        "min": 2,
+        "max": 18,
+        "integer": false
+      },
+      "reach": {
+        "base": 3.65,
+        "min": 1.5,
+        "max": 5,
+        "integer": false
+      },
+      "spacing_ticks": {
+        "base": 13,
+        "min": 10,
+        "max": 60,
+        "integer": true
+      }
+    },
+    "nano_gl": {
+      "rebound": {
+        "base": 0.64,
+        "min": 0.05,
+        "max": 0.92,
+        "integer": false
+      },
+      "bounce_ticks": {
+        "base": 38,
+        "min": 4,
+        "max": 120,
+        "integer": true
+      }
+    },
+    "mkap97": {
+      "sticky_ticks": {
+        "base": 24,
+        "min": 2,
+        "max": 180,
+        "integer": true
+      },
+      "scatter_ticks": {
+        "base": 14,
+        "min": 2,
+        "max": 120,
+        "integer": true
+      }
+    },
+    "railgun": {
+      "lead_ticks": {
+        "base": 3,
+        "min": 1,
+        "max": 10,
+        "integer": true
+      }
+    },
+    "throw": {
+      "grenade_ticks": {
+        "base": 13,
+        "min": 6,
+        "max": 200,
+        "integer": true
+      },
+      "device_ticks": {
+        "base": 17,
+        "min": 6,
+        "max": 200,
+        "integer": true
+      }
+    }
+  }
+}

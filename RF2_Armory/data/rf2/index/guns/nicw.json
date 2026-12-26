@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.nicw",
+  "tooltip": "rf2.gun.nicw.desc",
+  "display": "rf2:nicw",
+  "data": "rf2:nicw",
+  "type": "rifle",
+  "sort": 2
+}

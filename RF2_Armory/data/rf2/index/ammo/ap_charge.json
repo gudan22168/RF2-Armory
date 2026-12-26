@@ -1,0 +1,6 @@
+{
+  "name": "rf2.ammo.ap_charge",
+  "display": "rf2:ap_charge",
+  "stack_size": 30,
+  "sort": 9
+}

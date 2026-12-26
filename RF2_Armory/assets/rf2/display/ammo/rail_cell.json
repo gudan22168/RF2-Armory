@@ -1,0 +1,7 @@
+{
+  "model": "rf2:ammo/rail_cell",
+  "texture": "rf2:ammo/uv/rail_cell",
+  "slot": "rf2:ammo/slot/rail_cell",
+  "tracer_color": "#A4BBFF",
+  "tracer_size": 1.35
+}

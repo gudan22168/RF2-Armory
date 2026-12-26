@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.sniper_rifle",
+  "tooltip": "rf2.gun.sniper_rifle.desc",
+  "display": "rf2:sniper_rifle",
+  "data": "rf2:sniper_rifle",
+  "type": "sniper",
+  "sort": 12
+}

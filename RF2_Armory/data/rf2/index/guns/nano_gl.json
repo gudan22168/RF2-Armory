@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.nano_gl",
+  "tooltip": "rf2.gun.nano_gl.desc",
+  "display": "rf2:nano_gl",
+  "data": "rf2:nano_gl",
+  "type": "rpg",
+  "sort": 14
+}

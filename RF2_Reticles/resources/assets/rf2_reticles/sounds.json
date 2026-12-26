@@ -1,0 +1,49 @@
+{
+  "cast": {
+    "sounds": [
+      "rf2_reticles:cast"
+    ],
+    "subtitle": "subtitles.rf2_reticles.cast"
+  },
+  "attach": {
+    "sounds": [
+      "rf2_reticles:attach"
+    ],
+    "subtitle": "subtitles.rf2_reticles.attach"
+  },
+  "skip": {
+    "sounds": [
+      "rf2_reticles:skip"
+    ],
+    "subtitle": "subtitles.rf2_reticles.skip"
+  },
+  "pin": {
+    "sounds": [
+      "rf2_reticles:pin"
+    ],
+    "subtitle": "subtitles.rf2_reticles.pin"
+  },
+  "arc": {
+    "sounds": [
+      "rf2_reticles:arc"
+    ],
+    "subtitle": "subtitles.rf2_reticles.arc"
+  },
+  "select": {
+    "sounds": [
+      "rf2_reticles:select"
+    ],
+    "subtitle": "subtitles.rf2_reticles.select"
+  },
+  "spring": {
+    "sounds": [
+      "rf2_reticles:spring"
+    ],
+    "subtitle": "subtitles.rf2_reticles.spring"
+  },
+  "servo": {
+    "sounds": [
+      "rf2_reticles:servo"
+    ]
+  }
+}

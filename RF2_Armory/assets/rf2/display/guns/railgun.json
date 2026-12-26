@@ -1,0 +1,45 @@
+{
+  "model": "rf2:gun/railgun",
+  "texture": "rf2:gun/railgun",
+  "hud": "rf2:gun/hud/railgun",
+  "slot": "rf2:gun/slot/railgun",
+  "animation": "rf2:railgun",
+  "use_default_animation": "rifle",
+  "player_animator_3rd": "tacz:rifle_default.player_animation",
+  "state_machine": "tacz:default_state_machine",
+  "iron_zoom": 2.4,
+  "model_fov": 60,
+  "zoom_model_fov": 50,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ground": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "fixed": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "scale": 0.18,
+    "smoke_scale": 0.45,
+    "smoke_particle_count": 0
+  },
+  "sounds": {
+    "shoot": "rf2:railgun/fire",
+    "shoot_3p": "rf2:railgun/fire",
+    "draw": "rf2:railgun/draw",
+    "put_away": "rf2:railgun/holster",
+    "dry_fire": "rf2:pistol/empty"
+  }
+}

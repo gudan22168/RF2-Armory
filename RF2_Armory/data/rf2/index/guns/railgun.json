@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.railgun",
+  "tooltip": "rf2.gun.railgun.desc",
+  "display": "rf2:railgun",
+  "data": "rf2:railgun",
+  "type": "sniper",
+  "sort": 3
+}

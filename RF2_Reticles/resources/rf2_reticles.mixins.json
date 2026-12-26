@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "rf2.reticles.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "FieldModel",
+    "LauncherMode",
+    "LauncherSymbol",
+    "JeiGunId",
+    "JeiAmmoPreview",
+    "ReticleMixin",
+    "PrecisionZoom",
+    "NanoLamp",
+    "NanoSlide",
+    "RailModel",
+    "RailHeldRenderer",
+    "PairedShoot",
+    "PairedAim",
+    "PairedReload",
+    "PairedInspect",
+    "PairedHeldItems",
+    "PairedArmPose",
+    "PairedTracerView",
+    "APProjectileView",
+    "PairedHolster",
+    "PairedLeftLocator",
+    "YsmPairedHolster",
+    "YsmPairedPose"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "OffhandShot",
+    "TracerSide",
+    "RailRound",
+    "APRound",
+    "ArmoryData",
+    "ArmoryRecipes"
+  ]
+}

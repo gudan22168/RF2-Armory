@@ -1,0 +1,918 @@
+{
+  "occlusion": {
+    "arch": {
+      "damage": [
+        17.0,
+        17.0
+      ],
+      "impactTicks": [
+        3541,
+        3554
+      ],
+      "aim": [
+        0.6
+      ],
+      "phaseHistory": [
+        "16534",
+        "1634"
+      ]
+    },
+    "tall": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        3674
+      ],
+      "aim": [
+        0.0
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "torso": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        3795
+      ],
+      "aim": [
+        0.6
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "ankles": {
+      "damage": [
+        17.0
+      ],
+      "impactTicks": [
+        3924
+      ],
+      "aim": [
+        0.22
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "sealed": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        4117
+      ],
+      "aim": [
+        0.0
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "interrupt": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        4230
+      ],
+      "aim": [
+        0.6
+      ],
+      "phaseHistory": [
+        "16341634"
+      ]
+    },
+    "sidestep": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        4318
+      ],
+      "aim": [
+        0.0,
+        0.6
+      ],
+      "phaseHistory": [
+        "16341634"
+      ]
+    },
+    "husk": {
+      "damage": [
+        17.712
+      ],
+      "impactTicks": [
+        4424
+      ],
+      "aim": [
+        0.0
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "edge": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        4553
+      ],
+      "aim": [
+        0.0
+      ],
+      "phaseHistory": [
+        "16234"
+      ]
+    },
+    "tinygap": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        4728
+      ],
+      "aim": [
+        0.0
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "buried": {
+      "damage": [
+        17.712
+      ],
+      "impactTicks": [
+        4795
+      ],
+      "aim": [
+        0.22
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "torsoGlass": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        4924
+      ],
+      "aim": [
+        0.6
+      ],
+      "phaseHistory": [
+        "1634"
+      ]
+    },
+    "twoLegs": {
+      "damage": [
+        18.0,
+        17.0
+      ],
+      "impactTicks": [
+        5045,
+        5058
+      ],
+      "aim": [
+        0.6
+      ],
+      "phaseHistory": [
+        "1634",
+        "16534"
+      ]
+    },
+    "jam": {
+      "damage": [
+        18.0
+      ],
+      "impactTicks": [
+        5232
+      ],
+      "aim": [
+        0.0
+      ],
+      "phaseHistory": [
+        "1621634"
+      ]
+    }
+  },
+  "inventory": {
+    "held0": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "released0": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "held1": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "released1": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "held2": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "released2": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "held3": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "released3": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "held4": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "released4": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "held5": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "released5": {
+      "selected": "auto",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 3,
+      "off": 0
+    },
+    "six": {
+      "selected": "auto",
+      "cell": 3,
+      "mask": 63,
+      "counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 0
+    },
+    "gun": {
+      "selected": "frag_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 0
+    },
+    "two": {
+      "selected": "frag_grenade",
+      "cell": 1,
+      "mask": 18,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        3,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "skipEmpty": {
+      "selected": "frag_grenade",
+      "cell": 1,
+      "mask": 18,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        3,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "next": {
+      "selected": "frag_grenade",
+      "cell": 4,
+      "mask": 18,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        3,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "prev": {
+      "selected": "frag_grenade",
+      "cell": 1,
+      "mask": 18,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        3,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "newGun": {
+      "selected": "spider_bomb",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 2
+    },
+    "both": {
+      "selected": "spider_bomb",
+      "cell": 4,
+      "mask": 18,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        3,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "one": {
+      "selected": "spider_bomb",
+      "cell": 1,
+      "mask": 2,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "lost": {
+      "selected": "spider_bomb",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 2
+    },
+    "single": {
+      "selected": "spider_bomb",
+      "cell": 1,
+      "mask": 2,
+      "counts": [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 2
+    },
+    "fire": {
+      "selected": "fire_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 2
+    },
+    "offhand": {
+      "selected": "fire_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 0,
+      "off": 2
+    },
+    "remaining": {
+      "selected": "fire_grenade",
+      "cell": 1,
+      "mask": 2,
+      "counts": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 0
+    },
+    "lostAll": {
+      "selected": "fire_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 0
+    },
+    "empty": {
+      "selected": "fire_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 0
+    },
+    "duo": {
+      "selected": "fire_grenade",
+      "cell": 5,
+      "mask": 20,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 0
+    },
+    "esc": {
+      "selected": "fire_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 0
+    },
+    "tapHeld": {
+      "selected": "fire_grenade",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": false,
+      "main": 1,
+      "off": 0
+    },
+    "finalOne": {
+      "selected": "fire_grenade",
+      "cell": 4,
+      "mask": 16,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hud": false,
+      "main": 1,
+      "off": 0
+    },
+    "enter": {
+      "selected": "spider_bomb",
+      "cell": -1,
+      "mask": 0,
+      "counts": [],
+      "hud": true,
+      "main": 1,
+      "off": 0
+    }
+  },
+  "craft": {
+    "uniqueFirearms": 14,
+    "ammoLookups": 16,
+    "throwables": 6,
+    "crafted": 30
+  },
+  "profile": {
+    "otherMods": 47,
+    "advisories": [
+      "Embeddium / Oculus",
+      "Xaero online services"
+    ],
+    "matchedBaseMessages": 4,
+    "oldAndNewEqual": true,
+    "inventoryAfter": {
+      "logB": [
+        1,
+        8,
+        8
+      ],
+      "logUse": [
+        1,
+        8,
+        8
+      ],
+      "logTurn": [
+        1,
+        8,
+        8
+      ],
+      "back": [
+        1,
+        8,
+        8
+      ],
+      "wide": [
+        1,
+        8,
+        8
+      ],
+      "east": [
+        1,
+        7,
+        8
+      ],
+      "corner": [
+        1,
+        7,
+        7
+      ],
+      "gun": [
+        0,
+        7,
+        7
+      ],
+      "face": [
+        1,
+        6,
+        7
+      ],
+      "open": [
+        1,
+        5,
+        7
+      ],
+      "mount": [
+        0,
+        5,
+        7
+      ],
+      "cast": [
+        1,
+        4,
+        7
+      ]
+    }
+  },
+  "migration": {
+    "previous": "0.6.2",
+    "nicw": [
+      27,
+      3
+    ],
+    "shotgun": [
+      5,
+      6
+    ],
+    "satchels": 5,
+    "restoredBot": true,
+    "returned": true
+  },
+  "clearance": {
+    "clear": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.55
+      ]
+    },
+    "two": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.13
+      ]
+    },
+    "low": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.13,
+        0.55
+      ]
+    },
+    "blocked": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.55
+      ]
+    },
+    "tight": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.55
+      ]
+    },
+    "interrupt": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.55
+      ]
+    },
+    "door": {
+      "hits": [
+        17.712
+      ],
+      "lift": [
+        0.55
+      ]
+    },
+    "flat": {
+      "firstJump": 38
+    },
+    "crawl": {
+      "firstJump": 42
+    },
+    "slot": {
+      "firstJump": 132
+    }
+  },
+  "groups": [
+    {
+      "scenario": "stationary",
+      "deployed": 6,
+      "burst": 6,
+      "hit": 6,
+      "damage": [
+        17.712,
+        17.712,
+        17.712,
+        17.712,
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "survived": 0
+    },
+    {
+      "scenario": "low_hp_repeat",
+      "deployed": 5,
+      "burst": 2,
+      "hit": 2,
+      "damage": [
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        66
+      ],
+      "survived": 3
+    },
+    {
+      "scenario": "displaced",
+      "deployed": 4,
+      "burst": 4,
+      "hit": 4,
+      "damage": [
+        17.712,
+        17.712,
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        22,
+        13,
+        13
+      ],
+      "survived": 0
+    },
+    {
+      "scenario": "lead_shot",
+      "deployed": 3,
+      "burst": 2,
+      "hit": 2,
+      "damage": [
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        13
+      ],
+      "survived": 0
+    },
+    {
+      "scenario": "dodge",
+      "deployed": 3,
+      "burst": 3,
+      "hit": 3,
+      "damage": [
+        17.712,
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        13,
+        13
+      ],
+      "survived": 0
+    },
+    {
+      "scenario": "third_party_hit",
+      "deployed": 4,
+      "burst": 4,
+      "hit": 4,
+      "damage": [
+        17.712,
+        17.712,
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        13,
+        13,
+        13
+      ],
+      "survived": 0
+    },
+    {
+      "scenario": "two_targets",
+      "deployed": 2,
+      "burst": 2,
+      "hit": 2,
+      "damage": [
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        4
+      ],
+      "survived": 0
+    },
+    {
+      "scenario": "sideways",
+      "deployed": 4,
+      "burst": 4,
+      "hit": 4,
+      "damage": [
+        17.712,
+        17.712,
+        17.712,
+        17.712
+      ],
+      "gaps": [
+        35,
+        13,
+        13
+      ],
+      "survived": 0
+    }
+  ],
+  "network": {
+    "ownerOnly": true,
+    "teammateDenied": true,
+    "visitorRecovered": true,
+    "corner": {
+      "player": [
+        0.3,
+        0.0,
+        5.7
+      ],
+      "spawn": [
+        0.31001,
+        1.19,
+        5.68999
+      ],
+      "inventory": [
+        3,
+        2,
+        3
+      ]
+    },
+    "visitorLocalConfig": false,
+    "profilesMatch": true,
+    "remoteRecipes": 3,
+    "railLead": 5,
+    "bounce": 0.41
+  },
+  "translated": {
+    "zh_cn": 105,
+    "en_us": 105,
+    "zh_tw": 105,
+    "ja_jp": 105,
+    "ko_kr": 105,
+    "ru_ru": 105,
+    "de_de": 105,
+    "fr_fr": 105,
+    "es_es": 105,
+    "pt_br": 105
+  },
+  "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4"
+}

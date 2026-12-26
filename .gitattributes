@@ -1,0 +1,5 @@
+# Generated resources are checked byte-for-byte by the release tooling.
+* -text
+*.png binary
+*.ogg binary
+*.bbmodel -diff

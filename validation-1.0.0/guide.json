@@ -1,0 +1,39 @@
+{
+  "htmlSha256": "e0e912dd4da5183d737e5c9b2b281a34a2170aca0788c82c7f94a0958a635628",
+  "bills": 30,
+  "angles": 10,
+  "displays": [
+    {
+      "view": "rail",
+      "width": 1160
+    },
+    {
+      "view": "kit",
+      "width": 882
+    },
+    {
+      "view": "spider",
+      "width": 1030
+    },
+    {
+      "view": "duel",
+      "width": 350
+    },
+    {
+      "view": "trajectory",
+      "width": 1080
+    },
+    {
+      "view": "pocket",
+      "width": 360
+    },
+    {
+      "view": "mobile",
+      "width": 320
+    },
+    {
+      "view": "icons",
+      "width": 1024
+    }
+  ]
+}

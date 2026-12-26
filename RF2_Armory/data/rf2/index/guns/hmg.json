@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.hmg",
+  "tooltip": "rf2.gun.hmg.desc",
+  "display": "rf2:hmg",
+  "data": "rf2:hmg",
+  "type": "mg",
+  "sort": 13
+}

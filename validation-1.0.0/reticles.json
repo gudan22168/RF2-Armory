@@ -1,0 +1,151 @@
+{
+  "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+  "centerChecks": {
+    "pistol": {
+      "clear": [
+        113,
+        244.0
+      ],
+      "target": [
+        561,
+        255.0
+      ]
+    },
+    "nicw": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        807,
+        255.0
+      ]
+    },
+    "railgun": {
+      "clear": [
+        113,
+        255.0
+      ],
+      "target": [
+        451,
+        255.0
+      ]
+    },
+    "mkap97": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        693,
+        255.0
+      ]
+    },
+    "nano_mp": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        599,
+        255.0
+      ]
+    },
+    "machine_pistol": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        597,
+        255.0
+      ]
+    },
+    "precision_rifle": {
+      "clear": [
+        113,
+        245.0
+      ],
+      "target": [
+        618,
+        255.0
+      ]
+    },
+    "shotgun": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        662,
+        255.0
+      ]
+    },
+    "assault_rifle": {
+      "clear": [
+        113,
+        248.0
+      ],
+      "target": [
+        887,
+        255.0
+      ]
+    },
+    "silenced_smg": {
+      "clear": [
+        113,
+        246.0
+      ],
+      "target": [
+        680,
+        255.0
+      ]
+    },
+    "sniper_rifle": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        525,
+        255.0
+      ]
+    },
+    "hmg": {
+      "clear": [
+        113,
+        247.0
+      ],
+      "target": [
+        768,
+        255.0
+      ]
+    },
+    "nano_gl": {
+      "clear": [
+        113,
+        246.0
+      ],
+      "target": [
+        859,
+        255.0
+      ]
+    },
+    "wasp": {
+      "clear": [
+        113,
+        248.0
+      ],
+      "target": [
+        699,
+        255.0
+      ]
+    }
+  },
+  "lenses": [
+    "precision_rifle",
+    "sniper_rifle",
+    "railgun"
+  ],
+  "railShot": true
+}

@@ -1,0 +1,128 @@
+{
+  "parent": "builtin/entity",
+  "gui_light": "front",
+  "textures": {
+    "particle": "rf2_reticles:item/spider_bomb"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        -13,
+        0
+      ],
+      "translation": [
+        0,
+        0.15,
+        0
+      ],
+      "scale": [
+        1.09,
+        1.09,
+        1.09
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.8,
+        0
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.64
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        -20,
+        5
+      ],
+      "translation": [
+        -1.95,
+        4.28,
+        -0.38
+      ],
+      "scale": [
+        0.59,
+        0.59,
+        0.59
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        59,
+        -11,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0.8
+      ],
+      "scale": [
+        0.59,
+        0.59,
+        0.59
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        10,
+        -20,
+        5
+      ],
+      "translation": [
+        -1.95,
+        4.28,
+        -0.38
+      ],
+      "scale": [
+        0.59,
+        0.59,
+        0.59
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        59,
+        -11,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0.8
+      ],
+      "scale": [
+        0.59,
+        0.59,
+        0.59
+      ]
+    }
+  }
+}

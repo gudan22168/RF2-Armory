@@ -1,0 +1,110 @@
+{
+  "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+  "runs": {
+    "tactical": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "inventory": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "craft6": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "cover": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "tbank": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "shoot": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "pcltest": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "recheck": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "upgrade": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "passage": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "slot": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "volley": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "shots": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "film": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "demo": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "language": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "coop6-duohost": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "coop6-duoguest": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    },
+    "perf": {
+      "sha256": "07ae98c3601404014ff5bd93c507e8aed7bad8096301d1b1e25c86c02874f2b4",
+      "version": "1.20.1-47.4.29",
+      "exported": 237
+    }
+  },
+  "prior": "7328c75b0f1897958b02102ec4dc4ae22912ff4ab7b880ec0267239dec822cac",
+  "changes": 141,
+  "phases": [
+    1,
+    6,
+    2,
+    3,
+    4
+  ],
+  "impact": 17.712
+}

@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+[[mods]]
+modId="rf2_reticles"
+version="1.0.0"
+displayName="RF2 Armory"
+displayURL="https://github.com/gudan22168/RF2-Armory"
+authors="gudan22168"
+description="A sci-fi arsenal for TaCZ with alternate fire, deployable spider bombs, custom optics and an armory workbench."
+[[dependencies.rf2_reticles]]
+modId="tacz"
+mandatory=true
+versionRange="[1.2.0-hotfix,1.3)"
+ordering="AFTER"
+side="BOTH"

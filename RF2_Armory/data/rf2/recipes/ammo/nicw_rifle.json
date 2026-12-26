@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "minecraft:copper_ingot"
+      },
+      "count": 10
+    },
+    {
+      "item": {
+        "item": "minecraft:gunpowder"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "id": "tacz:308",
+    "group": "rf2:ammo",
+    "count": 48
+  }
+}

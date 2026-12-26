@@ -1,0 +1,46 @@
+{
+  "model": "rf2:gun/wasp",
+  "texture": "rf2:gun/wasp",
+  "hud": "rf2:gun/hud/wasp",
+  "slot": "rf2:gun/slot/wasp",
+  "animation": "rf2:wasp",
+  "use_default_animation": "rifle",
+  "state_machine": "tacz:default_state_machine",
+  "player_animator_3rd": "tacz:rifle_default.player_animation",
+  "iron_zoom": 1.15,
+  "model_fov": 60,
+  "zoom_model_fov": 54,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ground": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "fixed": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "scale": 0.69,
+    "smoke_scale": 0.45,
+    "smoke_particle_count": 5
+  },
+  "sounds": {
+    "shoot": "rf2:wasp/fire",
+    "shoot_3p": "rf2:wasp/fire",
+    "draw": "rf2:pistol/draw",
+    "put_away": "rf2:pistol/holster",
+    "dry_fire": "rf2:pistol/empty"
+  },
+  "show_crosshair": true
+}

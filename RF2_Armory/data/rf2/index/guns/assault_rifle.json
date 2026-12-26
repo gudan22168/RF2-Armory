@@ -1,0 +1,8 @@
+{
+  "name": "rf2.gun.assault_rifle",
+  "tooltip": "rf2.gun.assault_rifle.desc",
+  "display": "rf2:assault_rifle",
+  "data": "rf2:assault_rifle",
+  "type": "rifle",
+  "sort": 10
+}

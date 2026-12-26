@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RF2 军械库 · 整合包编辑器</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101314;--ink:#f3efe7;--muted:#b2b7b8;--line:#393e3e;--paper:#1a1e1f;--red:#ff6347;--heat:#ffd48d;--sea:#7bdcc8;--mono:Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #4a5051;border-radius:4px;background:#171b1d;min-width:0}
+button,select,summary{cursor:pointer}button{font-weight:600;padding:8px 14px;white-space:nowrap;background:#232829}
+button:hover,select:hover,summary:hover{border-color:var(--heat);color:var(--heat)}
+button:disabled{opacity:.5;cursor:default}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+a{color:var(--heat)}code,pre,.num{font:14px/1.5 var(--mono);color:var(--heat);overflow-wrap:anywhere}p{margin:5px 0;color:var(--muted)}
+h1,h2,h3{line-height:1.32;margin:0;font-weight:700}h1{font-size:19px}h2{font-size:24px}h3{font-size:16px}
+small{color:var(--muted);font-size:12px}b{font-weight:700}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grow{flex:1;min-width:0}
+.frame{max-width:1344px;margin:auto;padding:0 32px}
+header{border-top:3px solid var(--red);background:#141819;border-bottom:1px solid var(--line);position:sticky;z-index:2;top:0}
+header .frame{display:flex;align-items:center;min-height:78px;gap:14px;padding-top:11px;padding-bottom:11px}
+header .brand{width:45px;height:45px;flex-shrink:0}
+.strap{letter-spacing:.14em;font:11px/1.45 var(--mono);color:var(--muted);margin-top:4px}
+.hot{background:var(--red);color:#170f0b;border-color:var(--red)}.hot:hover{background:#ff8069;color:#120d0b}
+.tiny{border:0;background:none;color:var(--muted);padding:5px;font-size:12px}
+.counter{color:var(--heat);font-weight:600}
+main.frame{display:grid;grid-template-columns:244px minmax(0,1fr);gap:25px;margin:22px auto 32px}
+aside{position:sticky;top:103px;align-self:start;max-height:calc(100vh - 116px);display:flex;flex-direction:column;gap:12px}
+#search{display:block;width:100%;padding:9px 12px;background:#1a1e1f}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tabs button{border:0;background:transparent;color:#c6cccc;border-radius:0;border-bottom:2px solid var(--line);padding:7px 0}
+.tabs button[aria-pressed=true]{border-color:var(--red);color:white;background:#35231e}
+#list{overflow:auto;scrollbar-width:thin;min-height:0}
+.pick{display:flex;gap:10px;align-items:center;border:0;border-left:3px solid transparent;border-bottom:1px solid #2c3232;padding:6px 10px 6px 5px;border-radius:0;text-align:left;background:transparent;width:100%;min-height:51px;font-weight:500;white-space:normal}
+.pick:hover{background:#1d2223}.pick[aria-pressed=true]{background:#34231f;border-left-color:var(--red);color:#fff5e9}
+.pick .id{display:block;font:11px/1.5 var(--mono);color:#a0a8a8}.pick .tag{font-size:12px;color:var(--heat)}
+.glyph{width:55px;height:37px;display:grid;place-items:center;flex-shrink:0}
+.glyph img,.glyph svg,.art img,.art svg{max-width:100%;height:100%;object-fit:contain;display:block;min-height:0}.glyph img.ammo{max-width:34px}
+main section{min-width:0}
+.banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,33%);align-items:center;background:linear-gradient(112deg,#252b2b 33%,#1d2324 68%,#262321);border:1px solid #434846;margin-bottom:14px;overflow:hidden;border-radius:5px}
+#summary{padding:21px 0 21px 22px}
+.kicker{color:var(--heat);font:12px/1.5 var(--mono);margin-bottom:6px;letter-spacing:.06em}
+#summary p{margin:10px 0 0;font-size:13px}#summary p b{color:var(--sea)}
+.art{height:146px;position:relative;display:flex;justify-content:center;align-items:center;background:linear-gradient(90deg,transparent,#1b1f1c22 60%),repeating-linear-gradient(125deg,transparent,transparent 11px,#c1b69f0a 12px,#c1b69f0a 13px);padding:5px 12px}
+.art:after{content:"";position:absolute;bottom:0;right:0;width:62px;height:6px;background:repeating-linear-gradient(120deg,var(--red),var(--red) 4px,transparent 4px,transparent 7px)}
+.art img,.art svg{width:100%;filter:drop-shadow(3px 7px 6px #0006)}.art svg,.art img.ammo{max-height:108px}
+article,.bar,details{background:var(--paper);border:1px solid var(--line);padding:18px 20px;border-radius:5px;margin-bottom:14px}
+article h3{flex:1;min-width:100px}article h3:before{content:"";display:inline-block;width:4px;height:14px;transform:skew(-13deg);margin-right:9px;background:var(--red);vertical-align:-1px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin-top:14px}
+.field{min-width:0}.field label{display:block;color:#e1e1d9;margin-bottom:4px;font-size:13px}.control{position:relative}
+input[type=number]{width:100%;font:bold 17px/1.4 var(--mono);padding:8px 8px 8px 11px;background:#101415;appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+.control input{padding-right:57px}.changed input,.changed select{border-color:#bd9557;color:var(--heat)}
+.control span{position:absolute;right:11px;top:10px;color:var(--muted);font-size:12px;pointer-events:none}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:3px;font-size:12px;color:#a9afb0;flex-wrap:wrap}
+.meta button{padding:1px 0;color:var(--heat);font-weight:500}
+#form input:invalid,#form input[aria-invalid=true]{outline:1px solid var(--red);border-color:var(--red)}
+.subtle{font-size:13px}.subtle strong{color:var(--sea)}
+.curve{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.curve svg{width:100%;height:auto;max-height:138px;display:block;margin:3px auto 0}
+.curve .swatch{display:inline-block;width:12px;height:3px;vertical-align:4px;margin-right:5px}
+.chip{color:var(--sea);font:12px/1.5 var(--mono)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 78px 40px;align-items:center;gap:9px;margin-top:9px}
+.mrow input{width:100%;padding:8px 10px;height:39px;line-height:1.3}
+.mrow [type=text]{font:14px var(--mono);background:#101415}
+.mrow button{font-size:18px;line-height:1;padding:8px;color:var(--muted)}
+.matlabel{color:var(--muted);font-size:12px;padding:0 2px}.add{margin-top:11px;padding:5px 10px;font-size:13px}
+.note{color:#b8c8c4;border-left:2px solid var(--sea);background:#20302e;padding:8px 12px;margin-top:12px;font-size:13px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 16px}.bar button{padding:5px 9px;font-size:13px}
+#mobilePick{display:none;width:100%;padding:9px}
+details{padding:11px 16px}summary{font-weight:600}details p{margin:9px 0 3px}details ul{margin:5px 0;padding-left:21px}
+#status{color:var(--sea);font-size:13px}.warn{color:#ffa08e!important}
+dialog{padding:20px;width:min(710px,94vw);background:#191e20;color:var(--ink);border:1px solid #4c5352;border-radius:5px}dialog::backdrop{background:#050707cc}
+pre{white-space:pre-wrap;max-height:48vh;overflow:auto;background:#0b0e10;padding:14px;color:#d0e4dd;border:1px solid #3e494a}
+#alert{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;z-index:6;background:#2a3b3b;box-shadow:0 3px 30px #0009;padding:10px 18px;border-left:3px solid var(--sea);border-radius:3px;overflow-wrap:anywhere}
+#alert.warn{background:#442521;border-color:var(--red)}
+footer{font-size:12px;text-align:center;color:var(--muted);padding:12px 0}button[hidden],[hidden]{display:none!important}
+@media(max-width:1030px){.frame{padding:0 18px}main.frame{gap:16px;grid-template-columns:208px minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.glyph{width:42px}.pick{gap:7px}
+header .brand{width:35px}header .frame{gap:9px}header button{padding:8px 11px}h1{font-size:17px}}
+@media(max-width:780px){main.frame{display:block;margin-top:15px}.frame{padding:0 13px}header .frame{flex-wrap:wrap;gap:9px}header .strap{display:none}header .brand{height:33px}.counter{font-size:13px}header{position:static}header .actions{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr)}aside{position:static;max-height:none;margin-bottom:12px;gap:8px}#list{display:none}#mobilePick{display:block}#search{padding:7px 10px}article{padding:14px}h2{font-size:21px}.art{height:120px}.banner{grid-template-columns:minmax(0,1fr) minmax(100px,29%)}#summary{padding:14px 0 14px 15px}.bar{padding:10px 12px}.bar #status{flex-basis:100%}.mrow{grid-template-columns:minmax(0,1fr) 62px 33px;gap:7px}.mrow [type=text]{font-size:12px}.fields{gap:11px}.kicker{font-size:11px}.field label{font-size:12px}.meta{font-size:11px}.meta button{font-size:11px}.control span{right:7px}.row{gap:7px}}
+@media(max-width:420px){h1{font-size:16px}.frame{padding:0 10px}header button{padding:8px 4px}h2{font-size:18px}.art{padding:2px 6px}.control input{font-size:16px;padding-left:8px;padding-right:40px}.field .control span{font-size:10px}.mrow{grid-template-columns:minmax(0,1fr) 48px 29px;gap:6px}.mrow input{padding:7px 6px}article{padding:12px}.bar{gap:6px}.bar button{padding:5px 8px}.bar .tiny{padding:3px}#summary p{font-size:12px}.banner{grid-template-columns:minmax(0,1fr) 28%}}
+</style>
+<body>
+<header><div class="frame">
+<svg class="brand" viewBox="0 0 56 56" fill="#ff6347" aria-hidden="true"><path d="M2 9h39l-7 10H2zM2 23h27l-7 10H2zM2 37h16l-7 10H2zM50 9h5L29 47H18z"/></svg>
+<div class="grow"><h1>RF2 整合包编辑器</h1><div class="strap">ARMORY &nbsp;/&nbsp; %%VERSION%% &nbsp; · &nbsp; FORGE 1.20.1</div></div>
+<span id="count" class="counter" aria-live="polite">0 项改动</span>
+<div class="row actions">
+<button id="import">导入配置</button><input hidden id="file" type="file" accept=".json,application/json">
+<button id="view">预览 JSON</button><button class="hot" id="save">导出配置 ↓</button>
+</div></div></header>
+<main class="frame">
+<aside>
+<input type="search" id="search" placeholder="搜索名称或 ID" aria-label="搜索名称或 ID">
+<nav class="tabs" id="tabs" aria-label="分类"></nav>
+<div id="list"></div>
+<select id="mobilePick" aria-label="选择装备"></select>
+<small id="hits"></small>
+</aside>
+<section>
+<div class="banner"><div id="summary"></div><div class="art" id="art"></div></div>
+<div class="bar">
+<div id="status" class="grow" role="status">本地离线编辑</div>
+<button id="undo">撤销</button><button id="clear">重置全部</button>
+</div>
+<details id="help">
+<summary>如何让配置生效</summary>
+<p>导出 <code>rf2-armory.json</code>，放到游戏实例或服务器的 <code>config</code> 文件夹。已有配置请先导入并保留原件。</p>
+<p>进世界后用 <code>/reload</code> 重载，收起并重新拿出正在使用的枪。没有命令权限时重启服务端或重新进入单人世界。联机时以服务端设置为准。</p>
+<p>只导出与默认值不同的项目。恢复默认会移除对应覆盖，已改用料的配方会替换整张材料清单。修改弹匣容量前请先卸弹，特别是双弹匣武器。</p>
+<p>此页不读取游戏文件，也不联网。关闭前请导出保存。材料 ID 可填已安装模组的物品，实际注册情况由游戏校验。</p>
+</details>
+<div id="form"></div>
+<footer>RF2 ARMORY &nbsp; / &nbsp; %%VERSION%% &nbsp; · &nbsp; 仅修改当前草稿</footer>
+</section>
+</main>
+<datalist id="materials"></datalist>
+<dialog id="preview"><div class="row"><h2 class="grow" id="dlgTitle">配置预览</h2><button id="close">关闭</button></div>
+<p>保存到 <code>config/rf2-armory.json</code>。未列出的数值沿用枪包设置。</p>
+<pre id="code" tabindex="0"></pre>
+<div class="row"><span class="grow" id="copyStatus"></span><button id="copy">复制 JSON</button><button class="hot" id="download">导出配置 ↓</button></div>
+</dialog>
+<div id="alert" role="status" hidden></div>
+<script id="data" type="application/json">%%RF2_DATA%%</script>
+<script>
+"use strict";
+const $=key=>document.getElementById(key);
+const {schema,items,profile,materials}=JSON.parse($("data").textContent);
+const types={frag_grenade:["#9bc071"],fire_grenade:["#ff8847"],shock_grenade:["#4fccff"],satchel:["#e45a45"],spider_bomb:["#64e2cc"],spider_bomb_pvp:["#ff5a49"]};
+%%RF2_ICONS%%
+
+const groups={gun:"枪械",custom:"投掷物",ammo:"弹药",shared:"通用"};
+const modes={shotgun:"普通霰弹",shotgun_fire:"燃烧霰弹",nicw:"步枪",nicw_gl:"榴弹发射器"};
+const labels={damage:["基础伤害","点"],ammo_amount:["弹匣容量","发"],rpm:["射速","RPM"],headshot:["爆头倍率","倍"],armor_ignore:["护甲穿透率","0–1"],speed:["弹速","格/秒"],blast_damage:["爆炸伤害","点"],blast_radius:["爆炸半径","格"],burst_bpm:["三连发组内射速","RPM"],radius:["作用半径","格"],fuse_ticks:["引信时间","刻"],burn_seconds:["最长燃烧","秒"],duration_ticks:["最长干扰","刻"],stagger_ticks:["怪物踉跄","刻"],detect:["警戒半径","格"],reach:["起跳距离","格"],spacing_ticks:["同目标命中间隔","刻"],rebound:["法向反弹系数",""],bounce_ticks:["首次反弹后引信","刻"],sticky_ticks:["黏附延时","刻"],scatter_ticks:["散射基础延时","刻"],lead_ticks:["玩家受击前导","刻"],grenade_ticks:["手雷投掷冷却","刻"],device_ticks:["蜘蛛与炸药冷却","刻"],count:["每次产量","个"]};
+const hints={frag_grenade:"离手开始计时。实墙能遮挡伤害。",fire_grenade:"燃烧时长填 0 可关闭持续燃烧，是否点燃仍受 TaCZ 配置控制。",shock_grenade:"踉跄时间填 0 时，地面怪保留减速与虚弱，但不会被强制侧移。",satchel:"引信从贴附时开始计时，地形破坏沿用 TaCZ 设置。",spider_bomb:"猎怪型和对战型共用这组数值，配方各自独立。间隔下限为 10 刻，以配合目标受击保护。",nano_gl:"系数越低，反弹越弱。高速撞击仍有限高，倒计时从第一次命中开始。",mkap97:"散射模式每枚微型榴弹另有 0 至 2 刻的随机延时。每组最多消耗 5 枚。",railgun:"磁轨光束先发出，经过设定刻数才结算对玩家的伤害。",throw:"影响快捷投掷和手持投掷。一次投掷会让所有投掷物进入同一段冷却。"};
+const names={pistol:"RF2 制式手枪",machine_pistol:"RF2 冲锋手枪",nano_mp:"Nano MP",silenced_smg:"消音冲锋枪",shotgun:"RF2 霰弹枪",assault_rifle:"突击步枪",nicw:"NICW",precision_rifle:"精确步枪",sniper_rifle:"狙击步枪",hmg:"重机枪",mkap97:"MKAP-97",nano_gl:"Nano GL",wasp:"WASP 火箭筒",railgun:"磁轨枪"};
+items.push({id:"throw",name:"投掷冷却",group:"shared"});
+const byId=Object.fromEntries(items.map(it=>[it.id,it]));
+const title=it=>names[it.id]||it.name;
+const groupOf=it=>it.id==="spider_bomb_pvp"?"spider_bomb":it.id;
+const glyph=it=>it.group==='shared'?'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M24 6h12M30 6v7M45 19l4-4M30 23v11l8 5" fill="none" stroke="#ffd48d" stroke-width="4"/><circle cx="30" cy="34" r="20" fill="none" stroke="#ff6347" stroke-width="4"/></svg>':icon(it);
+const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
+const attrs=s=>escapeHtml(s);
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const nonempty=o=>Object.keys(o).length>0;
+const max=131072;
+const specs={},base={guns:{},recipes:{},field:{}};
+for(const [id,entries] of Object.entries(schema.guns)){
+  base.guns[id]=clone(entries);
+  for(const k in entries) specs['guns/'+id+'/'+k]={...schema.parameters[k],base:entries[k]};
+}
+for(const [id,entries] of Object.entries(schema.field)){
+  base.field[id]={};
+  for(const k in entries){
+    specs['field/'+id+'/'+k]=entries[k];
+    base.field[id][k]=entries[k].base;
+  }
+}
+for(const it of items)if(it.recipe){
+  base.recipes[it.recipe]={materials:Object.entries(it.parts),count:it.qty};
+  if(it.group!=="gun")specs['recipes/'+it.recipe+'/count']={integer:true,base:it.qty,min:1,max:schema.recipes[it.recipe]};
+}
+let s=clone(base),active="pistol",group="gun",history6=[],lastSaved="",lastInput="",alertTimer=0;
+const path=(section,id,k)=>section+"/"+id+"/"+k;
+const split=p=>[p.slice(0,p.indexOf("/")),p.slice(p.indexOf("/")+1,p.lastIndexOf("/")),p.slice(p.lastIndexOf("/")+1)];
+function get(p,state=s){const [a,b,k]=split(p);return state[a][b][k]}
+function set(p,v,state=s){const [a,b,k]=split(p);state[a][b][k]=v}
+function announce(text,error=false){
+  $("alert").textContent=text;$("alert").hidden=false;$("alert").className=error?"warn":"";
+  clearTimeout(alertTimer);alertTimer=setTimeout(()=>$("alert").hidden=true,error?6500:3300);
+}
+function remember(input=""){
+  if(input&&input===lastInput)return;
+  if(history6.length>=70)history6.shift();
+  history6.push(clone(s));lastInput=input;
+}
+function numeric(p,v){
+  const spec=specs[p];
+  return !!spec&&typeof v==="number"&&Number.isFinite(v)&&(!spec.integer||Number.isInteger(v))&&v>=spec.min&&v<=spec.max;
+}
+function recipeIssues(arr){
+  const errs=new Set(),seen=new Map();
+  for(let i=0;i<arr.length;i++){
+    let [key,n]=arr[i];
+    if(typeof key!=="string" || key.length>192 || !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(key) || key==="minecraft:air")errs.add(i);
+    if(seen.has(key)){errs.add(i);errs.add(seen.get(key))}
+    seen.set(key,i);
+    if(!Number.isInteger(n)||n<1||n>64)errs.add(i);
+  }
+  return errs;
+}
+function delta(state=s){
+  const d={version:1,guns:{},recipes:{},field:{}},issues=[],dirty=new Set();
+  let count=0;
+  for(const p in specs){
+    const [a,id,k]=split(p),v=get(p,state);
+    if(!numeric(p,v))issues.push({a,id,k,msg:id+" 的"+labels[k][0]+"应为 "+specs[p].min+" 至 "+specs[p].max+(specs[p].integer?" 的整数":"")});
+    if(v!==specs[p].base){(d[a][id]??={})[k]=v;dirty.add(a+"/"+id);count++}
+  }
+  for(const [id,r] of Object.entries(state.recipes)){
+    const a="recipes",m=r.materials;
+    if(m.length<1||m.length>6||recipeIssues(m).size)issues.push({a,id,msg:id+" 的材料应为 1 至 6 种不同的物品，每种 1 至 64 个。请检查名称空间与物品 ID。"});
+    if(!equal(m,base.recipes[id].materials)){
+      (d.recipes[id]??={}).materials=Object.fromEntries(m);
+      dirty.add("recipes/"+id);count++;
+    }
+  }
+  const raw=JSON.stringify(d,null,2)+"\n";
+  if(raw.length>max)issues.push({msg:"文件超过 128 KiB，请缩短材料 ID。"});
+  return {d,issues,raw,dirty,count};
+}
+function isDirty(it,data){
+  return (it.modes||[]).some(id=>data.dirty.has("guns/"+id))||data.dirty.has("field/"+groupOf(it))||data.dirty.has("recipes/"+it.recipe);
+}
+function showChoices(){
+  const query=$("search").value.trim().toLowerCase();
+  const visible=items.filter(it=>query?(it.name+" "+title(it)+" "+it.id+" "+(it.modes||[]).join(" ")).toLowerCase().includes(query):it.group===group);
+  $("tabs").innerHTML=Object.entries(groups).map(([k,name])=>'<button data-group="'+k+'" aria-pressed="'+(k===group&&!query)+'">'+name+'</button>').join("");
+  $("list").innerHTML=visible.map(it=>'<button class="pick" data-id="'+it.id+'" aria-pressed="'+(it.id===active)+'"><span class="glyph">'+glyph(it)+'</span><span class="grow">'+title(it)+'<span class="id">'+it.id+'</span></span><span class="tag" hidden>●</span></button>').join("");
+  $("hits").textContent=visible.length?(query?"搜索结果":"当前分类")+"  "+visible.length+" 项":"未找到匹配的装备";
+  $("mobilePick").innerHTML=(visible.some(it=>it.id===active)?"":'<option value="">选择装备</option>')+visible.map(it=>'<option value="'+it.id+'">'+title(it)+'</option>').join("");
+  $("mobilePick").value=visible.some(it=>it.id===active)?active:"";
+}
+function numberBox(p){
+  const [a,id,k]=split(p),spec=specs[p],u=labels[k],v=get(p);
+  const unit=k==="count"&&id.startsWith("ammo/")&&byId[id.slice(5)].group==="ammo"?"发":u[1];
+  const label=k==="damage"&&profile[id]?.pellets>1?"整次伤害":u[0];
+  const fieldId="in-"+p.replaceAll("/","-");
+  return '<div class="field"><label for="'+fieldId+'">'+label+'</label><div class="control"><input id="'+fieldId+'" data-num="'+p+'" value="'+(v??"")+'" type="number" required step="'+(spec.integer?1:'any')+'" min="'+spec.min+'" max="'+spec.max+'" aria-describedby="'+fieldId+'-limits"><span>'+unit+'</span></div><div class="meta"><span id="'+fieldId+'-limits">'+spec.min+' – '+spec.max+'</span><button class="tiny" data-default="'+p+'" title="恢复为 '+spec.base+'">默认 '+spec.base+'</button></div></div>';
+}
+function card(a,id,heading){
+  const props=Object.keys(s[a][id]);
+  const note=a==="field"?hints[id]:"";
+  let subtitle=a==="field"?"机制参数":"射击参数";
+  if(a==="guns"&&profile[id].pellets>1)subtitle+=" · 每次 "+profile[id].pellets+" 枚";
+  if(a==="guns"&&id==="assault_rifle")subtitle+=" · 组内射速只影响三连发";
+  return '<article><div class="row"><h3>'+heading+'</h3><small>'+subtitle+'</small><button class="tiny" data-reset="'+a+'/'+id+'">重置本组</button></div><div class="fields">'+props.map(k=>numberBox(path(a,id,k))).join("")+'</div>'+
+   (a==="guns"&&profile[id].curve.length?'<div class="curve" data-curve="'+id+'"></div>':"")+
+   (note?'<div class="note">'+note+'</div>':"")+'</article>';
+}
+function recipeCard(it){
+  const id=it.recipe,rows=s.recipes[id].materials;
+  let html='<article><div class="row"><h3>军械台配方</h3><span class="chip">rf2:'+id+'</span><button class="tiny" data-reset="recipes/'+id+'">重置配方</button></div>';
+  if(it.group==="gun")html+='<p class="subtle">每次制造一把武器。修改原料时请保留完整清单。</p>';
+  else html+='<div class="fields">'+numberBox("recipes/"+id+"/count")+'</div>';
+  html+='<div class="mrow matlabel"><span>材料 ID</span><span>数量</span></div>';
+  rows.forEach(([key,n],i)=>{
+    html+='<div class="mrow" data-row="'+i+'"><input aria-label="材料 '+(i+1)+' 的物品 ID" list="materials" type="text" maxlength="192" spellcheck="false" autocomplete="off" placeholder="minecraft:iron_ingot" value="'+attrs(key)+'" data-ingredient="'+i+'"><input aria-label="材料 '+(i+1)+' 的数量" type="number" min="1" max="64" required step="1" value="'+(n??"")+'" data-amount="'+i+'"><button aria-label="移除第 '+(i+1)+' 种材料" data-remove="'+i+'" '+(rows.length===1?"disabled":"")+'>×</button></div><small data-label="'+i+'"></small>';
+  });
+  return html+'<div class="row"><button class="add" id="add" '+(rows.length>=6?"disabled":"")+'>＋ 添加材料</button><small style="margin-top:11px">'+rows.length+' / 6 种</small></div></article>';
+}
+function curve(el){
+  const id=el.dataset.curve;
+  const b=base.guns[id].damage,entry=s.guns[id].damage;
+  if(!numeric("guns/"+id+"/damage",entry)){el.textContent="输入有效伤害后可查看衰减。";return}
+  const points=profile[id].curve;
+  const end=Number(points.at(-2)?.distance||40)*1.26;
+  const xs=[0,...points.map(z=>z.distance==="infinite"?end:Number(z.distance))];
+  const W=510,H=99,top=13;
+  const x=i=>16+xs[i]/end*(W-48);
+  const y=n=>H-n/(1.19*Math.max(b,entry))*(H-top);
+  const line=(m,color,opacity,width,dash)=>points.map((z,i)=>{
+    const high=y(z.damage*m),next=y((points[i+1]||z).damage*m);
+    return '<path d="M'+x(i)+' '+high+' H'+x(i+1)+' V'+next+'" stroke="'+color+'" opacity="'+opacity+'" stroke-width="'+width+'" fill="none" stroke-dasharray="'+dash+'"/>';
+  }).join("");
+  const marks=points.map((z,i)=>{
+    const v=z.damage*entry/b,mid=(x(i)+x(i+1))/2;
+    return '<path d="M'+x(i+1)+' 12V100" stroke="#424747" stroke-dasharray="3 4"/>'+
+      '<text text-anchor="middle" x="'+mid+'" y="'+(y(v)-7)+'" fill="#ffd48d" font-weight="bold">'+Number(v.toFixed(2))+'</text>'+
+      '<text text-anchor="middle" x="'+x(i+1)+'" y="119" fill="#b7c0bf">'+(z.distance==="infinite"?"更远":z.distance+" 格")+'</text>';
+  }).join("");
+  el.innerHTML='<div class="row"><b class="grow">距离与伤害</b><small><i class="swatch" style="background:var(--heat)"></i>当前值</small><small><i class="swatch" style="background:#88918f"></i>原始值</small></div>'+
+    '<svg viewBox="0 0 510 126" role="img" aria-label="距离与伤害的分段图" font-family="Consolas, sans-serif" font-size="13"><path d="M16 12V100H478" fill="none" stroke="#56605e"/>'+
+    line(1,"#a8b2ae",.9,1.7,"4 4")+line(entry/b,"#ffd48d",1,2.8,"none")+marks+'</svg>'+
+    '<small>各段伤害等比调整。图中未计入护甲或其他倍率。</small>';
+}
+function panel(){
+  const it=byId[active],extra=groupOf(it);
+  $("art").innerHTML=glyph(it);
+  const category=groups[it.group],prefix=it.group==="custom"?"rf2_reticles:":it.group==="shared"?"field.":"rf2:";
+  const summary=it.group==="custom"?it.id==="spider_bomb"?"猎怪型只锁定怪物。":it.id==="spider_bomb_pvp"?"对战型也会锁定敌对玩家。":"引信、效果和合成用料可单独修改。":it.group==="shared"?"所有投掷物共用一个冷却计时。":it.group==="ammo"?"设置每次的产量和完整材料清单。":it.modes.length>1?"两套弹匣分别调整，共用一条武器配方。":profile[it.id]?.curve.length?"改动伤害时同步换算距离衰减。":it.id==="railgun"?"分别设置命中伤害和光束前导时间。":"直击伤害和范围伤害分别设置。";
+  $("summary").innerHTML='<div class="kicker">'+category+' &nbsp;/&nbsp; '+(it.group==="ammo"?"rf2:"+it.recipe:prefix+it.id)+'</div><h2>'+title(it)+'</h2><p>'+summary+'</p>';
+  let content="";
+  if(it.modes)for(const id of it.modes)content+=card("guns",id,modes[id]||"枪械参数");
+  if(s.field[extra])content+=card("field",extra,extra==="spider_bomb"?"蜘蛛炸弹 · 两型通用":extra==="throw"?"投掷间隔":it.group==="gun"?"特殊机制":"投掷效果");
+  if(it.recipe)content+=recipeCard(it);
+  $("form").innerHTML=content;refresh();
+}
+function refresh(){
+  const data=delta();
+  $("count").textContent=data.count+" 项改动";
+  $("status").textContent=data.issues.length?"请修正 "+data.issues.length+" 处设置 · "+data.issues[0].msg:
+    !data.count?"默认值 · 导出时只保留改动":data.raw===lastSaved?"与上次导入或导出一致":"有未导出的改动";
+  $("status").className="grow"+(data.issues.length?" warn":"");
+  $("save").disabled=$("view").disabled=$("download").disabled=data.issues.length>0;
+  $("undo").disabled=!history6.length;$("clear").disabled=!data.count;
+  document.querySelectorAll("#list .pick").forEach(b=>b.querySelector(".tag").hidden=!isDirty(byId[b.dataset.id],data));
+  document.querySelectorAll("[data-num]").forEach(input=>{
+    const p=input.dataset.num,box=input.closest(".field"),spec=specs[p];
+    box.classList.toggle("changed",spec.base!==get(p));
+    input.setAttribute("aria-invalid",!numeric(p,get(p)));
+    const btn=box.querySelector("button");
+    btn.disabled=get(p)===spec.base;btn.textContent=(btn.disabled?"默认 ":"恢复 ")+spec.base;
+    const limits=box.querySelector(".meta span"),v=get(p);
+    limits.textContent=p.endsWith("_ticks")&&numeric(p,v)?Number((v/20).toFixed(2))+" 秒":spec.min+" – "+spec.max;
+    limits.title="范围 "+spec.min+" – "+spec.max;
+  });
+  const it=byId[active];
+  if(it.recipe){
+    const rows=s.recipes[it.recipe].materials,errs=recipeIssues(rows);
+    document.querySelectorAll("[data-row]").forEach(el=>{
+      const n=Number(el.dataset.row),key=rows[n][0];
+      const caption=document.querySelector('[data-label="'+n+'"]');
+      caption.textContent=errs.has(n)?"检查 ID、数量或重复项":materials[key]||"请确认游戏中有此物品";
+      caption.className=errs.has(n)?"warn":"";
+      el.classList.toggle("changed",!equal(rows[n],base.recipes[it.recipe].materials[n]));
+      el.querySelectorAll("input").forEach(x=>x.setAttribute("aria-invalid",errs.has(n)));
+    });
+  }
+  document.querySelectorAll(".curve").forEach(curve);
+}
+function choose(id){
+  if(!own(byId,id))return;
+  const changed=active!==id;
+  active=id;group=byId[id].group;lastInput="";showChoices();panel();
+  if(changed && window.scrollY>0)window.scrollTo(0,0);
+  const pick=document.querySelector('#list [aria-pressed="true"]');
+  if(pick&&$("list").clientHeight){
+    const outer=$("list").getBoundingClientRect(),inner=pick.getBoundingClientRect();
+    if(inner.top<outer.top || inner.bottom>outer.bottom)$("list").scrollTop+=inner.top-outer.top-18;
+  }
+}
+$("search").addEventListener("input",()=>{
+  const q=$("search").value.trim();
+  showChoices();refresh();
+  const first=document.querySelector("#list button");
+  if(q&&first && !document.querySelector('#list [aria-pressed="true"]'))choose(first.dataset.id);
+});
+$("mobilePick").onchange=e=>choose(e.target.value);
+$("tabs").onclick=e=>{
+ const b=e.target.closest("[data-group]");if(!b)return;
+ $("search").value="";choose(items.find(it=>it.group===b.dataset.group).id);
+};
+$("list").onclick=e=>{let b=e.target.closest("[data-id]");if(b)choose(b.dataset.id)};
+$("materials").innerHTML=Object.entries(materials).map(([k,v])=>'<option value="'+attrs(k)+'">'+escapeHtml(v)+'</option>').join("");
+$("form").addEventListener("focusout",()=>lastInput="");
+$("form").oninput=e=>{
+ const elem=e.target;
+ if(elem.tagName!=="INPUT")return;
+ const data=elem.dataset,rec=byId[active].recipe;
+ const v=elem.value===""||!Number.isFinite(elem.valueAsNumber)?null:elem.valueAsNumber;
+ if(data.num){
+   remember(data.num);set(data.num,v);
+ }else if(data.ingredient!=null){
+   remember(rec+"key"+data.ingredient);s.recipes[rec].materials[Number(data.ingredient)][0]=elem.value.trim();
+ }else if(data.amount!=null){
+   remember(rec+"count"+data.amount);s.recipes[rec].materials[Number(data.amount)][1]=v;
+ }
+ refresh();
+};
+$("form").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const data=b.dataset,r=byId[active].recipe;
+ remember();
+ if(data.default)set(data.default,specs[data.default].base);
+ else if(data.reset){
+   const i=data.reset.indexOf("/"),a=data.reset.slice(0,i),id=data.reset.slice(i+1);
+   s[a][id]=clone(base[a][id]);
+ }else if(data.remove!=null)s.recipes[r].materials.splice(Number(data.remove),1);
+ else if(b.id==="add")s.recipes[r].materials.push(["",1]);
+ panel();
+ if(b.id==="add")Array.from(document.querySelectorAll("[data-ingredient]")).at(-1).focus();
+};
+$("clear").onclick=()=>{remember();s=clone(base);panel();announce("已恢复默认，仍可撤销。")};
+$("undo").onclick=()=>{if(history6.length){lastInput="";s=history6.pop();panel()}};
+function verify(ok,err){if(!ok)throw new Error(err)}
+// Reject duplicate keys before converting the same number-only schema as Forge.
+function parseConfig(body){
+  verify(new TextEncoder().encode(body).length<=max,"文件超过 128 KiB");
+  const raw=body.replace(/^\ufeff/,"");
+  let i=0;
+  const skip=()=>{while(i<raw.length && /[\t\n\r ]/.test(raw[i]))i++};
+  function tok(){
+    skip();const start=i;
+    verify(raw[i++]==='"',"第 "+i+" 个字符处应有字段名");
+    while(i<raw.length&&raw[i]!=='"'){if(raw[i]==="\\")i++;i++}
+    verify(raw[i++]==='"',"字段名缺少引号");
+    const k=JSON.parse(raw.slice(start,i));
+    verify(/^[a-z0-9_.:/-]{1,192}$/.test(k),"字段名不合法");
+    return k;
+  }
+  function dict(depth){
+    skip();verify(depth<=3 && raw[i++]==="{","配置结构错误");
+    const r=Object.create(null);skip();
+    if(raw[i]==="}"){i++;return r}
+    while(i<raw.length){
+      const k=tok();verify(!own(r,k),"重复字段 "+k);
+      skip();verify(raw[i++]===":","字段缺少分隔符");skip();
+      if(raw[i]==="{")r[k]=dict(depth+1);
+      else{
+        const match=/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][-+]?\d+)?/.exec(raw.slice(i));
+        verify(match&&match[0].length<=32,"须填写数值 · "+k);
+        const value=Number(match[0]);
+        const [m,power="0"]=match[0].toLowerCase().split("e");
+        const scale=(m.split(".")[1]||"").length-Number(power);
+        verify(Number.isFinite(value) && Math.abs(scale)<64,"数值超出精度范围 · "+k);
+        if(Number.isInteger(value) && scale>0){
+          const digits=m.replace(/[-.]/g,"");
+          verify(!/[1-9]/.test(digits.slice(-scale)),"数值精度过高 · "+k);
+        }
+        r[k]=value;i+=match[0].length;
+      }
+      skip();
+      if(raw[i]==="}"){i++;return r}
+      verify(raw[i++]===",","第 "+i+" 个字符处缺少逗号");
+    }
+    throw new Error("配置内容不完整");
+  }
+  const r=dict(0);skip();verify(i===raw.length,"JSON 末尾存在多余内容");
+  const obj=x=>x!==null&&typeof x==="object";
+  for(const key of Object.keys(r))verify(["version","guns","recipes","field"].includes(key),"未知分组 "+key);
+  verify(!own(r,"version")||r.version===1,"不支持该配置版本");
+  const next=clone(base);
+  for(const a of ["guns","recipes","field"]){
+    if(!own(r,a))continue;
+    verify(obj(r[a]),"无效分组 "+a);
+    for(const [id,ch] of Object.entries(r[a])){
+      verify(own(next[a],id)&&obj(ch),"没有此项目 "+id);
+      for(const [k,v] of Object.entries(ch)){
+        if(a==="recipes"&&k==="materials"){
+          verify(obj(v),"材料应为物品与数量的对应表");
+          next[a][id].materials=Object.entries(v);
+        }else{
+          verify(own(specs,path(a,id,k)) && typeof v==="number","不支持 "+id+" 的 "+k);
+          next[a][id][k]=v;
+        }
+      }
+    }
+  }
+  const d=delta(next);if(d.issues.length)throw new Error(d.issues[0].msg);
+  return next;
+}
+function loadFile(raw){
+  const next=parseConfig(raw);
+  remember();s=next;lastSaved=delta().raw;
+  const d=delta();
+  $("search").value="";choose((items.find(it=>isDirty(it,d))||items[0]).id);
+  announce("导入完成，共 "+d.count+" 项改动。可撤销。");
+}
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    verify(file.size<=max,"文件超过 128 KiB");
+    loadFile(await file.text());
+  }catch(err){announce("未导入 · "+err.message,true)}
+  finally{e.target.value=""}
+};
+function save(){
+ const d=delta();if(d.issues.length)return;
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([d.raw],{type:"application/json"}));
+ a.href=url;a.download="rf2-armory.json";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ lastSaved=d.raw;refresh();
+ if($("preview").open)$("preview").close();
+ announce("已请求下载。将 rf2-armory.json 放进实例的 config 文件夹。");
+}
+$("save").onclick=$("download").onclick=save;
+$("view").onclick=()=>{
+ const d=delta();if(d.issues.length)return;
+ $("code").textContent=d.raw;$("copyStatus").textContent="";$("preview").showModal();
+};
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("code").textContent);$("copyStatus").textContent="已复制"}
+ catch(_){
+   const range=document.createRange();range.selectNodeContents($("code"));
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$("copyStatus").textContent="已选中，请按 Ctrl+C";
+ }
+};
+$("close").onclick=()=>$("preview").close();
+window.addEventListener("beforeunload",e=>{const d=delta();if(d.raw!==(lastSaved||delta(base).raw)){e.preventDefault();e.returnValue=""}});
+choose("pistol");
+</script>
+</body>
+</html>
