@@ -1,3 +1,27 @@
+# 1.1.0-beta.2 · Public beta · 2026-12-26
+
+This is the first public 1.1 beta. It includes the optional integrations and railgun fixes described below for beta.1 and 1.0.1-rc1.
+
+- Shock grenades slow exposed players by 15% for the disorientation period. Mob effects and control mapping are unchanged.
+- Overlapping MKAP-97 charges in the same volley detonate in two waves, about 12 ticks apart, in both firing modes. Single hits and the first wave retain their original fuses.
+- Added server overrides for both changes, including independent opt-outs, to the offline editor.
+- Added Forge tests for old and new damage, alternate settings, partial magazines, switching weapons in flight and changing teams between explosions.
+
+# 1.1.0-beta.1 · Local test build · 2026-12-26
+
+- Added server-side protection for RF2 direct hits, blasts, status effects and spider bombs. All four settings default to on. Friendly bodies still intercept projectiles and trigger fuses. Delayed attacks evaluate each victim at impact.
+- Added optional FTB Teams membership, live TACZ CS Bot and Armory Protocol factions, and synchronized reticle contacts. A shared match takes priority over party membership. Changing sides or becoming infected disarms previously deployed spiders.
+- Bots use range, cover, clusters and nearby teammates to choose modes, manage dual magazines and spend a limited supply of grenades and PvP spiders. Bot railguns wait for a visible target, cool down between shots and aim less accurately. Player railgun accuracy stays unchanged.
+- Added optional support for the Forge BLOCK-HOLES port. By default, RF2 rounds can perforate cover while keeping the block. Protected match maps keep whole blocks even when destruction is enabled elsewhere. Private FTB claims and spawn protections take precedence.
+- Added 14 world settings to the offline editor and remeasured Nano GL trajectories. Existing balance and crafting overrides remain in the original JSON file.
+- Includes the third-person muzzle fixes from 1.0.1-rc1. Client and server must both use network protocol 10. The required game dependency remains TaCZ. Optional mods are distributed separately.
+
+# 1.0.1-rc1 · Local test build
+
+- The third-person rail beam and muzzle flash now start at the rendered barrel. The rifle kicks back along the rails. Turning, moving away or swapping items leaves the previous trail in world space.
+- The rail gun now renders on TaCZ’s two-handed rifle rig when the player selects a left main hand.
+- Damage, penetration, first-person recoil, gun data, recipes and network protocol 9 are unchanged.
+
 # 1.0.0 · 2026-12-26
 
 RF2 Armory 1.0.0 is the first stable release for Minecraft Java 1.20.1 and Forge 47.x. It includes 14 firearms, 6 throwables, a survival workbench, 30 workbench recipes and 10 languages.

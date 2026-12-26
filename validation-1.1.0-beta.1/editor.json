@@ -1,0 +1,62 @@
+{
+  "htmlSha256": "1949867525e6fd270ff9f77623f8a5910a1a70ba3f7ae5f2e86ce6b3f0c03ccd",
+  "cases": [
+    {
+      "name": "combat",
+      "width": 1300,
+      "height": 890
+    },
+    {
+      "name": "combat_bot",
+      "width": 920,
+      "height": 750
+    },
+    {
+      "name": "combat_pad",
+      "width": 680,
+      "height": 836
+    },
+    {
+      "name": "combat_phone",
+      "width": 375,
+      "height": 690
+    },
+    {
+      "name": "combat_small",
+      "width": 320,
+      "height": 590
+    },
+    {
+      "name": "combat_wide",
+      "width": 750,
+      "height": 340
+    },
+    {
+      "name": "json_pistol",
+      "width": 1300,
+      "height": 920
+    },
+    {
+      "name": "json_field",
+      "width": 900,
+      "height": 960
+    },
+    {
+      "name": "json_recipe",
+      "width": 770,
+      "height": 1020
+    },
+    {
+      "name": "json_narrow",
+      "width": 320,
+      "height": 990
+    },
+    {
+      "name": "json_phone",
+      "width": 375,
+      "height": 1100
+    }
+  ],
+  "settings": 14,
+  "invalidImports": 13
+}

@@ -1,6 +1,7 @@
 package rf2.reticles.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.tacz.guns.api.item.IGun;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -11,13 +12,27 @@ import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import rf2.reticles.DualClient;
 import rf2.reticles.GrenadePose;
 import rf2.reticles.DualPistols;
+import rf2.reticles.RailShot;
 
 @Mixin(value=ItemInHandLayer.class, priority=1200, remap=false)
 abstract class PairedHeldItems {
+    // TaCZ's two-handed rifle rig draws only the right-hand slot and cancels
+    // the left pass. A left-handed railgun otherwise has no rendered muzzle.
+    // Change this layer's slot selection only, never the player's inventory.
+    @ModifyVariable(method="m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
+        at=@At("STORE"),ordinal=0,require=0)
+    private boolean rf2$railSlot(boolean right,PoseStack pose,MultiBufferSource buffers,int light,LivingEntity actor,
+                                float a,float b,float partial,float d,float e,float f) {
+        if(right || !(actor instanceof Player))return right;
+        var main=actor.m_21205_();
+        return main.m_41720_() instanceof IGun gun && RailShot.GUN.equals(gun.getGunId(main));
+    }
+
     @Inject(method="m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
         at=@At("HEAD"),cancellable=true)
     private void rf2$bothHands(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity,

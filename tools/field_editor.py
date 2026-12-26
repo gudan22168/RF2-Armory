@@ -2,6 +2,7 @@
 import json
 from field_tuning import ROOT,DATA,rules,SCHEMA,read
 from field_manual import assets,catalog,material
+from field_combat import dialog
 
 def build():
     schema=rules()
@@ -29,6 +30,7 @@ def build():
     d=dict(schema=schema,items=items,profile=profile,materials={'minecraft:'+k:v for k,v in material.items()})
     body=json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     page=page.replace('%%RF2_DATA%%',body).replace('%%RF2_ICONS%%',icon).replace('%%VERSION%%',version)
+    page=page.replace('%%COMBAT%%',dialog())
     assert '%%' not in page
     out=ROOT/f'RF2-Armory-{version}-整合包编辑器.html'
     out.write_text(page,'utf8',newline='\n')

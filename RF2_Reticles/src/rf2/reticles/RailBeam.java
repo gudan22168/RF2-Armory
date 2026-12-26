@@ -1,6 +1,8 @@
 package rf2.reticles;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.tacz.guns.client.model.BedrockGunModel;
 import com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator;
 import com.tacz.guns.api.event.common.GunShootEvent;
 import com.tacz.guns.api.event.common.GunFireEvent;
@@ -24,13 +26,30 @@ import java.util.ArrayList;
 
 @Mod.EventBusSubscriber(modid="rf2_reticles",value=Dist.CLIENT)
 public final class RailBeam {
-    private record Flash(Vec3 start,Vec3 end,double born,float delay,boolean scoped,boolean remote,int lead) {}
+    private record Flash(Vec3 start,Vec3 end,double born,float delay,boolean scoped,boolean remote,int lead,RailMuzzle muzzle) {}
     private record Launch(ClientLevel world,Vec3 muzzle,Vec3 aim,double tick,boolean scoped) {}
     private static Launch launch;
     private static Flash ignition;
     private static final int LIFE=14,REMOTE_LIFE=16;
     private static final ArrayList<Flash> flashes=new ArrayList<>();
     private static ClientLevel scene;
+    // Capture the level pass before the entity renderer adds its own
+    // transforms. This also handles free cameras, roll and front view.
+    private static final Matrix4f inverseView=new Matrix4f();
+    private static Vec3 cameraOrigin;
+    private static float partialTick;
+    private static boolean inverted;
+
+    public static void align(PoseStack pose,BedrockGunModel model,LivingEntity holder) {
+        if(cameraOrigin==null || holder.m_9236_()!=scene)return;
+        if(!inverted){inverseView.invert();inverted=true;}
+        RailMuzzle active=null;
+        for(int i=flashes.size()-1;i>=0;i--) {
+            var muzzle=flashes.get(i).muzzle;
+            if(muzzle!=null && muzzle.shooter==holder){active=muzzle;break;}
+        }
+        RailMuzzle.align(pose,model,holder,inverseView,cameraOrigin,partialTick,active);
+    }
 
     private static double clock(Minecraft mc) {
         return mc.f_91073_.m_46467_()+(double)mc.m_91296_();
@@ -88,13 +107,18 @@ public final class RailBeam {
         double now=clock(mc);
         if(now-launch.tick>4 || !mc.f_91066_.m_92176_().m_90612_())return;
         launch=new Launch(launch.world,launch.muzzle,launch.aim,now,launch.scoped);
-        ignition=new Flash(launch.muzzle,launch.aim,now,0,launch.scoped,false,1);
+        ignition=new Flash(launch.muzzle,launch.aim,now,0,launch.scoped,false,1,null);
     }
 
     private static void sceneChanged(ClientLevel world) {
-        flashes.clear();
+        flashes.clear();cameraOrigin=null;
         scene=world;
         if(launch!=null && launch.world!=world){launch=null;ignition=null;}
+    }
+
+    @SubscribeEvent
+    public static void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) {
+        sceneChanged(null);
     }
 
     static void receive(RailShot shot) {
@@ -106,6 +130,7 @@ public final class RailBeam {
         var right=forward.m_82537_(Math.abs(forward.f_82480_)>.999 ? new Vec3(0,0,1):new Vec3(0,1,0)).m_82541_();
         var up=right.m_82537_(forward);
         int side=shooter instanceof LivingEntity living && living.m_5737_()==HumanoidArm.LEFT ? -1:1;
+        // Used only if the shooter or the gun is not drawn on this client.
         Vec3 start=shot.start().m_82549_(forward.m_82490_(.85)).m_82549_(right.m_82490_(side*.24))
             .m_82549_(up.m_82490_(-.19));
         boolean local=shooter==mc.f_91074_;
@@ -128,7 +153,8 @@ public final class RailBeam {
             } else delay=2;
         }
         if(flashes.size()>=64)flashes.remove(0);
-        flashes.add(new Flash(start,shot.end(),born,delay,scoped,!local,shot.lead()));
+        RailMuzzle muzzle=!first && shooter instanceof LivingEntity actor ? new RailMuzzle(actor,shot,born,local?LIFE:REMOTE_LIFE) : null;
+        flashes.add(new Flash(start,shot.end(),born,delay,scoped,!local,shot.lead(),muzzle));
     }
 
     // Only the local scoped shot is composited above the blue tint. Other
@@ -149,7 +175,7 @@ public final class RailBeam {
         RailLensBeam.draw(g,shot.start,shot.end,age/LIFE,focal,left,top,width,height,pixel);
     }
 
-    // Retract only the trailing end, on the same straight segment. The ray never follows the lifted muzzle.
+    // First-person trails retract on the line recorded before recoil.
     static double tail(float elapsed) {
         // Interpolate perceived length. A fixed world-space cut removes most
         // of the visible beam in the first metre when seen from the muzzle.
@@ -159,7 +185,17 @@ public final class RailBeam {
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent e) {
+        if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY ||
+           (cameraOrigin==null && e.getStage()==RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS)) {
+            var level=Minecraft.m_91087_().f_91073_;
+            if(scene!=level)sceneChanged(level);
+            inverseView.set(e.getPoseStack().m_85850_().m_252922_());
+            inverted=false;
+            cameraOrigin=e.getCamera().m_90583_();
+            partialTick=e.getPartialTick();
+        }
         if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;
+        cameraOrigin=null;
         var mc=Minecraft.m_91087_();
         if(scene!=mc.f_91073_)sceneChanged(mc.f_91073_);
         if(scene==null || (flashes.isEmpty() && ignition==null))return;
@@ -178,9 +214,13 @@ public final class RailBeam {
             float age=(float)Math.max(0,now-flash.born);
             float fade=flash.remote ? 1-RailRipples.smooth((age-6f)/(REMOTE_LIFE-6f))
                     :1-RailRipples.smooth((age-5f)/(LIFE-5f));
-            Vec3 a=flash.start.m_82546_(camera),b=flash.end.m_82546_(camera);
+            Vec3 socket=flash.muzzle==null ? null : flash.muzzle.sample();
+            Vec3 start=socket!=null ? socket : flash.start;
+            Vec3 a=start.m_82546_(camera),b=flash.end.m_82546_(camera);
             Vec3 span=b.m_82546_(a);
-            if(!flash.remote)a=a.m_82549_(span.m_82490_(tail(age+flash.delay)));
+            // A visible third-person trail fades at its source. Retracting its
+            // near end would leave a bright gap in front of a stationary gun.
+            if(!flash.remote && socket==null)a=a.m_82549_(span.m_82490_(tail(age+flash.delay)));
             if(i<0) {
                 // Under four blocks of visible light and no collision or damage prediction.
                 b=flash.start.m_82546_(camera).m_82549_(span.m_82490_(.05));
@@ -210,7 +250,7 @@ public final class RailBeam {
                         flare(out,pose,center,side,up,lens,alpha);
                     }
                 }
-                if(age>11)a=a.m_82549_(b.m_82546_(a).m_82490_(.12*RailRipples.smooth((age-11)/5)));
+                if(age>11 && socket==null)a=a.m_82549_(b.m_82546_(a).m_82490_(.12*RailRipples.smooth((age-11)/5)));
             }
             // A quick zoom-out can expose this segment at high magnification.
             double scale=flash.scoped && mc.f_91066_.m_92176_().m_90612_() ? .22 : 1;

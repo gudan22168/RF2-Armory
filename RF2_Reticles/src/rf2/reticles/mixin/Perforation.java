@@ -1,0 +1,74 @@
+package rf2.reticles.mixin;
+
+import com.tacz.guns.entity.EntityKineticBullet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import net.minecraft.world.phys.Vec3;
+import java.util.BitSet;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import rf2.reticles.TerrainPolicy;
+
+@Pseudo
+@Mixin(targets="dev.perforation.Impacts",remap=false)
+abstract class Perforation {
+    // The Grid call receives the projectile ID but no owner. Carry only the
+    // current bullet ID to the carve call. No entity or level survives this method.
+    @Unique private static final ThreadLocal<Integer> rf2$limited=new ThreadLocal<>();
+    @Inject(method="hit",at=@At("HEAD"),cancellable=true)
+    private static void rf2$permission(EntityKineticBullet bullet,ClipContext ray,BlockHitResult hit,BlockState state,
+                                      @Coerce Object effects,CallbackInfoReturnable<Boolean> callback){
+        if(!TerrainPolicy.mayMark(bullet,hit.m_82425_())){
+            rf2$limited.remove();callback.setReturnValue(null);return;
+        }
+        if(bullet.m_9236_() instanceof ServerLevel level && TerrainPolicy.preserve(level,bullet))
+            rf2$limited.set(bullet.m_19879_());
+        else rf2$limited.remove();
+    }
+    @Inject(method="hit",at=@At("RETURN"))
+    private static void rf2$complete(CallbackInfoReturnable<Boolean> callback){
+        rf2$limited.remove();
+    }
+
+    // Once a protected block reaches the break threshold, trace through its existing holes
+    // with zero cutting budget. Without this, sustained fire leaves an invisible solid block.
+    @Unique private static final String RF2_CARVE="Ldev/perforation/Grid;carve("
+            +"Ljava/util/BitSet;Ljava/util/BitSet;Lnet/minecraft/world/phys/Vec3;"
+            +"Lnet/minecraft/world/phys/Vec3;DDIDZ)Ldev/perforation/Grid$Path;";
+    @Unique private static boolean rf2$atLimit(BitSet solid,BitSet holes,int seed){
+        Integer id=rf2$limited.get();
+        if(id==null || id!=seed || holes.cardinality()*3<solid.cardinality()*2)return false;
+        BitSet lost=(BitSet)holes.clone();
+        lost.and(solid);
+        return lost.cardinality()*3>=solid.cardinality()*2;
+    }
+    @ModifyArg(method="hit",at=@At(value="INVOKE",target=RF2_CARVE),index=7)
+    private static double rf2$budget(BitSet solid,BitSet holes,Vec3 start,Vec3 dir,double length,double radius,
+                                     int seed,double budget,boolean opening){
+        return rf2$atLimit(solid,holes,seed)?0:budget;
+    }
+    @ModifyArg(method="hit",at=@At(value="INVOKE",target=RF2_CARVE),index=8)
+    private static boolean rf2$opening(BitSet solid,BitSet holes,Vec3 start,Vec3 dir,double length,double radius,
+                                       int seed,double budget,boolean opening){
+        return opening && !rf2$atLimit(solid,holes,seed);
+    }
+
+    @Redirect(method="hit",at=@At(value="INVOKE",
+            target="Lnet/minecraft/server/level/ServerLevel;m_46953_(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;)Z"))
+    private static boolean rf2$limit(ServerLevel level,BlockPos pos,boolean drop,Entity owner,
+                                    EntityKineticBullet bullet,ClipContext ray,BlockHitResult hit,
+                                    BlockState state,@Coerce Object effects){
+        return TerrainPolicy.destroy(level,pos,drop,owner,bullet);
+    }
+}

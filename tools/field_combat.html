@@ -1,0 +1,214 @@
+<dialog id="combat" aria-labelledby="combatTitle">
+  <div class="c-top">
+    <div class="row"><div class="grow">
+      <div class="strap">SERVERCONFIG &nbsp; / &nbsp; RF2-COMBAT.TOML</div>
+      <h2 id="combatTitle">阵营与联动</h2>
+    </div><button id="c-close" autofocus>返回装备</button></div>
+    <p>单独保存到存档的 <code>serverconfig/rf2-combat.toml</code>。重进世界或重启服务端后生效。</p>
+  </div>
+  <div id="c-scroll" tabindex="0">
+    <div id="c-sections"></div>
+    <details id="c-text"><summary>预览 TOML</summary><pre id="c-raw"></pre></details>
+  </div>
+  <div class="c-bottom">
+    <div id="c-msg" role="status" aria-live="polite"></div>
+    <div class="row">
+      <button id="c-import">导入 TOML</button>
+      <input type="file" id="c-file" hidden accept=".toml,text/plain,application/toml">
+      <button id="c-reset">默认值</button><button id="c-undo" disabled>撤销</button>
+      <span class="grow"></span>
+      <button id="c-save" class="hot">导出 TOML ↓</button>
+    </div>
+  </div>
+</dialog>
+<style>
+#combat-open{display:flex;gap:8px;align-items:center;justify-content:space-between;width:100%;color:var(--sea);border-color:#366059;background:#192c2c;padding:9px 11px}
+#combat-open span{font:12px var(--mono);letter-spacing:.05em}
+#combat-open[data-dirty=true] span{color:var(--heat)}
+#combat{width:min(784px,96vw);padding:0;max-height:94vh;max-height:94dvh;background:#121617;border-top:3px solid var(--red)}
+#combat[open]{display:flex;flex-direction:column}
+.c-top,.c-bottom{background:var(--paper);padding:15px 22px;flex-shrink:0}
+.c-top{border-bottom:1px solid var(--line)}
+.c-top h2{margin-top:4px}
+.c-top p{font-size:13px;margin-bottom:0}
+.c-bottom{border-top:1px solid var(--line)}
+#c-scroll{overflow-y:auto;overscroll-behavior:contain;padding:0 22px 16px;scrollbar-color:#485455 transparent;scrollbar-width:thin}
+.c-group{margin:22px 0 10px;padding:0}
+.c-group h3{color:var(--ink);font-size:17px;display:flex;gap:10px;align-items:center}
+.c-group h3 span{color:var(--red);font:14px var(--mono)}
+.c-group p{margin:6px 0 10px;font-size:13px}
+.c-label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer}
+.c-label b{font-size:14px}
+.c-label small{display:block;font-size:12px;line-height:1.5;margin-top:2px}
+.c-label[data-edited=true] b{color:var(--heat)}
+.c-label input[type=checkbox]{appearance:none;flex:0 0 auto;position:relative;width:42px;height:24px;margin:0;border-radius:14px;cursor:pointer;background:#343c3e;border-color:#697174}
+.c-label input[type=checkbox]::before{content:"";height:16px;width:16px;position:absolute;left:3px;top:3px;border-radius:50%;background:#d5dada}
+.c-label input[type=checkbox]:checked{background:var(--sea);border-color:var(--sea)}
+.c-label input[type=checkbox]:checked::before{transform:translateX(18px);background:#112323}
+.c-number{display:grid;grid-template-columns:83px 18px;gap:5px;align-items:center;text-align:end;color:var(--muted);font-size:12px}
+.c-number input{font:15px var(--mono);padding:7px 4px 7px 9px;width:100%;color:var(--ink)}
+.c-number input[aria-invalid=true]{border-color:var(--red)}
+#c-msg{margin-bottom:8px;color:var(--sea);font-size:13px}
+#c-text{margin-top:14px;background:var(--paper);border:1px solid var(--line)}
+#c-raw{margin:8px 0 0;max-height:none;overflow-wrap:anywhere}
+#c-insight{margin-top:5px;color:var(--heat);padding:9px 12px;background:#2c241d;font-size:13px}
+@media(max-width:580px){
+ #c-scroll,.c-top,.c-bottom{padding-left:13px;padding-right:13px}
+ .c-top,.c-bottom{padding-top:10px;padding-bottom:10px}
+ .c-bottom .row{gap:5px;display:grid;grid-template-columns:repeat(4,auto)}
+ .c-bottom .grow{display:none}
+ .c-bottom button,.c-top button{padding:7px 4px;font-size:12px}
+ .c-top p{font-size:12px}
+ .c-number{grid-template-columns:67px 14px;gap:1px}
+ .c-number input{font-size:16px;padding:5px}
+ .c-label{gap:6px}
+ #combatTitle{font-size:19px}
+}
+@media(max-height:490px){.c-top .strap,.c-top p{display:none}.c-top,.c-bottom{padding-top:6px;padding-bottom:6px}#c-msg{margin-bottom:3px}}
+@media(forced-colors:active){.c-label input[type=checkbox]{appearance:auto}.c-label input[type=checkbox]::before{display:none}}
+</style>
+<script type="application/json" id="combat-spec">%%COMBAT_SPEC%%</script>
+<script>
+(()=>{
+"use strict";
+const el=id=>document.getElementById(id);
+const spec=JSON.parse(el('combat-spec').textContent);
+const sections=el('c-sections'), controls=new Map(), history=[];
+const make=(tag,cls,txt)=>{
+ const e=document.createElement(tag);
+ if(cls)e.className=cls;
+ if(txt!==undefined)e.textContent=txt;
+ return e;
+};
+spec.forEach((group,i)=>{
+ const area=make('div','c-group'),title=make('h3');
+ title.append(make('span','',String(i+1).padStart(2,'0')),group.title);
+ area.append(title,make('p','',group.hint));
+ for(const f of group.fields){
+   const row=make('label','c-label'),words=make('div','grow'),input=make('input');
+   const flag=typeof f.value==='boolean';
+   input.id='c-'+f.key;input.setAttribute('aria-label',f.title);
+   words.append(make('b','',f.title),make('small','',f.hint+(flag?'':' 范围 '+f.min+'～'+f.max+' '+f.unit+'。')));
+   row.append(words);
+   const name=group.id+'.'+f.key;
+   input.title=name;
+   if(flag){
+     input.type='checkbox';input.checked=f.value;row.append(input);
+   }else{
+     input.type='number';input.min=f.min;input.max=f.max;input.step=f.integer?'1':'any';input.value=f.value;
+     input.inputMode=f.integer?'numeric':'decimal';
+     const r=make('div','c-number');r.append(input,make('span','',f.unit));row.append(r);
+   }
+   controls.set(name,{input,f,row,flag}); area.append(row);
+ }
+ if(group.id==='bots'){const info=make('div');info.id='c-insight';area.append(info);}
+ sections.append(area);
+});
+function values(defaults=false){
+ const data={};
+ for(const [key,{input,f,flag}] of controls){
+   data[key]=defaults?f.value:flag?input.checked:input.value;
+ }
+ return data;
+}
+function replace(data){
+ for(const [key,{input,flag}] of controls){
+   if(flag)input.checked=data[key];else input.value=data[key];
+ }
+}
+function validate(f,n){
+ return Number.isFinite(n)&&n>=f.min&&n<=f.max&&(!f.integer||Number.isInteger(n));
+}
+function render(){
+ const data=values();
+ let changed=0,first='',lines=['# RF2 Armory / Forge 1.20.1'];
+ for(const s of spec){
+   lines.push('','['+s.id+']');
+   for(const f of s.fields){
+     const name=s.id+'.'+f.key, {flag,input,row}=controls.get(name);
+     const n=flag?data[name]:Number(data[name]);
+     const valid=flag||data[name]!==''&&validate(f,n);
+     if(!valid&&!first)first=f.title+' 应为 '+f.min+'～'+f.max+' 的'+(f.integer?'整数':'数值');
+     row.dataset.edited=String(n!==f.value||!valid);
+     if(row.dataset.edited==='true')changed++;
+     input.setAttribute('aria-invalid',String(!valid));
+     lines.push('  '+f.key+' = '+(!flag&&!f.integer&&Number.isInteger(n)?n.toFixed(1):String(n)));
+   }
+ }
+ const secs=key=>Number((Number(data['bots.'+key])/20).toFixed(2));
+ el('c-insight').textContent=first?'请先检查标红的参数。':'按每秒 20 刻计算，机器人需持续瞄准约 '+secs('railAimTicks')+' 秒，每枪冷却至少 '+secs('railCooldownTicks')+' 秒。玩家磁轨枪保持原样。';
+ el('c-save').disabled=!!first;
+ el('c-undo').disabled=!history.length;
+ el('c-raw').textContent=first||lines.join('\n')+'\n';
+ el('c-msg').className=first?'warn':'';
+ el('c-msg').textContent=first||(changed?changed+' 项偏离默认值':'全部为默认值')+' · 与装备 JSON 分开保存';
+ el('combat-open').dataset.dirty=String(dirty());
+ el('c-count').textContent=dirty()?'未保存':'TOML';
+}
+let baseline=JSON.stringify(values()),last=values();
+function dirty(){return baseline!==JSON.stringify(values());}
+function commit(){
+ const finish=values();
+ if(JSON.stringify(finish)!==JSON.stringify(last)){history.push(last);if(history.length>80)history.shift();}
+ last=finish;render();
+}
+function parse(text){
+ const data=values(true), seen=new Set(), groups=new Set();
+ let section='';
+ if(!text.trim())throw Error('文件为空');
+ for(const [index,l] of text.replace(/^\uFEFF/,'').split(/\r?\n/).entries()){
+   const raw=l.split('#')[0].trim();if(!raw)continue;
+   const fail=msg=>{throw Error('第 '+(index+1)+' 行 · '+msg)};
+   const g=/^\[(\w+)\]$/.exec(raw);
+   if(g){
+     section=g[1];
+     if(!spec.some(s=>s.id===section)||groups.has(section))fail('未知或重复的配置组');
+     groups.add(section);continue;
+   }
+   const m=/^(\w+)\s*=\s*(\S+)$/.exec(raw);
+   if(!m)fail('无法识别此行');
+   const key=section+'.'+m[1],entry=controls.get(key);
+   if(!entry||seen.has(key))fail('未知或重复的选项 '+key);
+   seen.add(key);
+   const v=m[2],f=entry.f;
+   if(entry.flag){
+     if(v!=='true'&&v!=='false')fail(f.title+' 只接受 true 或 false');
+     data[key]=v==='true';
+   }else{
+     if(!/^[+]?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(v) ||
+         (f.integer&&!/^[+]?\d+$/.test(v))||!validate(f,Number(v)))fail(f.title+' 格式或范围错误');
+     data[key]=Number(v);
+   }
+ }
+ if(!seen.size)throw Error('没有联动选项');
+ return data;
+}
+sections.addEventListener('input',render);
+sections.addEventListener('change',commit);
+el('combat-open').onclick=()=>{render();el('combat').showModal();};
+el('c-close').onclick=()=>el('combat').close();
+el('c-reset').onclick=()=>{replace(values(true));commit();};
+el('c-undo').onclick=()=>{if(history.length){last=history.pop();replace(last);render();}};
+el('c-import').onclick=()=>el('c-file').click();
+el('c-file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+   if(file.size>65536)throw Error('文件超过 64 KiB');
+   const data=parse(await file.text());
+   replace(data);baseline=JSON.stringify(values());commit();
+   el('c-msg').textContent='已读入选项，缺少的字段采用默认值。导出时重新生成格式与注释。';
+ }catch(err){el('c-msg').className='warn';el('c-msg').textContent='未导入 · '+err.message;}
+ finally{e.target.value='';}
+};
+el('c-save').onclick=()=>{
+ render();if(el('c-save').disabled)return;
+ const a=make('a'),url=URL.createObjectURL(new Blob([el('c-raw').textContent],{type:'text/plain;charset=utf-8'}));
+ a.href=url;a.download='rf2-combat.toml';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ baseline=JSON.stringify(values());render();
+ el('c-msg').textContent='已请求下载。请保留原件，放入存档的 serverconfig 文件夹。';
+};
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});
+render();
+})();
+</script>

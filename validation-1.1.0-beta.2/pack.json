@@ -1,0 +1,488 @@
+{
+  "version": "1.1.0-beta.2",
+  "sha256": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+  "tests": {
+    "reticles": 28,
+    "entries": 494,
+    "javaSources": 85,
+    "mixins": 36,
+    "classes": 144,
+    "json": 161,
+    "png": 107,
+    "ogg": 54,
+    "creative": 14,
+    "profiles": 16,
+    "ammoRecipes": 16,
+    "tabs": 7,
+    "throwables": 6,
+    "supplies": 10,
+    "armoryRecipes": 30,
+    "languages": 10,
+    "localizedEntries": 1050,
+    "gunOptions": 104,
+    "fieldOptions": 28,
+    "recipeOptions": 30
+  },
+  "models": {
+    "assault_rifle": {
+      "editor": 279,
+      "editorFaces": 1494,
+      "cuboids": 279,
+      "faces": 1494,
+      "planes": 2,
+      "rotated": 180,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 18,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 153030,
+      "clips": 8,
+      "atlasBytes": 61914
+    },
+    "hmg": {
+      "editor": 345,
+      "editorFaces": 1785,
+      "cuboids": 345,
+      "faces": 1785,
+      "planes": 22,
+      "rotated": 219,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 21,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 116228,
+      "clips": 8,
+      "atlasBytes": 65136
+    },
+    "machine_pistol": {
+      "editor": 251,
+      "editorFaces": 1506,
+      "cuboids": 251,
+      "faces": 1506,
+      "planes": 0,
+      "rotated": 91,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 20,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 221611,
+      "clips": 8,
+      "atlasBytes": 33648
+    },
+    "mkap97": {
+      "editor": 407,
+      "editorFaces": 2262,
+      "cuboids": 407,
+      "faces": 2262,
+      "planes": 36,
+      "rotated": 274,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 22,
+      "size": [
+        1024,
+        1024
+      ],
+      "materials": 1,
+      "pixels": 1048576,
+      "textureAlphaPixels": 650,
+      "cutoutPixels": 672440,
+      "clips": 8,
+      "atlasBytes": 131179
+    },
+    "nano_gl": {
+      "editor": 328,
+      "editorFaces": 1755,
+      "cuboids": 328,
+      "faces": 1755,
+      "planes": 5,
+      "rotated": 217,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 20,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 100693,
+      "clips": 8,
+      "atlasBytes": 77303
+    },
+    "nano_mp": {
+      "editor": 826,
+      "editorFaces": 3096,
+      "cuboids": 826,
+      "faces": 3096,
+      "planes": 372,
+      "rotated": 740,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 44,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 708,
+      "cutoutPixels": 177408,
+      "clips": 8,
+      "atlasBytes": 52948
+    },
+    "nicw": {
+      "editor": 484,
+      "editorFaces": 2319,
+      "cuboids": 484,
+      "faces": 2319,
+      "planes": 117,
+      "rotated": 319,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 77,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 201210,
+      "clips": 48,
+      "atlasBytes": 51101
+    },
+    "nicw_gl": {
+      "editor": 484,
+      "editorFaces": 2319,
+      "cuboids": 484,
+      "faces": 2319,
+      "planes": 117,
+      "rotated": 319,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 77,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 201210,
+      "clips": 48,
+      "atlasBytes": 51101
+    },
+    "pistol": {
+      "editor": 246,
+      "editorFaces": 1476,
+      "cuboids": 246,
+      "faces": 1476,
+      "planes": 0,
+      "rotated": 141,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 19,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 224314,
+      "clips": 8,
+      "atlasBytes": 31966
+    },
+    "precision_rifle": {
+      "editor": 326,
+      "editorFaces": 1931,
+      "cuboids": 326,
+      "faces": 1931,
+      "planes": 5,
+      "rotated": 199,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 21,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 719,
+      "cutoutPixels": 161019,
+      "clips": 8,
+      "atlasBytes": 66265
+    },
+    "railgun": {
+      "editor": 384,
+      "editorFaces": 2259,
+      "cuboids": 384,
+      "faces": 2259,
+      "planes": 9,
+      "rotated": 166,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 29,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 196214,
+      "clips": 8,
+      "atlasBytes": 47992
+    },
+    "shotgun": {
+      "editor": 405,
+      "editorFaces": 2425,
+      "cuboids": 405,
+      "faces": 2425,
+      "planes": 1,
+      "rotated": 280,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 19,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 167495,
+      "clips": 8,
+      "atlasBytes": 64727
+    },
+    "shotgun_fire": {
+      "editor": 405,
+      "editorFaces": 2425,
+      "cuboids": 405,
+      "faces": 2425,
+      "planes": 1,
+      "rotated": 280,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 19,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 167495,
+      "clips": 8,
+      "atlasBytes": 64727
+    },
+    "silenced_smg": {
+      "editor": 221,
+      "editorFaces": 1197,
+      "cuboids": 221,
+      "faces": 1197,
+      "planes": 1,
+      "rotated": 140,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 18,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 148375,
+      "clips": 8,
+      "atlasBytes": 61543
+    },
+    "sniper_rifle": {
+      "editor": 256,
+      "editorFaces": 1379,
+      "cuboids": 256,
+      "faces": 1379,
+      "planes": 1,
+      "rotated": 164,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 19,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 119579,
+      "clips": 8,
+      "atlasBytes": 74952
+    },
+    "wasp": {
+      "editor": 303,
+      "editorFaces": 1563,
+      "cuboids": 303,
+      "faces": 1563,
+      "planes": 17,
+      "rotated": 177,
+      "inverted": 0,
+      "duplicates": 0,
+      "UV_outside": 0,
+      "bones": 18,
+      "size": [
+        512,
+        512
+      ],
+      "materials": 1,
+      "pixels": 262144,
+      "textureAlphaPixels": 0,
+      "cutoutPixels": 63707,
+      "clips": 8,
+      "atlasBytes": 91549
+    },
+    "satchel": {
+      "editor": 44,
+      "cuboids": 44,
+      "faces": 224,
+      "planes": 0,
+      "size": [
+        64,
+        64
+      ],
+      "materials": 1,
+      "pixels": 4096,
+      "inverted": 0
+    },
+    "frag_grenade": {
+      "editor": 41,
+      "cuboids": 41,
+      "faces": 172,
+      "planes": 0,
+      "size": [
+        [
+          64,
+          64
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "materials": 2,
+      "pixels": 4352,
+      "inverted": 0,
+      "body": 32,
+      "sharedPin": 9
+    },
+    "fire_grenade": {
+      "editor": 45,
+      "cuboids": 45,
+      "faces": 180,
+      "planes": 0,
+      "size": [
+        [
+          64,
+          64
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "materials": 2,
+      "pixels": 4352,
+      "inverted": 0,
+      "body": 36,
+      "sharedPin": 9
+    },
+    "shock_grenade": {
+      "editor": 46,
+      "cuboids": 46,
+      "faces": 185,
+      "planes": 0,
+      "size": [
+        [
+          64,
+          64
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "materials": 2,
+      "pixels": 4352,
+      "inverted": 0,
+      "body": 37,
+      "sharedPin": 9
+    },
+    "spider_bomb": {
+      "editor": 41,
+      "cuboids": 28,
+      "meshes": 13,
+      "faces": 419,
+      "planes": 0,
+      "size": [
+        64,
+        64
+      ],
+      "materials": 1,
+      "pixels": 4096,
+      "inverted": 0,
+      "sharedRig": "spider_bomb"
+    },
+    "spider_bomb_pvp": {
+      "editor": 41,
+      "cuboids": 28,
+      "meshes": 13,
+      "faces": 419,
+      "planes": 0,
+      "size": [
+        64,
+        64
+      ],
+      "materials": 1,
+      "pixels": 4096,
+      "inverted": 0,
+      "sharedRig": "spider_bomb"
+    }
+  },
+  "errors": [],
+  "notes": []
+}

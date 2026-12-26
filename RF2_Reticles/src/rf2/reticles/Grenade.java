@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -111,9 +112,6 @@ public final class Grenade extends ThrowableItemProjectile implements IEntityAdd
     }
     static boolean allowed(Entity owner,LivingEntity target) {
         if(!target.m_6084_() || target.m_5833_() || target instanceof Player pl && pl.m_7500_())return false;
-        if(owner!=target && owner instanceof Player p && target instanceof Player q && !p.m_7099_(q))return false;
-        if(AmmoConfig.IGNORE_TEAM_FRIENDLY_FIRE.get() && owner!=null && owner!=target && owner.m_7307_(target)
-            && owner.m_5647_()!=null && !owner.m_5647_().m_6260_())return false;
         if(AmmoConfig.ENABLE_BULLET_DAMAGE_IGNORE_LIST.get()){
             var key=ForgeRegistries.ENTITY_TYPES.getKey(target.m_6095_());
             if(key!=null && AmmoConfig.BULLET_DAMAGE_IGNORE_LIST.get().contains(key.toString()))return false;
@@ -143,10 +141,22 @@ public final class Grenade extends ThrowableItemProjectile implements IEntityAdd
             int clear=(exposed(level,point)?1:0)+(exposed(level,target.m_146892_())?1:0);
             if(clear==0)continue;
             float factor=(float)(Math.min(1,(r-distance)/(r-1.35))*clear*.5);
+            var policy=Combat.relation(owner,target);
+            if(target instanceof SpiderBomb && policy.spider())continue;
             if(k==Kind.SHOCK) {
+                if(policy.effects())continue;
                 int time=Math.max(1,Math.round((28+68*factor)*(ArmoryRules.ticks(k.id,"duration_ticks")/96f)));
-                if(target instanceof Player)target.m_147207_(new MobEffectInstance(FieldKit.SHOCK.get(),time,0,false,false,false),owner);
-                else {
+                if(target instanceof Player) {
+                    target.m_147207_(new MobEffectInstance(FieldKit.SHOCK.get(),time,0,false,false,false),owner);
+                    int slowLevel=ArmoryRules.ticks(k.id,"slow_level");
+                    if(slowLevel>0 && target.m_21023_(FieldKit.SHOCK.get())) {
+                        // Use vanilla duration/amplifier merging. Preserve the appearance of
+                        // an existing potion and never remove unrelated effects on expiry.
+                        var prev=target.m_21124_(MobEffects.f_19597_);
+                        target.m_147207_(new MobEffectInstance(MobEffects.f_19597_,time,slowLevel-1,
+                            prev!=null && prev.m_19571_(),prev!=null && prev.m_19572_(),prev!=null && prev.m_19575_()),owner);
+                    }
+                } else {
                     var slow=ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft","slowness"));
                     var weak=ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft","weakness"));
                     if(slow!=null)target.m_147207_(new MobEffectInstance(slow,time,3,false,false,false),owner);
@@ -157,12 +167,13 @@ public final class Grenade extends ThrowableItemProjectile implements IEntityAdd
             }
             float dmg=(float)ArmoryRules.value(k.id,"damage");
             var cause=level.m_269111_().m_269036_(this,owner);
-            if(!target.m_6469_(cause,dmg*factor))continue;
-            if(k==Kind.FIRE && !target.m_5825_() && !target.m_20071_() && AmmoConfig.IGNITE_ENTITY.get()){
+            boolean protectedBlast=policy.blast();
+            if(!protectedBlast && !target.m_6469_(cause,dmg*factor))continue;
+            if(k==Kind.FIRE && !policy.effects() && !target.m_5825_() && !target.m_20071_() && AmmoConfig.IGNITE_ENTITY.get()){
                 int burn=ArmoryRules.ticks(k.id,"burn_seconds");
                 if(burn>0)target.m_20254_(Math.max(1,Math.round(burn*factor)));
             }
-            if(k==Kind.FRAG && AmmoConfig.EXPLOSIVE_AMMO_KNOCK_BACK.get()){
+            if(!protectedBlast && k==Kind.FRAG && AmmoConfig.EXPLOSIVE_AMMO_KNOCK_BACK.get()){
                 Vec3 away=point.m_82546_(center).m_82541_().m_82490_(.43*factor);
                 target.m_5997_(away.f_82479_,.16*factor,away.f_82481_);
             }

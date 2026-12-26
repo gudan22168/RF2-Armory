@@ -1,0 +1,82 @@
+{
+  "htmlSha256": "f596f427a276b4c9bf2f206a7e301a9f6cf5ecf52d921dc31dd7a96fea5fb1f6",
+  "cases": [
+    {
+      "name": "combat",
+      "width": 1300,
+      "height": 890
+    },
+    {
+      "name": "combat_bot",
+      "width": 920,
+      "height": 750
+    },
+    {
+      "name": "combat_pad",
+      "width": 680,
+      "height": 836
+    },
+    {
+      "name": "combat_phone",
+      "width": 375,
+      "height": 690
+    },
+    {
+      "name": "combat_small",
+      "width": 320,
+      "height": 590
+    },
+    {
+      "name": "combat_wide",
+      "width": 750,
+      "height": 340
+    },
+    {
+      "name": "json_pistol",
+      "width": 1300,
+      "height": 920
+    },
+    {
+      "name": "json_field",
+      "width": 900,
+      "height": 960
+    },
+    {
+      "name": "json_recipe",
+      "width": 770,
+      "height": 1020
+    },
+    {
+      "name": "json_narrow",
+      "width": 320,
+      "height": 990
+    },
+    {
+      "name": "json_phone",
+      "width": 375,
+      "height": 1100
+    },
+    {
+      "name": "shock",
+      "width": 1300,
+      "height": 1020
+    },
+    {
+      "name": "shock_mobile",
+      "width": 350,
+      "height": 1080
+    },
+    {
+      "name": "mkap",
+      "width": 1300,
+      "height": 1020
+    },
+    {
+      "name": "mkap_mobile",
+      "width": 350,
+      "height": 1670
+    }
+  ],
+  "settings": 14,
+  "invalidImports": 13
+}

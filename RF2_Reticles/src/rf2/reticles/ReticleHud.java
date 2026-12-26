@@ -11,7 +11,7 @@ import com.tacz.guns.client.event.RenderCrosshairEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.api.distmarker.Dist;
@@ -159,7 +159,8 @@ public final class ReticleHud {
             default -> 64;
         };
         if (Minecraft.m_91087_().f_91077_ instanceof EntityHitResult hit
-                && hit.m_82443_() instanceof Enemy) index++;
+                && hit.m_82443_() instanceof LivingEntity target
+                && IffClient.hostile(Minecraft.m_91087_().f_91074_,target)) index++;
         GuiGraphics graphics = event.getGuiGraphics();
         Window window = event.getWindow();
         float scale = window.m_85446_() / ((index & ~1) == 12 ? 1120f : 800f);

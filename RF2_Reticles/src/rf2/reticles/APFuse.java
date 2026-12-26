@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 /** A stuck bomblet has no further ballistic ticks. Keep the TaCZ damage
  * source for attribution, with a separate short fuse for each impact. */
@@ -34,8 +33,6 @@ public final class APFuse {
     private static final DustParticleOptions MINT = new DustParticleOptions(new Vector3f(.15f,1,.35f),.7f);
     private static final DustParticleOptions FLASH = new DustParticleOptions(new Vector3f(.82f,1,.54f),.95f);
     private static final Map<ServerLevel,List<APFuse>> ACTIVE = new HashMap<>();
-    private record Volley(long tick,double angle,int count) {}
-    private static final Map<LivingEntity,Volley> VOLLEYS = new WeakHashMap<>();
 
     /** Values resolved by TaCZ for this projectile, including the server's
      * terrain permission and damage multiplier. Both fuses use the same path. */
@@ -50,7 +47,7 @@ public final class APFuse {
     private final Vec3 offset, glow;
     private Vec3 pos;
     private final Blast blast;
-    private int remaining = ArmoryRules.ticks("mkap97","sticky_ticks");
+    private int remaining;
 
     private APFuse(EntityKineticBullet bullet, Entity target, Vec3 at, Blast blast) {
         source = bullet;
@@ -63,6 +60,7 @@ public final class APFuse {
         glow = target == null ? Vec3.f_82478_ :
                 bullet.m_20184_().m_82541_().m_82490_(-Math.min(.53,target.m_20205_()*.32));
         this.blast = blast;
+        remaining=APVolley.fuse(bullet,target,at,ArmoryRules.ticks("mkap97","sticky_ticks"));
     }
 
     @SubscribeEvent
@@ -78,19 +76,15 @@ public final class APFuse {
                 ((IForgeEntity)bullet).getPersistentData().m_128379_(BANK,true);
             return;
         }
-        if (stack.m_41720_() instanceof IGun gun && GUN.equals(gun.getGunId(stack))
-                && gun.getFireMode(stack) == FireMode.AUTO) {
+        boolean sticky=stack.m_41720_() instanceof IGun gun && GUN.equals(gun.getGunId(stack))
+                && gun.getFireMode(stack) == FireMode.AUTO;
+        double angle=APVolley.launch(shooter,bullet,sticky);
+        if (sticky) {
             // Snapshot the mode at launch, even if the shooter swaps items.
             ((IForgeEntity)bullet).getPersistentData().m_128379_(ARMED, true);
         } else {
             // Rotate the spread for each volley. The star order also keeps
             // partial volleys separated, without overriding TaCZ aim error.
-            long tick=bullet.m_9236_().m_46467_();
-            var v=VOLLEYS.get(shooter);
-            if (v==null || v.tick()!=tick || v.count()>=5)
-                v=new Volley(tick,bullet.getRandom().m_188500_()*Math.PI*2,0);
-            double angle=v.angle()+v.count()*Math.PI*.8;
-            VOLLEYS.put(shooter,new Volley(tick,v.angle(),v.count()+1));
             var velocity=bullet.m_20184_();
             double speed=velocity.m_82553_();
             var axis=velocity.m_82541_();

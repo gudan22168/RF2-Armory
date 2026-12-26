@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
@@ -74,9 +73,7 @@ public final class PrecisionScope {
         if(e.getOverlay().id().equals(VanillaGuiOverlay.CROSSHAIR.id()) && active(e.getPartialTick()))e.setCanceled(true);
     }
     private static boolean enemy(Player player, LivingEntity other) {
-        return other!=player && other.m_6084_() && !other.m_5833_() && !other.m_20145_()
-            && (other instanceof Enemy || (other instanceof Player rival && !rival.m_7500_()))
-            && !player.m_7307_(other);
+        return IffClient.hostile(player,other);
     }
     // All three weights are in degrees at 2x. Narrow the margins at higher
     // magnification so the same small screen movement changes the bearing.

@@ -2,6 +2,10 @@ package rf2.reticles.mixin;
 
 import com.tacz.guns.entity.EntityKineticBullet;
 import com.tacz.guns.util.TacHitResult;
+import com.tacz.guns.config.common.AmmoConfig;
+import net.minecraft.world.entity.Entity;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import rf2.reticles.Combat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -16,6 +20,9 @@ import rf2.reticles.APBounce;
 
 @Mixin(value=EntityKineticBullet.class,remap=false)
 abstract class APRound implements APBounce.Carrier {
+    @Shadow private boolean explosion;
+    @Shadow private boolean igniteEntity;
+    @Shadow private int igniteEntityTime;
     @Shadow private float explosionDamage;
     @Shadow private float explosionRadius;
     @Shadow private boolean explosionKnockback;
@@ -65,9 +72,27 @@ abstract class APRound implements APBounce.Carrier {
     @Inject(method="onHitEntity",at=@At("HEAD"),cancellable=true)
     private void rf2$stickToTarget(TacHitResult hit, Vec3 start, Vec3 end, CallbackInfo ci) {
         var bullet = (EntityKineticBullet)(Object)this;
-        if (!APFuse.GUN.equals(bullet.getGunId()) && !APFuse.rebound(bullet)) return;
-        if (APFuse.armed(bullet)) APFuse.attach(bullet,hit.m_82443_(),hit.m_82450_(),rf2$blast());
-        else APBounce.start(bullet,hit.m_82450_(),bullet.m_20184_().m_82541_().m_82490_(-1),true);
+        if (APFuse.GUN.equals(bullet.getGunId()) || APFuse.rebound(bullet)) {
+            if (APFuse.armed(bullet)) APFuse.attach(bullet,hit.m_82443_(),hit.m_82450_(),rf2$blast());
+            else APBounce.start(bullet,hit.m_82450_(),bullet.m_20184_().m_82541_().m_82490_(-1),true);
+            ci.cancel();
+            return;
+        }
+        if(!Combat.round(bullet) || !(bullet.m_9236_() instanceof ServerLevel))return;
+        Entity victim=EntityKineticBullet.MaybeMultipartEntity.of(hit.m_82443_()).core();
+        var policy=Combat.relation(bullet.m_19749_(),victim);
+        if(!policy.direct())return;
+        // Keep the outer TaCZ loop: it consumes one penetration or stops the projectile.
+        // A protected impact must not emit an ordinary damage/kill event or reset hurt time.
+        if(igniteEntity && AmmoConfig.IGNITE_ENTITY.get() && !policy.effects())victim.m_20254_(igniteEntityTime);
+        if(explosion)rf2$blast().detonate(bullet.m_19749_(),bullet,hit.m_82450_());
+        else Combat.contact(victim,hit.m_82450_());
         ci.cancel();
+    }
+
+    @Redirect(method="onHitEntity",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/Entity;m_20254_(I)V"))
+    private void rf2$fire(Entity victim,int seconds){
+        var bullet=(EntityKineticBullet)(Object)this;
+        if(!Combat.round(bullet) || !Combat.relation(bullet.m_19749_(),victim).effects())victim.m_20254_(seconds);
     }
 }

@@ -1,0 +1,23 @@
+# RF2 Armory / Forge 1.20.1
+
+[friendlyProtection]
+  gunHits = true
+  explosions = true
+  effects = false
+  spiders = true
+
+[teams]
+  ftbTeams = true
+  matchTeams = true
+
+[bots]
+  tactics = true
+  grenadesPerLife = 2
+  spidersPerLife = 2
+  railAimTicks = 23
+  railCooldownTicks = 70
+  railSpreadDegrees = 2.25
+
+[ballistics]
+  allowWholeBlockBreak = false
+  allGunPacks = true

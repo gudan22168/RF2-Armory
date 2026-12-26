@@ -292,6 +292,12 @@
         "max": 600,
         "integer": true
       },
+      "slow_level": {
+        "base": 1,
+        "min": 0,
+        "max": 3,
+        "integer": true
+      },
       "stagger_ticks": {
         "base": 6,
         "min": 0,
@@ -376,6 +382,12 @@
         "base": 14,
         "min": 2,
         "max": 120,
+        "integer": true
+      },
+      "wave_gap_ticks": {
+        "base": 12,
+        "min": 0,
+        "max": 20,
         "integer": true
       }
     },

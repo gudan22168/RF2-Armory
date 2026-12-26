@@ -86,11 +86,12 @@ header .brand{width:35px}header .frame{gap:9px}header button{padding:8px 11px}h1
 <div class="grow"><h1>RF2 整合包编辑器</h1><div class="strap">ARMORY &nbsp;/&nbsp; %%VERSION%% &nbsp; · &nbsp; FORGE 1.20.1</div></div>
 <span id="count" class="counter" aria-live="polite">0 项改动</span>
 <div class="row actions">
-<button id="import">导入配置</button><input hidden id="file" type="file" accept=".json,application/json">
-<button id="view">预览 JSON</button><button class="hot" id="save">导出配置 ↓</button>
+<button id="import">导入 JSON</button><input hidden id="file" type="file" accept=".json,application/json">
+<button id="view">预览 JSON</button><button class="hot" id="save">导出 JSON ↓</button>
 </div></div></header>
 <main class="frame">
 <aside>
+<button id="combat-open" aria-haspopup="dialog">阵营与联动<span id="c-count">TOML</span></button>
 <input type="search" id="search" placeholder="搜索名称或 ID" aria-label="搜索名称或 ID">
 <nav class="tabs" id="tabs" aria-label="分类"></nav>
 <div id="list"></div>
@@ -118,7 +119,7 @@ header .brand{width:35px}header .frame{gap:9px}header button{padding:8px 11px}h1
 <dialog id="preview"><div class="row"><h2 class="grow" id="dlgTitle">配置预览</h2><button id="close">关闭</button></div>
 <p>保存到 <code>config/rf2-armory.json</code>。未列出的数值沿用枪包设置。</p>
 <pre id="code" tabindex="0"></pre>
-<div class="row"><span class="grow" id="copyStatus"></span><button id="copy">复制 JSON</button><button class="hot" id="download">导出配置 ↓</button></div>
+<div class="row"><span class="grow" id="copyStatus"></span><button id="copy">复制 JSON</button><button class="hot" id="download">导出 JSON ↓</button></div>
 </dialog>
 <div id="alert" role="status" hidden></div>
 <script id="data" type="application/json">%%RF2_DATA%%</script>
@@ -131,8 +132,8 @@ const types={frag_grenade:["#9bc071"],fire_grenade:["#ff8847"],shock_grenade:["#
 
 const groups={gun:"枪械",custom:"投掷物",ammo:"弹药",shared:"通用"};
 const modes={shotgun:"普通霰弹",shotgun_fire:"燃烧霰弹",nicw:"步枪",nicw_gl:"榴弹发射器"};
-const labels={damage:["基础伤害","点"],ammo_amount:["弹匣容量","发"],rpm:["射速","RPM"],headshot:["爆头倍率","倍"],armor_ignore:["护甲穿透率","0–1"],speed:["弹速","格/秒"],blast_damage:["爆炸伤害","点"],blast_radius:["爆炸半径","格"],burst_bpm:["三连发组内射速","RPM"],radius:["作用半径","格"],fuse_ticks:["引信时间","刻"],burn_seconds:["最长燃烧","秒"],duration_ticks:["最长干扰","刻"],stagger_ticks:["怪物踉跄","刻"],detect:["警戒半径","格"],reach:["起跳距离","格"],spacing_ticks:["同目标命中间隔","刻"],rebound:["法向反弹系数",""],bounce_ticks:["首次反弹后引信","刻"],sticky_ticks:["黏附延时","刻"],scatter_ticks:["散射基础延时","刻"],lead_ticks:["玩家受击前导","刻"],grenade_ticks:["手雷投掷冷却","刻"],device_ticks:["蜘蛛与炸药冷却","刻"],count:["每次产量","个"]};
-const hints={frag_grenade:"离手开始计时。实墙能遮挡伤害。",fire_grenade:"燃烧时长填 0 可关闭持续燃烧，是否点燃仍受 TaCZ 配置控制。",shock_grenade:"踉跄时间填 0 时，地面怪保留减速与虚弱，但不会被强制侧移。",satchel:"引信从贴附时开始计时，地形破坏沿用 TaCZ 设置。",spider_bomb:"猎怪型和对战型共用这组数值，配方各自独立。间隔下限为 10 刻，以配合目标受击保护。",nano_gl:"系数越低，反弹越弱。高速撞击仍有限高，倒计时从第一次命中开始。",mkap97:"散射模式每枚微型榴弹另有 0 至 2 刻的随机延时。每组最多消耗 5 枚。",railgun:"磁轨光束先发出，经过设定刻数才结算对玩家的伤害。",throw:"影响快捷投掷和手持投掷。一次投掷会让所有投掷物进入同一段冷却。"};
+const labels={damage:["基础伤害","点"],ammo_amount:["弹匣容量","发"],rpm:["射速","RPM"],headshot:["爆头倍率","倍"],armor_ignore:["护甲穿透率","0–1"],speed:["弹速","格/秒"],blast_damage:["爆炸伤害","点"],blast_radius:["爆炸半径","格"],burst_bpm:["三连发组内射速","RPM"],radius:["作用半径","格"],fuse_ticks:["引信时间","刻"],burn_seconds:["最长燃烧","秒"],duration_ticks:["最长干扰","刻"],slow_level:["玩家缓慢等级","级"],stagger_ticks:["怪物踉跄","刻"],detect:["警戒半径","格"],reach:["起跳距离","格"],spacing_ticks:["同目标命中间隔","刻"],rebound:["法向反弹系数",""],bounce_ticks:["首次反弹后引信","刻"],sticky_ticks:["黏附延时","刻"],scatter_ticks:["散射基础延时","刻"],wave_gap_ticks:["集中命中两波间隔","刻"],lead_ticks:["玩家受击前导","刻"],grenade_ticks:["手雷投掷冷却","刻"],device_ticks:["蜘蛛与炸药冷却","刻"],count:["每次产量","个"]};
+const hints={frag_grenade:"离手开始计时。实墙能遮挡伤害。",fire_grenade:"燃烧时长填 0 可关闭持续燃烧，是否点燃仍受 TaCZ 配置控制。",shock_grenade:"玩家缓慢默认 I 级，持续时间和方向干扰一致。缓慢等级填 0 关闭玩家减速。踉跄时间填 0 关闭地面怪的强制侧移。",satchel:"引信从贴附时开始计时，地形破坏沿用 TaCZ 设置。",spider_bomb:"猎怪型和对战型共用这组数值，配方各自独立。间隔下限为 10 刻，以配合目标受击保护。",nano_gl:"系数越低，反弹越弱。高速撞击仍有限高，倒计时从第一次命中开始。",mkap97:"集中命中时第 2、4 枚延后起爆。两波间隔填 0 可关闭错峰。散射模式另有 0 至 2 刻的随机延时。",railgun:"磁轨光束先发出，经过设定刻数才结算对玩家的伤害。",throw:"影响快捷投掷和手持投掷。一次投掷会让所有投掷物进入同一段冷却。"};
 const names={pistol:"RF2 制式手枪",machine_pistol:"RF2 冲锋手枪",nano_mp:"Nano MP",silenced_smg:"消音冲锋枪",shotgun:"RF2 霰弹枪",assault_rifle:"突击步枪",nicw:"NICW",precision_rifle:"精确步枪",sniper_rifle:"狙击步枪",hmg:"重机枪",mkap97:"MKAP-97",nano_gl:"Nano GL",wasp:"WASP 火箭筒",railgun:"磁轨枪"};
 items.push({id:"throw",name:"投掷冷却",group:"shared"});
 const byId=Object.fromEntries(items.map(it=>[it.id,it]));
@@ -226,7 +227,7 @@ function showChoices(){
 function numberBox(p){
   const [a,id,k]=split(p),spec=specs[p],u=labels[k],v=get(p);
   const unit=k==="count"&&id.startsWith("ammo/")&&byId[id.slice(5)].group==="ammo"?"发":u[1];
-  const label=k==="damage"&&profile[id]?.pellets>1?"整次伤害":u[0];
+  const label=id==="mkap97"&&k==="damage"?"预留直击伤害":k==="damage"&&profile[id]?.pellets>1?"整次伤害":u[0];
   const fieldId="in-"+p.replaceAll("/","-");
   return '<div class="field"><label for="'+fieldId+'">'+label+'</label><div class="control"><input id="'+fieldId+'" data-num="'+p+'" value="'+(v??"")+'" type="number" required step="'+(spec.integer?1:'any')+'" min="'+spec.min+'" max="'+spec.max+'" aria-describedby="'+fieldId+'-limits"><span>'+unit+'</span></div><div class="meta"><span id="'+fieldId+'-limits">'+spec.min+' – '+spec.max+'</span><button class="tiny" data-default="'+p+'" title="恢复为 '+spec.base+'">默认 '+spec.base+'</button></div></div>';
 }
@@ -280,7 +281,7 @@ function panel(){
   const it=byId[active],extra=groupOf(it);
   $("art").innerHTML=glyph(it);
   const category=groups[it.group],prefix=it.group==="custom"?"rf2_reticles:":it.group==="shared"?"field.":"rf2:";
-  const summary=it.group==="custom"?it.id==="spider_bomb"?"猎怪型只锁定怪物。":it.id==="spider_bomb_pvp"?"对战型也会锁定敌对玩家。":"引信、效果和合成用料可单独修改。":it.group==="shared"?"所有投掷物共用一个冷却计时。":it.group==="ammo"?"设置每次的产量和完整材料清单。":it.modes.length>1?"两套弹匣分别调整，共用一条武器配方。":profile[it.id]?.curve.length?"改动伤害时同步换算距离衰减。":it.id==="railgun"?"分别设置命中伤害和光束前导时间。":"直击伤害和范围伤害分别设置。";
+  const summary=it.id==="mkap97"?"两种模式都靠爆炸造成伤害。调整威力请改爆炸伤害。":it.group==="custom"?it.id==="spider_bomb"?"猎怪型只锁定怪物。":it.id==="spider_bomb_pvp"?"对战型也会锁定敌对玩家。":"引信、效果和合成用料可单独修改。":it.group==="shared"?"所有投掷物共用一个冷却计时。":it.group==="ammo"?"设置每次的产量和完整材料清单。":it.modes.length>1?"两套弹匣分别调整，共用一条武器配方。":profile[it.id]?.curve.length?"改动伤害时同步换算距离衰减。":it.id==="railgun"?"分别设置命中伤害和光束前导时间。":"直击伤害和范围伤害分别设置。";
   $("summary").innerHTML='<div class="kicker">'+category+' &nbsp;/&nbsp; '+(it.group==="ammo"?"rf2:"+it.recipe:prefix+it.id)+'</div><h2>'+title(it)+'</h2><p>'+summary+'</p>';
   let content="";
   if(it.modes)for(const id of it.modes)content+=card("guns",id,modes[id]||"枪械参数");
@@ -483,5 +484,6 @@ $("close").onclick=()=>$("preview").close();
 window.addEventListener("beforeunload",e=>{const d=delta();if(d.raw!==(lastSaved||delta(base).raw)){e.preventDefault();e.returnValue=""}});
 choose("pistol");
 </script>
+%%COMBAT%%
 </body>
 </html>

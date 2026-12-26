@@ -14,6 +14,9 @@ def require(test,context):
 
 def verify():
     version=read(PACK/'assets/rf2/gunpack_info.json')['version']
+    if version in ('1.1.0-beta.1','1.1.0-beta.2'):
+        from field_integration_check import verify as verify_integration
+        return verify_integration(ROOT,version)
     details=ROOT/('validation-'+version)
     base='RF2-Armory-'+version
     jar=ROOT/(base+'.jar')

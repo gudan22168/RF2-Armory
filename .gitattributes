@@ -3,3 +3,5 @@
 *.png binary
 *.ogg binary
 *.bbmodel -diff
+# Keep the original Java line endings, including older CRLF files.
+*.java whitespace=cr-at-eol

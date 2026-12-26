@@ -8,6 +8,14 @@ Build an armory, choose a throwable and take 14 sci-fi firearms into survival. S
 
 [Download 1.0.0](https://github.com/gudan22168/RF2-Armory/releases/tag/v1.0.0) · [Installation in Chinese](RF2-Armory-1.0.0-说明.txt) · [Build notes](README-1.0.0.md) · [Test results](RF2-Armory-1.0.0-检查报告.md)
 
+## [Public beta · 1.1.0-beta.2](https://github.com/gudan22168/RF2-Armory/releases/tag/v1.1.0-beta.2)
+
+Teams can block shots without taking friendly damage. Bots can switch RF2 firing modes, plan grenade shots and take extra time to aim a railgun. Shock grenades slow exposed players, and concentrated MKAP-97 hits detonate in two waves.
+
+[Installation and optional integrations](README-1.1.0-beta.2.md) cover FTB Teams, TACZ CS Bot, Armory Protocol and BLOCK-HOLES for Forge. Install the same beta on client and server. The beta uses protocol 10. RF2 still works with just Forge and TaCZ. Choose at most **one** bot mod.
+
+[Server configuration](RF2-Armory-1.1.0-beta.2-配置指南.md) · [Validation report](RF2-Armory-1.1.0-beta.2-检查报告.md) · [Change log](CHANGELOG.md)
+
 | Rail gun | Spider Bomb · Hunter |
 | --- | --- |
 | ![A blue rail beam in the firing range](media/rail.png) | ![A teal-striped spider bomb with its legs extended](media/hunter.png) |
@@ -45,6 +53,8 @@ Server overrides live in `config/rf2-armory.json`. Use the offline editor in the
 The repository contains Java sources, game assets and 20 editable Blockbench projects. See [the build guide](README-1.0.0.md) for the exact toolchain. A stock build uses the checked-in assets. The optional generators draw the reticles and synthesize the weapon sounds without external game files.
 
 ## 中文
+
+**[公开测试版 1.1.0-beta.2](https://github.com/gudan22168/RF2-Armory/releases/tag/v1.1.0-beta.2)** 支持全武器友军保护、两款机器人的战术适配和可选的真实弹孔。电击手雷能短暂减速，MKAP-97 集中命中时分两波起爆。联机需要双端同版。两个机器人模组二选一。详见[测试版安装说明](RF2-Armory-1.1.0-beta.2-说明.txt)、[联动配置](RF2-Armory-1.1.0-beta.2-配置指南.md)和[实测报告](RF2-Armory-1.1.0-beta.2-检查报告.md)。以下保留 1.0.0 正式版资料。
 
 RF2 军械库为 TaCZ 加入 14 把枪、10 种弹药、6 种投掷物和军械台。客户端与服务端都安装同版 JAR。枪包已经内置，升级时移出旧版即可。单持 RF2 枪械时长按 **B** 选择投掷物，短按快投。直接拿着投掷物时按右键使用。青纹蜘蛛猎怪，红纹蜘蛛还会攻击允许交战的玩家。主手空着时，右键能收回自己部署的待机蜘蛛。
 

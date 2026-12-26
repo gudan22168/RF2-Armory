@@ -30,6 +30,10 @@ def main():
         members['整合包编辑器.html']=(root/(base+'-整合包编辑器.html')).read_bytes()
         members['整合包配置指南.md']=(root/(base+'-配置指南.md')).read_bytes()
         members['检查报告.md']=report.read_bytes()
+        if info['version'] in ('1.1.0-beta.1','1.1.0-beta.2'):
+            from field_combat import defaults_toml
+            members['README.md']=(root/('README-'+info['version']+'.md')).read_bytes()
+            members['rf2-combat.example.toml']=defaults_toml().encode('utf8')
         date=tuple(int(s) for s in info['date'].split('-'))+(0,0,0)
         with ZipFile(candidate,'w') as z:
             for name,content in members.items():

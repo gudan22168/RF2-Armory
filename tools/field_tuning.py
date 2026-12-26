@@ -13,11 +13,11 @@ def fields():
     return {
         'frag_grenade':dict(damage=val(18.5,0.1,500),radius=val(4.85,1.5,12),fuse_ticks=val(56,2,400,True)),
         'fire_grenade':dict(damage=val(8.5,0.1,500),radius=val(4.15,1.5,12),fuse_ticks=val(20,2,400,True),burn_seconds=val(6,0,60,True)),
-        'shock_grenade':dict(radius=val(5.7,1.5,12),fuse_ticks=val(31,2,400,True),duration_ticks=val(96,4,600,True),stagger_ticks=val(6,0,14,True)),
+        'shock_grenade':dict(radius=val(5.7,1.5,12),fuse_ticks=val(31,2,400,True),duration_ticks=val(96,4,600,True),slow_level=val(1,0,3,True),stagger_ticks=val(6,0,14,True)),
         'satchel':dict(damage=val(24,0.1,500),radius=val(3.25,1,12),fuse_ticks=val(70,2,600,True)),
         'spider_bomb':dict(damage=val(18,0.1,500),radius=val(3.35,1.1,12),detect=val(11.5,2,18),reach=val(3.65,1.5,5),spacing_ticks=val(13,10,60,True)),
         'nano_gl':dict(rebound=val(.64,.05,.92),bounce_ticks=val(38,4,120,True)),
-        'mkap97':dict(sticky_ticks=val(24,2,180,True),scatter_ticks=val(14,2,120,True)),
+        'mkap97':dict(sticky_ticks=val(24,2,180,True),scatter_ticks=val(14,2,120,True),wave_gap_ticks=val(12,0,20,True)),
         'railgun':dict(lead_ticks=val(3,1,10,True)),
         'throw':dict(grenade_ticks=val(13,6,200,True),device_ticks=val(17,6,200,True)),
     }

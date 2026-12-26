@@ -80,7 +80,9 @@ public final class APBounce {
         // vertical hop, but don't send the charge back out of blast range.
         double horizontal=hitEntity ? .18 : 1;
         Vec3 out=new Vec3(reflected.f_82479_*horizontal,y,reflected.f_82481_*horizontal);
-        var impact=new Impact(bullet.m_19879_(),point,out,ArmoryRules.ticks("mkap97","scatter_ticks")+rng.m_188503_(3),0);
+        int base=ArmoryRules.ticks("mkap97","scatter_ticks")+rng.m_188503_(3);
+        int fuse=APVolley.fuse(bullet,null,point,base);
+        var impact=new Impact(bullet.m_19879_(),point,out,fuse,0);
         ((Carrier)bullet).rf2$setBounce(new APBounce(bullet,impact));
         DualPistols.NET.send(PacketDistributor.TRACKING_ENTITY.with(()->bullet),impact);
     }

@@ -1,0 +1,808 @@
+{
+  "version": "1.1.0-beta.2",
+  "sha256": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+  "previous": "8b7ea4f58f12e7b601f4ef7e7f40c1c09e88f38d48cc80d23cbd3e5b14b99b60",
+  "differingEntries": [
+    "META-INF/mods.toml",
+    "packs/rf2_armory/assets/rf2/gunpack_info.json",
+    "rf2-tuning.json",
+    "rf2/reticles/APBounce.class",
+    "rf2/reticles/APFuse$Blast.class",
+    "rf2/reticles/APFuse$Volley.class",
+    "rf2/reticles/APFuse.class",
+    "rf2/reticles/APVolley$Cluster.class",
+    "rf2/reticles/APVolley.class",
+    "rf2/reticles/Grenade.class"
+  ],
+  "runs": {
+    "baseline": {
+      "build": "8b7ea4f58f12e7b601f4ef7e7f40c1c09e88f38d48cc80d23cbd3e5b14b99b60",
+      "logSha256": "b4de1a50f4be8ee8602ec6ba04c018ce553f3045770bb7fbb866e72eede35b85",
+      "shock": {
+        "nearTicks": 96,
+        "edgeTicks": 37,
+        "speedRatio": 1.0
+      },
+      "checks": [
+        "shock ally immune",
+        "shock penultimate tick",
+        "effects expire and speed restored",
+        "prior strong slow intact",
+        "cover stops effects",
+        "mob slow IV and weakness intact"
+      ],
+      "measurements": {
+        "sticky": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 13.244324,
+          "hpSamples": [
+            [
+              15,
+              13.171
+            ],
+            [
+              17,
+              0.073
+            ]
+          ]
+        },
+        "sticky-floor": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 15.58078,
+          "hpSamples": [
+            [
+              25,
+              15.581
+            ]
+          ]
+        },
+        "scatter-floor": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 10.85379,
+          "hpSamples": [
+            [
+              15,
+              8.943
+            ],
+            [
+              16,
+              1.911
+            ]
+          ]
+        },
+        "sticky-one": {
+          "blasts": [
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-one": {
+          "blasts": [
+            15
+          ],
+          "loss": 13.032867,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ]
+          ]
+        },
+        "sticky-pair": {
+          "blasts": [
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-pair": {
+          "blasts": [
+            14,
+            15
+          ],
+          "loss": 13.171295,
+          "hpSamples": [
+            [
+              15,
+              13.171
+            ]
+          ]
+        },
+        "sticky-split": {
+          "blasts": [
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-split": {
+          "blasts": [
+            14,
+            15
+          ],
+          "loss": 13.032867,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ]
+          ]
+        },
+        "sticky-free": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-free": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 13.244324,
+          "hpSamples": [
+            [
+              15,
+              13.171
+            ],
+            [
+              17,
+              0.073
+            ]
+          ]
+        },
+        "sticky-ally": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 0.0,
+          "hpSamples": []
+        },
+        "scatter-ally": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 0.0,
+          "hpSamples": []
+        }
+      }
+    },
+    "balance": {
+      "build": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "logSha256": "a1838398ef5d8bed3a99716e9ecf8f513bfc6e1e3db48961946a379e3f65dab6",
+      "shock": {
+        "nearTicks": 96,
+        "edgeTicks": 37,
+        "speedRatio": 0.85
+      },
+      "checks": [
+        "shock ally immune",
+        "shock penultimate tick",
+        "effects expire and speed restored",
+        "prior strong slow intact",
+        "cover stops effects",
+        "mob slow IV and weakness intact"
+      ],
+      "measurements": {
+        "sticky": {
+          "blasts": [
+            24,
+            24,
+            24,
+            36,
+            36
+          ],
+          "loss": 36.570557,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ],
+            [
+              37,
+              18.285
+            ]
+          ]
+        },
+        "scatter": {
+          "blasts": [
+            15,
+            15,
+            16,
+            27,
+            27
+          ],
+          "loss": 25.945435,
+          "hpSamples": [
+            [
+              16,
+              13.1
+            ],
+            [
+              17,
+              0.136
+            ],
+            [
+              28,
+              12.71
+            ]
+          ]
+        },
+        "sticky-floor": {
+          "blasts": [
+            24,
+            24,
+            24,
+            36,
+            36
+          ],
+          "loss": 31.16156,
+          "hpSamples": [
+            [
+              25,
+              15.581
+            ],
+            [
+              37,
+              15.581
+            ]
+          ]
+        },
+        "scatter-floor": {
+          "blasts": [
+            15,
+            15,
+            16,
+            27,
+            27
+          ],
+          "loss": 20.596588,
+          "hpSamples": [
+            [
+              16,
+              10.881
+            ],
+            [
+              28,
+              9.716
+            ]
+          ]
+        },
+        "sticky-one": {
+          "blasts": [
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-one": {
+          "blasts": [
+            15
+          ],
+          "loss": 13.032867,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ]
+          ]
+        },
+        "sticky-pair": {
+          "blasts": [
+            24,
+            36
+          ],
+          "loss": 36.570557,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ],
+            [
+              37,
+              18.285
+            ]
+          ]
+        },
+        "scatter-pair": {
+          "blasts": [
+            15,
+            27
+          ],
+          "loss": 25.264587,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ],
+            [
+              28,
+              12.232
+            ]
+          ]
+        },
+        "sticky-split": {
+          "blasts": [
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-split": {
+          "blasts": [
+            14,
+            15
+          ],
+          "loss": 13.032867,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ]
+          ]
+        },
+        "sticky-free": {
+          "blasts": [
+            24,
+            24,
+            24,
+            36,
+            36
+          ],
+          "loss": 36.570557,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ],
+            [
+              37,
+              18.285
+            ]
+          ]
+        },
+        "scatter-free": {
+          "blasts": [
+            15,
+            15,
+            16,
+            27,
+            27
+          ],
+          "loss": 25.945435,
+          "hpSamples": [
+            [
+              16,
+              13.1
+            ],
+            [
+              17,
+              0.136
+            ],
+            [
+              28,
+              12.71
+            ]
+          ]
+        },
+        "sticky-ally": {
+          "blasts": [
+            24,
+            24,
+            24,
+            36,
+            36
+          ],
+          "loss": 0.0,
+          "hpSamples": []
+        },
+        "scatter-ally": {
+          "blasts": [
+            15,
+            15,
+            16,
+            27,
+            27
+          ],
+          "loss": 0.0,
+          "hpSamples": []
+        }
+      }
+    },
+    "balanceoff": {
+      "build": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "logSha256": "c14bf872a753007ca046547600f22394aaaa3c2132491fc984eca6864dc9a1a7",
+      "shock": {
+        "nearTicks": 96,
+        "edgeTicks": 37,
+        "speedRatio": 1.0
+      },
+      "checks": [
+        "shock ally immune",
+        "shock penultimate tick",
+        "effects expire and speed restored",
+        "prior strong slow intact",
+        "cover stops effects",
+        "mob slow IV and weakness intact"
+      ],
+      "measurements": {
+        "sticky": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 13.244324,
+          "hpSamples": [
+            [
+              15,
+              13.171
+            ],
+            [
+              17,
+              0.073
+            ]
+          ]
+        },
+        "sticky-floor": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 15.58078,
+          "hpSamples": [
+            [
+              25,
+              15.581
+            ]
+          ]
+        },
+        "scatter-floor": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 10.85379,
+          "hpSamples": [
+            [
+              15,
+              8.943
+            ],
+            [
+              16,
+              1.911
+            ]
+          ]
+        },
+        "sticky-one": {
+          "blasts": [
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-one": {
+          "blasts": [
+            15
+          ],
+          "loss": 13.032867,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ]
+          ]
+        },
+        "sticky-pair": {
+          "blasts": [
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-pair": {
+          "blasts": [
+            14,
+            15
+          ],
+          "loss": 13.171295,
+          "hpSamples": [
+            [
+              15,
+              13.171
+            ]
+          ]
+        },
+        "sticky-split": {
+          "blasts": [
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-split": {
+          "blasts": [
+            14,
+            15
+          ],
+          "loss": 13.032867,
+          "hpSamples": [
+            [
+              16,
+              13.033
+            ]
+          ]
+        },
+        "sticky-free": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 18.285278,
+          "hpSamples": [
+            [
+              25,
+              18.285
+            ]
+          ]
+        },
+        "scatter-free": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 13.244324,
+          "hpSamples": [
+            [
+              15,
+              13.171
+            ],
+            [
+              17,
+              0.073
+            ]
+          ]
+        },
+        "sticky-ally": {
+          "blasts": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "loss": 0.0,
+          "hpSamples": []
+        },
+        "scatter-ally": {
+          "blasts": [
+            14,
+            15,
+            15,
+            15,
+            16
+          ],
+          "loss": 0.0,
+          "hpSamples": []
+        }
+      }
+    },
+    "salvo": {
+      "build": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "logSha256": "c174d33da6002e7c640c84b267df5237b751cfb735ae97fb1beba63604956c06",
+      "triggers": [
+        {
+          "mode": "sticky",
+          "spent": 5,
+          "blasts": [
+            26,
+            26,
+            26,
+            38,
+            38
+          ]
+        },
+        {
+          "mode": "scatter",
+          "spent": 5,
+          "blasts": [
+            17,
+            18,
+            18,
+            29,
+            29
+          ]
+        },
+        {
+          "mode": "sticky",
+          "spent": 2,
+          "blasts": [
+            26,
+            38
+          ]
+        },
+        {
+          "mode": "scatter",
+          "spent": 2,
+          "blasts": [
+            18,
+            30
+          ]
+        },
+        {
+          "mode": "sticky",
+          "spent": 1,
+          "blasts": [
+            26
+          ]
+        },
+        {
+          "mode": "scatter",
+          "spent": 1,
+          "blasts": [
+            16
+          ]
+        },
+        {
+          "mode": "sticky",
+          "spent": 3,
+          "blasts": [
+            26,
+            26,
+            38
+          ]
+        },
+        {
+          "mode": "scatter",
+          "spent": 3,
+          "blasts": [
+            16,
+            18,
+            28
+          ]
+        }
+      ]
+    }
+  },
+  "lan": {
+    "players": 2,
+    "bots": 8,
+    "enemyTicks": 96,
+    "allyTicks": 0,
+    "clientSlowITicks": 95,
+    "hostLogSha256": "7c0b6c1320f49abb0bcc14441f18dfa2784e97c2d0b3ee8bed79d1105a9071e1",
+    "guestLogSha256": "2e43f2c5a5c36f5b4e21c20c8d0e3d927281180dfc5586557f10a0465bc3d3f8",
+    "initialLoginRetries": 1
+  }
+}

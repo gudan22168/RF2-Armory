@@ -68,6 +68,9 @@ public final class SpiderBomb extends PathfinderMob {
     private static final byte BROKEN=67, BURST=68;
     private static final EntityDataAccessor<Byte> STATE=SynchedEntityData.m_135353_(SpiderBomb.class,EntityDataSerializers.f_135027_);
     private UUID owner;
+    private String allegiance="";
+    private boolean disarmed,botOwned;
+    private int abandoned;
     private LivingEntity quarry;
     private int cooldown,scan,route,wind,flight,contactTick,depth;
     private float oldDepth,visibleDepth,oldTuck,tuck;
@@ -130,19 +133,24 @@ public final class SpiderBomb extends PathfinderMob {
     float rise(float t){return oldRise+(rise-oldRise)*t;}
     float stride(float t){return oldStride+(stride-oldStride)*t;}
     static boolean launch(ServerLevel level,ServerPlayer p,ItemStack item){
+        return launch(level,p,item,p.m_20154_());
+    }
+    static boolean launch(ServerLevel level,LivingEntity p,ItemStack item,Vec3 direction){
         var kind=FieldKit.kind(item);
         if(kind==null || !kind.spider() || item.m_41619_())return false;
         boolean versus=kind==FieldKit.Kind.DUEL;
         var bot=new SpiderBomb(FieldKit.SPIDER.get(),level);
         bot.owner=p.m_20148_();
-        bot.freePlacement=p.m_150110_().f_35937_;
+        bot.allegiance=Combat.allegiance(p);
+        bot.botOwned=Arena.bot(p);
+        bot.freePlacement=bot.botOwned || p instanceof ServerPlayer player && player.m_150110_().f_35937_;
         if(!bot.freePlacement)bot.stored=item.m_255036_(1);
         bot.m_20088_().m_135381_(STATE,(byte)(THROWN|(versus?PVP:0)));
         if(!bot.positionForThrow(level,p)){
-            p.m_5661_(Component.m_237115_("message.rf2_reticles.throw_blocked"),true);
+            if(p instanceof ServerPlayer player)player.m_5661_(Component.m_237115_("message.rf2_reticles.throw_blocked"),true);
             return false;
         }
-        bot.m_20256_(p.m_20154_().m_82490_(.71).m_82520_(0,.115,0));
+        bot.m_20256_(direction.m_82541_().m_82490_(.71).m_82520_(0,.115,0));
         return level.m_7967_(bot);
     }
 
@@ -152,7 +160,7 @@ public final class SpiderBomb extends PathfinderMob {
     private static final int[][] THROW_OFFSETS={
         {1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}
     };
-    private boolean positionForThrow(ServerLevel level,ServerPlayer p){
+    private boolean positionForThrow(ServerLevel level,LivingEntity p){
         Vec3 origin=p.m_146892_().m_82520_(0,-.43,0);
         float yaw=p.m_146908_();
         m_7678_(origin.f_82479_,origin.f_82480_,origin.f_82481_,yaw,0);
@@ -184,6 +192,9 @@ public final class SpiderBomb extends PathfinderMob {
     @Override public void m_7380_(CompoundTag tag){
         super.m_7380_(tag);
         if(owner!=null)tag.m_128362_("RF2Owner",owner);
+        if(!allegiance.isEmpty())tag.m_128359_("RF2Allegiance",allegiance);
+        if(disarmed)tag.m_128379_("RF2Safe",true);
+        if(botOwned)tag.m_128379_("RF2Bot",true);
         tag.m_128379_("RF2Versus",versus());
         if(freePlacement)tag.m_128379_("RF2Free",true);
         else if(stored!=null)tag.m_128365_("RF2Item",stored.m_41739_(new CompoundTag()));
@@ -193,6 +204,9 @@ public final class SpiderBomb extends PathfinderMob {
     @Override public void m_7378_(CompoundTag tag){
         super.m_7378_(tag);
         owner=tag.m_128403_("RF2Owner")?tag.m_128342_("RF2Owner"):null;
+        allegiance=tag.m_128461_("RF2Allegiance");
+        disarmed=tag.m_128471_("RF2Safe");
+        botOwned=tag.m_128471_("RF2Bot");
         // A saved chase or leap must reacquire and recheck line of sight after loading.
         int state=tag.m_128471_("RF2Placed")?WAIT:THROWN;
         int savedDepth=state==WAIT && tag.m_128471_("RF2Buried")?DEPTH:0;
@@ -240,16 +254,31 @@ public final class SpiderBomb extends PathfinderMob {
         m_146870_();
         return InteractionResult.CONSUME;
     }
-    private ServerPlayer thrower(){
-        return owner!=null && m_9236_() instanceof ServerLevel s && s.m_8791_(owner) instanceof ServerPlayer p?p:null;
+    LivingEntity thrower(){
+        if(owner!=null && m_9236_() instanceof ServerLevel s && s.m_8791_(owner) instanceof LivingEntity e
+                && (e instanceof ServerPlayer || Arena.bot(e)))return e;
+        return null;
     }
-    private boolean enemy(ServerPlayer p,LivingEntity e){
-        if(e==null || e==this || e.m_9236_()!=m_9236_() || e.m_20148_().equals(owner) || e.m_20147_())return false;
-        if(e instanceof Player other){
-            // ServerPlayer.canHarmPlayer checks both the server PvP switch and friendly fire.
-            if(!versus() || p==null || !p.m_7099_(other))return false;
+    private void checkOwner(){
+        LivingEntity p=thrower();
+        if(!disarmed && p!=null){
+            String current=Combat.allegiance(p);
+            // Legacy saves predate allegiance tracking. Capture the first known owner once.
+            if(allegiance.isEmpty())allegiance=current;
+            else if(!allegiance.equals(current))disarmed=true;
+        }
+        if(p==null || disarmed){
+            if(phase()!=WAIT && phase()!=THROWN)rest(10);
+            if(botOwned && m_20096_() && (disarmed || ++abandoned>200))m_146870_();
+        }else abandoned=0;
+    }
+    private boolean enemy(LivingEntity p,LivingEntity e){
+        if(disarmed || p==null || e==null || e==this || e.m_9236_()!=m_9236_()
+                || e.m_20148_().equals(owner) || e.m_20147_())return false;
+        if(Arena.actor(e)){
+            if(!versus() || Arena.bot(e) && Arena.seat(e)==null)return false;
         }else if(!(e instanceof Enemy))return false;
-        return (p==null || !p.m_7307_(e)) && Grenade.allowed(p,e);
+        return Grenade.allowed(p,e) && !Combat.relation(p,e).spider();
     }
     private boolean open(Vec3 from,Vec3 to){
         return m_9236_().m_45547_(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this))
@@ -395,7 +424,8 @@ public final class SpiderBomb extends PathfinderMob {
     private void wake(LivingEntity e){
         halt();quarry=e;phase(SURFACE);
     }
-    private void scan(ServerPlayer p){
+    private void scan(LivingEntity p){
+        if(disarmed || p==null){scan=12;return;}
         double detect=ArmoryRules.value("spider_bomb","detect");
         var candidates=m_9236_().m_6443_(LivingEntity.class,m_20191_().m_82400_(detect),
                 e->m_20280_(e)<=detect*detect && enemy(p,e));
@@ -509,6 +539,10 @@ public final class SpiderBomb extends PathfinderMob {
         super.m_6453_(x,y,z,yaw,pitch,phase()==LEAP?1:steps,teleport);
     }
     @Override public void m_8119_(){
+        if(m_9236_() instanceof ServerLevel){
+            checkOwner();
+            if(m_213877_())return;
+        }
         super.m_8119_();
         if(!m_9236_().f_46443_)return;
         oldFold=fold;oldRise=rise;oldStride=stride;
@@ -529,6 +563,7 @@ public final class SpiderBomb extends PathfinderMob {
         // The splash loop already excludes all spider chassis. Also reject a
         // forwarded blast carrying another spider as its direct source.
         if(cause.m_7640_() instanceof SpiderBomb && cause.m_269533_(DamageTypeTags.f_268415_))return false;
+        if(cause.m_7639_() instanceof LivingEntity attacker && Combat.relation(attacker,this).spider())return false;
         // Even a light hit shorts the device. Never route this through the explosion path.
         spent=true;
         FieldKit.play(level,body(),FieldKit.ARC,.84f,1.28f);
@@ -536,7 +571,7 @@ public final class SpiderBomb extends PathfinderMob {
         m_146870_();
         return true;
     }
-    private void explode(ServerLevel level,ServerPlayer p){
+    private void explode(ServerLevel level,LivingEntity p){
         if(spent || !enemy(p,quarry))return;
         spent=true;
         Vec3 origin=body();

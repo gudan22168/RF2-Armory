@@ -67,7 +67,8 @@ def build():
     assert len(shots)==10 and all(len(v)==2 for v in shots.values())
     materialized=dict(catalog=catalog(),shots=shots)
     source=Path(__file__).with_suffix('.html').read_text('utf8')
-    assert source.count('%%RF2_JSON%%')==1 and version=='1.0.0'
+    assert source.count('%%RF2_JSON%%')==1
+    source=source.replace('%%VERSION%%',version)
     payload=json.dumps(materialized,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     rendered=source.replace('%%RF2_JSON%%',payload)
     out=root/f'RF2-Armory-{version}-速查.html'

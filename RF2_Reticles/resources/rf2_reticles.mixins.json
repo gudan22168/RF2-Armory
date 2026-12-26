@@ -1,9 +1,11 @@
 {
   "required": true,
+  "plugin": "rf2.reticles.mixin.IntegrationPlugin",
   "minVersion": "0.8",
   "package": "rf2.reticles.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "RefitBridge",
     "FieldModel",
     "LauncherMode",
     "LauncherSymbol",
@@ -14,6 +16,7 @@
     "NanoLamp",
     "NanoSlide",
     "RailModel",
+    "RailHandTransform",
     "RailHeldRenderer",
     "PairedShoot",
     "PairedAim",
@@ -36,6 +39,11 @@
     "TracerSide",
     "RailRound",
     "APRound",
+    "BulletContact",
+    "ResourceQueue",
+    "Perforation",
+    "CsCatalog",
+    "CsCombat",
     "ArmoryData",
     "ArmoryRecipes"
   ]

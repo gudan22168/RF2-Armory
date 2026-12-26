@@ -20,7 +20,7 @@ button,select,input{font:inherit;color:inherit;background-color:var(--bg);border
 <main id="rf2">
 <header>
 <svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><path d="M2 9h39l-7 10H2zM2 23h27l-7 10H2zM2 37h16l-7 10H2zM50 9h4v38H18l7-10h19V18z" fill="currentColor"/><path d="m29 33 7-10h4v10Z" fill="var(--heat)"/></svg>
-<div><div class="mast">RF2 ARMORY  /  1.0.0</div><h1>军械台生存速查</h1></div>
+<div><div class="mast">RF2 ARMORY  /  %%VERSION%%</div><h1>军械台生存速查</h1></div>
 <div class="edition">MINECRAFT 1.20.1<br>FORGE&nbsp; · &nbsp;TaCZ</div>
 </header>
 <nav aria-label="速查内容">
@@ -51,7 +51,7 @@ button,select,input{font:inherit;color:inherit;background-color:var(--bg);border
 <p>手持枪械或空手时按住 <kbd>B</kbd>，用鼠标、滚轮或左右方向键选中一项，松开即可挂载。轮盘只列出随身携带的种类，副手里的数量也算在内。按 <kbd>Esc</kbd> 取消。改键后，左下角会显示你设定的按键。</p>
 <p>单持 RF2 枪械时短按投出挂载的物品。选定的一种用完后，快投不会自动改用其他类型。</p>
 <p>直接拿着投掷物时会隐藏挂载栏，长按键也不会打开轮盘。主手拿着投掷物时，短按或右键都会投出手中这一种。主手空着或拿普通工具时，短按能投出副手里的投掷物。换回枪后保留原来的挂载。</p>
-<p>青纹猎怪型只扑向怪物，爆炸也不会伤及玩家。红纹对战型还会追击其他可交战的玩家，跳过投掷者、同队玩家、创造和旁观玩家。</p><p>落地收腿，眼灯变暗，半埋在地面。水中和薄地毯上只收腿。敌人靠近时才起身绕障。目标头部被方块卡住时会改扑露出的身体。整面墙挡住时会绕行或等待，不会隔墙扑爆。打碎时只会漏电。</p><p>收回时让主手空着，靠近后对准待机蜘蛛露出的上盖按右键。只有投掷者能收回。请在当前手位之外留一格空间或保留可叠加的同款物品。</p><p>多只蜘蛛追同一目标时会错开扑击，通常相隔约 0.65 秒。目标被击飞时会重新判断落点，目标死亡后会停手。两种蜘蛛都不会被同伴自爆波及。</p></details>
+<p>青纹猎怪型只扑向怪物，爆炸也不会伤及玩家。红纹对战型还会追击敌方玩家和参战机器人。默认跳过友军、创造和旁观玩家。主人换边或感染时，已部署的蜘蛛停用，落地后主人可以回收。</p><p>落地收腿，眼灯变暗，半埋在地面。水中和薄地毯上只收腿。敌人靠近时才起身绕障。目标头部被方块卡住时会改扑露出的身体。整面墙挡住时会绕行或等待，不会隔墙扑爆。打碎时只会漏电。</p><p>收回时让主手空着，靠近后对准待机蜘蛛露出的上盖按右键。只有投掷者能收回。请在当前手位之外留一格空间或保留可叠加的同款物品。</p><p>多只蜘蛛追同一目标时会错开扑击，通常相隔约 0.65 秒。目标被击飞时会重新判断落点，目标死亡后会停手。两种蜘蛛都不会被同伴自爆波及。</p></details>
 <details><summary>第一次制作军械台</summary>
 <p>在普通工作台的上排放 3 个铁锭，中排用 2 份红石粉夹住 1 个工作台，下排左右各放 1 个铁锭，中间留空。上面的材料清单不含这张军械台。本页按默认配方和弹匣容量计算。整合包若改过数值，请以游戏内显示为准。</p></details>
 </section>
@@ -60,7 +60,7 @@ button,select,input{font:inherit;color:inherit;background-color:var(--bg);border
 <div><h2>Nano GL 平地反弹</h2><div class="sub">副开火 · 从第一次触地到引爆前一刻</div></div>
 <label class="switch">向下瞄准<select id="angle" aria-label="向下瞄准角度"></select></label>
 </div>
-<div class="legend"><div><span class="key"></span><b>1.0.0</b> 调整后</div><div><span class="key old"></span><b>0.3.0</b> 调整前</div></div>
+<div class="legend"><div><span class="key"></span><b>%%VERSION%%</b> 调整后</div><div><span class="key old"></span><b>0.3.0</b> 调整前</div></div>
 <figure>
 <svg id="plot" role="img" aria-labelledby="charttitle chartdesc"></svg>
 <figcaption class="small">横轴为从首次触地点算起的水平距离，纵轴为相对高度，单位均为格。圆点为最后一次采样。两轴刻度会随角度变化。</figcaption>
@@ -69,7 +69,7 @@ button,select,input{font:inherit;color:inherit;background-color:var(--bg);border
 <p class="detail" id="detail"></p>
 <details><summary>实测条件</summary>
 <p>两版都在 Minecraft 生存测试场中使用 Nano GL 的弹跳模式。每个角度各展示第一发，按服务端每刻坐标连线，共 38 个采样点。首次触地时的坐标有约 0.10 格的防穿透偏移，末段比这一坐标略低时会出现很小的负值。发射有散布，同一角度不会每次落在同一格。台阶、墙角和天花板会改变轨迹。</p>
-<p>角度从水平线向下计算。1.0.0 的首次碰撞启动 1.9 秒引信，后续反弹不会重置。实线和虚线的终点各自对应相同的采样时刻。</p>
+<p>角度从水平线向下计算。%%VERSION%% 的首次碰撞启动 1.9 秒引信，后续反弹不会重置。实线和虚线的终点各自对应相同的采样时刻。</p>
 </details>
 </section>
 <footer><span>长按 <kbd>B</kbd> 选择挂载，短按投掷</span><span>14 把枪 · 10 种弹药 · 6 种投掷物</span></footer>
@@ -83,10 +83,10 @@ const {catalog,shots}=JSON.parse($('data').textContent);
 const items=new Map(catalog.map(item=>[item.id,item]));
 const grouped={gun:'枪械',ammo:'弹药',custom:'投掷物'};
 const unit=item=>({ammo:'发',gun:'把',custom:'个'}[item.group]);
-const types={frag_grenade:['#97b667','破片','离手后约 2.80 秒起爆。近处威力大，实墙可挡住破片。'],fire_grenade:['#ef8b48','燃烧','离手后约 1 秒爆燃。在水中起爆会熄灭，最多点燃目标 6 秒。'],shock_grenade:['#69cdea','电击','离手后约 1.55 秒放电。玩家视野发蓝，移动方向短暂错乱。普通地面怪会侧移或后退约 0.3 秒，随后继续追踪。'],satchel:['#e5bc86','炸药包','贴住方块后才开始 3.50 秒倒计时，随后自动引爆。'],
+const types={frag_grenade:['#97b667','破片','离手后约 2.80 秒起爆。近处威力大，实墙可挡住破片。'],fire_grenade:['#ef8b48','燃烧','离手后约 1 秒爆燃。在水中起爆会熄灭，最多点燃目标 6 秒。'],shock_grenade:['#69cdea','电击','离手后约 1.55 秒放电。玩家视野发蓝、方向错乱，移速降低 15%，最多持续 4.8 秒。普通地面怪会侧移或后退约 0.3 秒，随后继续追踪。'],satchel:['#e5bc86','炸药包','贴住方块后才开始 3.50 秒倒计时，随后自动引爆。'],
 spider_bomb:['#4cdac3','猎怪','青纹只追怪物，爆炸不会伤到玩家。收腿半埋，遇墙先绕行。待机时投掷者可空手右键收回。'],
-spider_bomb_pvp:['#fa6653','对战','红纹也会追击敌对玩家，投掷者和队友安全。服务器关闭 PvP 时只追怪物。投掷者可空手右键收回待机的蜘蛛。']};
-const advice={railgun:'光束在射手视角保留约 0.70 秒，其他玩家约 0.80 秒。命中玩家时，先同步来光，再过 3 刻结算伤害。',nano_gl:'直击与弹跳模式共用弹药。首次反弹后约 1.9 秒引爆。可切换到上面的反弹对比查看实测落点。',mkap97:'每轮最多消耗 5 发。弹跳模式适合打散，黏附模式延迟引爆。',silenced_smg:'主模式单发，副模式按住连续射击。',assault_rifle:'主模式三连发，副模式全自动。',sniper_rifle:'开火后需等拉栓结束再换弹。',shotgun:'霰弹和燃烧霰弹分别装填，切换模式会保存各自余弹。',nicw:'步枪与榴弹分别装填，切换模式会保存各自余弹。'};
+spider_bomb_pvp:['#fa6653','对战','红纹也会追击敌方玩家和参战机器人，默认不会波及队友。主人换边后自动停用。投掷者可空手右键收回待机的蜘蛛。']};
+const advice={railgun:'光束在射手视角保留约 0.70 秒，其他玩家约 0.80 秒。命中玩家时，先同步来光，再过 3 刻结算伤害。',nano_gl:'直击与弹跳模式共用弹药。首次反弹后约 1.9 秒引爆。可切换到上面的反弹对比查看实测落点。',mkap97:'每轮最多 5 发。弹跳和黏附模式集中命中时分两波起爆，间隔约 0.6 秒。',silenced_smg:'主模式单发，副模式按住连续射击。',assault_rifle:'主模式三连发，副模式全自动。',sniper_rifle:'开火后需等拉栓结束再换弹。',shotgun:'霰弹和燃烧霰弹分别装填，切换模式会保存各自余弹。',nicw:'步枪与榴弹分别装填，切换模式会保存各自余弹。'};
 const colors={'蜘蛛眼':'#bd394a','铁锭':'#c2cdd4','铁粒':'#a7b6c5','铜锭':'#dc8a56','铜块':'#c17147','火药':'#72777c','红石粉':'#db4940','红石块':'#c0332d','金锭':'#e9c152','下界合金碎片':'#966755','烈焰粉':'#ee912f','钻石':'#61ded4','紫水晶碎片':'#b190e3','黏液球':'#86bd5a','末影珍珠':'#228d89','岩浆块':'#cf6e3a','黑色羊毛':'#3f414d','皮革':'#b47642','玻璃板':'#a9d6ed'};
 for(const [id,label] of Object.entries(grouped)){
   const group=document.createElement('optgroup');group.label=label;
@@ -200,7 +200,7 @@ function scale(limit,aim){
 function chart(){
   if($('range').hidden)return;
   const angle=Number($('angle').value),s=shots[angle];
-  const old=s['0.3.0'],now=s['1.0.0'],both=old.concat(now);
+  const old=s['0.3.0'],now=s['%%VERSION%%'],both=old.concat(now);
   const end=v=>v[v.length-1][0],peak=v=>Math.max(...v.map(p=>p[1]));
   const w=svg.clientWidth,h=svg.clientHeight;
   if(w<60)return;

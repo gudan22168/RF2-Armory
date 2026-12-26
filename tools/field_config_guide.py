@@ -5,12 +5,12 @@ import json
 TITLES=dict(damage='基础伤害',rpm='射速',ammo_amount='弹匣容量',armor_ignore='护甲穿透率',
             headshot='爆头倍率',speed='初速',blast_radius='爆炸半径',blast_damage='爆炸伤害',
             burst_bpm='连发组内射速',radius='范围',fuse_ticks='引信',burn_seconds='最长燃烧',
-            duration_ticks='最长干扰',stagger_ticks='怪物踉跄',detect='警戒半径',reach='起跳距离',
+            duration_ticks='最长干扰',slow_level='玩家缓慢等级',stagger_ticks='怪物踉跄',detect='警戒半径',reach='起跳距离',
             spacing_ticks='同目标命中间隔',rebound='法向反弹系数',bounce_ticks='首次反弹后引信',
-            sticky_ticks='黏附延时',scatter_ticks='散射基础延时',lead_ticks='玩家受击前导',
+            sticky_ticks='黏附延时',scatter_ticks='散射基础延时',wave_gap_ticks='集中命中两波间隔',lead_ticks='玩家受击前导',
             grenade_ticks='手雷冷却',device_ticks='蜘蛛与炸药冷却')
 UNITS=dict(damage='点',rpm='RPM',ammo_amount='发',headshot='倍',speed='格/秒',blast_damage='点',
-           blast_radius='格',burst_bpm='RPM',radius='格',burn_seconds='秒',detect='格',reach='格')
+           blast_radius='格',burst_bpm='RPM',radius='格',slow_level='级',burn_seconds='秒',detect='格',reach='格')
 def unit(k):return UNITS.get(k,'刻' if k.endswith('_ticks') else '比例')
 def limits(k,v):
     s='整数 ' if v['integer'] else ''
@@ -23,12 +23,24 @@ EXAMPLE={
     'field':{'spider_bomb':{'damage':14,'spacing_ticks':16},'nano_gl':{'rebound':0.55}}
 }
 def build():
+    from field_combat import reference
     schema=rules()
     assert schema==read(SCHEMA)
     version=read(ROOT/'RF2_Armory/assets/rf2/gunpack_info.json')['version']
     doc="""# RF2 Armory VERSION · 整合包配置指南
 
-只改数值或配方时，用浏览器打开安装包里的 `整合包编辑器.html`。页面可以离线运行，不访问游戏目录。没有配置时，1.0.0 沿用 0.5.1 的默认平衡。
+只改数值或配方时，用浏览器打开安装包里的 `整合包编辑器.html`。页面可以离线运行，不访问游戏目录。没有配置时，武器和配方沿用 1.0.0 的默认平衡。
+
+## 友军保护、战术和物理破坏
+
+打开「阵营与联动」可导入或导出独立的 `rf2-combat.toml`。武器和配方的 JSON 与这份 TOML 分开保存。导入前请保留原件，导出会重新生成格式。按默认设置可以直接游玩。
+
+- 已有世界使用 `<存档>/serverconfig/rf2-combat.toml`。专用服务器通常使用 `world/serverconfig/rf2-combat.toml`。退出世界或关闭服务端后替换，重进或重启生效。
+- 整合包可以把新世界的初始值放进 `defaultconfigs/rf2-combat.toml`。原有世界继续使用各自的文件。
+- 每秒 20 刻时，默认的磁轨枪瞄准需 0.9 秒，冷却至少 3.5 秒。只有两种适配机器人的射击会附加散布，玩家的精准度保持原样。
+- 对局中途换边或感染后，原先部署的蜘蛛会停用。已飞出的弹药按命中时的关系结算。服务器 PvP 禁令与复活保护仍然生效。
+
+COMBAT_OPTIONS
 
 ## 第一次改数值
 
@@ -41,7 +53,7 @@ def build():
 | 环境 | 要放的位置 |
 |---|---|
 | 单机或对局域网开放 | 房主所用实例的 `config/rf2-armory.json`。开启版本隔离时使用对应版本的实例目录。 |
-| 独立服务端 | 服务端工作目录下的 `config/rf2-armory.json`。远程玩家跟随服务端数据。双方都要装 1.0.0。 |
+| 独立服务端 | 服务端工作目录下的 `config/rf2-armory.json`。远程玩家跟随服务端数据。双方都要装 VERSION。 |
 | 发布整合包 | 随整合包分发上述 config 文件。升级时保留服主自定义值。无需解包 JAR 或修改 TaCZ 的导出目录。 |
 
 同一实例的多个世界共用这个文件。首次加载世界时会创建空模板。客户端的 `rf2-armory-client.toml` 只记录挂载等本地偏好。离线“军械台速查”展示原版配方和默认弹道。自定义后以实际军械台为准。
@@ -72,7 +84,7 @@ EXAMPLE
     for k,v in schema['parameters'].items():
         doc+=f'| `{k}` | {TITLES[k]} | {limits(k,v)} |\n'
     doc+="""
-伤害会同比缩放各距离档位，保留原来的分段位置。霰弹的基础值按一次齐射填写。爆炸伤害独立填写。磁轨枪保留原来的射线判定。枪机、拉栓、蓄力和动画可能限制实际射速。NICW 和霰弹枪各有两套独立的数值和弹量，共用一把主枪的合成配方。
+伤害会同比缩放各距离档位，保留原来的分段位置。霰弹的基础值按一次齐射填写。爆炸伤害独立填写。MKAP-97 两种模式的微型榴弹命中后会黏附或弹跳，爆炸伤害取自 `guns.mkap97.blast_damage`。TaCZ 预留的直击数值不会叠加到此次爆炸。磁轨枪保留原来的射线判定。枪机、拉栓、蓄力和动画可能限制实际射速。NICW 和霰弹枪各有两套独立的数值和弹量，共用一把主枪的合成配方。
 
 | 射击配置 ID | 默认参数 |
 |---|---|
@@ -83,7 +95,12 @@ EXAMPLE
     doc+="""
 ## 玩法参数 `field`
 
-正常 20 TPS 时，20 刻为 1 秒。手雷在离手后计时，炸药包贴牢再开始。电击的踉跄设为 0 可以关闭地面怪的侧移和后退。两款蜘蛛共用 `spider_bomb` 的战斗参数。协同间隔是预期的最短命中间距，追踪和障碍会让间隔变长。Nano GL 的弹跳仍受入射角、切向衰减和高度限制。磁轨枪的前导时间影响玩家的受击结算，生物仍即时受击。
+正常 20 TPS 时，20 刻为 1 秒。手雷在离手后计时，炸药包贴牢再开始。电击手雷的玩家缓慢等级和怪物踉跄时间可分别设置。两者设为 0 时分别关闭，不改变原有方向干扰、视野效果或生物的缓慢与虚弱。
+
+- 电击手雷默认给玩家缓慢 I，基础移速降低 15%。持续时间与方向干扰一致，取决于距离和遮挡。完全遮挡或受友方状态保护时，两者都不施加。重复受击按原版规则合并同类效果。
+- MKAP-97 每轮最多 5 发。同一轮命中同一目标或相距不超过 2 格的相邻落点时，按命中顺序把第 2、4 枚放到第二波，其他榴弹沿用原引信。默认两波间隔约 12 刻，散射基础延时仍有 0 至 2 刻的随机浮动。单枚、分开的落点及不同射手分别计时。间隔填 0 可关闭错峰。设得过短时，第二波可能还在受伤保护期内。
+
+两款蜘蛛共用 `spider_bomb` 的战斗参数。协同间隔是预期的最短命中间距，追踪和障碍会让间隔变长。Nano GL 的弹跳仍受入射角、切向衰减和高度限制。磁轨枪的前导时间影响玩家的受击结算，生物仍即时受击。
 
 | 分组 | 字段 | 含义 | 默认 | 范围 |
 |---|---|---|---:|---|
@@ -103,6 +120,6 @@ EXAMPLE
         result=read(DATA/'recipes'/(name+'.json'))['result']
         doc+=f"| `{name}` | {result.get('item',result).get('count',1)} | {cap if cap>1 else '固定'} |\n"
     out=ROOT/f'RF2-Armory-{version}-配置指南.md'
-    out.write_text(doc.replace('VERSION',version).replace('EXAMPLE',json.dumps(EXAMPLE,indent=2,ensure_ascii=False)),'utf8',newline='\n')
+    out.write_text(doc.replace('VERSION',version).replace('COMBAT_OPTIONS',reference()).replace('EXAMPLE',json.dumps(EXAMPLE,indent=2,ensure_ascii=False)),'utf8',newline='\n')
     print(out.name)
 if __name__=='__main__':build()
