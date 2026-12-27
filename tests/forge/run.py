@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORGE = "1.20.1-47.4.29"
 PROFILE = "1.20.1-Forge_47.4.29"
-CASES = ("salvo", "baseline", "balance", "balanceoff", "range", "bank", "cover", "saved", "wall", "tactics", "arsenal", "live",
+CASES = ("close","pressure","angles","drill","olddrill","gallery","breach", "perforation", "stockport", "oldport", "salvo", "baseline", "balance", "balanceoff", "range", "bank", "cover", "saved", "wall", "tactics", "arsenal", "live",
          "modes", "spider", "pilot", "pair", "upgrade")
 BRIDGES = {"taczcsbot": "bot", "tacz_armory": "ap", "ftbteams": "ftb",
            "ftbchunks": "chunks", "visceral_block_holes": "holes"}
@@ -90,7 +90,7 @@ class Run:
         bot = "bot" in self.flags or "ap" in self.flags
         if args.case in ("tactics", "wall", "live", "arsenal", "modes", "pilot", "spider", "pair"):
             require(bot, "Supply CS Bot or Armory Protocol and dependencies via --extra")
-        if args.case in ("cover", "saved", "wall"):
+        if args.case in ("close","pressure","angles","drill","olddrill","gallery","breach","perforation","stockport","oldport","cover", "saved", "wall"):
             require("holes" in self.flags, "Supply the Forge BLOCK-HOLES port")
         if args.case == "pair":
             require("ftb" in self.flags, "Supply FTB Teams and dependencies")
@@ -176,7 +176,8 @@ class Run:
         args += ["-cp", join(self.cp), self.profile["mainClass"], "--username",
                  "RF2Pilot" if guest else "RF2QA", "--version", "1.20.1", "--gameDir", str(game),
                  "--assetsDir", str(self.opt.minecraft/"assets"), "--assetIndex", "5", "--uuid", ident,
-                 "--accessToken", "0", "--width", "800", "--height", "480"]
+                 "--accessToken", "0", "--width", "1600" if self.opt.case=="gallery" else "800",
+                 "--height", "900" if self.opt.case=="gallery" else "480"]
         args += ["--quickPlayMultiplayer", "127.0.0.1:"+str(port)] if guest else ["--quickPlaySingleplayer", world]
         args += launch[launch.index("--launchTarget"):]
         argfile = game / "args.txt"
@@ -231,7 +232,7 @@ if __name__ == "__main__":
     parser.add_argument("--profile", default=PROFILE)
     parser.add_argument("--jdk", type=resolved, required=True)
     parser.add_argument("--tacz", type=resolved, required=True)
-    parser.add_argument("--jar", type=resolved, default=ROOT / "RF2-Armory-1.1.0-beta.2.jar")
+    parser.add_argument("--jar", type=resolved, default=ROOT / "RF2-Armory-1.1.0-beta.5.jar")
     parser.add_argument("--extra", nargs="+", type=resolved, default=[])
     parser.add_argument("--work", type=resolved, help="Parent directory for a new QA subfolder")
     parser.add_argument("--stable", type=resolved)

@@ -1,0 +1,1093 @@
+{
+  "version": "1.1.0-beta.5",
+  "sha256": "ae0260407b745c2cd6b83c9d8c281fd21d4ac5edf3de521f45dfc350b12f5ab3",
+  "comparisons": {
+    "beta.2": {
+      "baseSha256": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "jarSha256": "ae0260407b745c2cd6b83c9d8c281fd21d4ac5edf3de521f45dfc350b12f5ab3",
+      "profiles": 16,
+      "languages": 10,
+      "unchangedOgg": 54,
+      "unchangedData": 74,
+      "newOgg": 3
+    },
+    "beta.3": {
+      "baseSha256": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "jarSha256": "ae0260407b745c2cd6b83c9d8c281fd21d4ac5edf3de521f45dfc350b12f5ab3",
+      "profiles": 16,
+      "languages": 10,
+      "unchangedOgg": 54,
+      "unchangedData": 74,
+      "newOgg": 3
+    }
+  },
+  "resources": {
+    "assets/rf2_reticles/sounds/rail_warning.ogg": "26ff2a61a2a28e6a1be6335bf8d57734802b0b361113042a42053d66ce56222c",
+    "packs/rf2_armory/assets/rf2/tacz_sounds/handling/cloth.ogg": "ca0e2510d411f312abd9775667aedc7912bac5f0c1a1b89f6488d757a3e059aa",
+    "packs/rf2_armory/assets/rf2/tacz_sounds/handling/settle.ogg": "837e2ad49049b7a2299abd0a45c73fb380558057ad1860cb7b30c259dcb76e77"
+  },
+  "sessions": {
+    "direct": {
+      "simulatedRoundTripMs": 0,
+      "eventsMs": {
+        "setup": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "idle": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "solo": {
+          "host": {
+            "alerts": [
+              245
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "wing": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [
+              203
+            ],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "fireHost": {
+          "host": {
+            "alerts": [
+              363
+            ],
+            "servo": [],
+            "railShots": [
+              1045
+            ]
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": [
+              1056
+            ]
+          }
+        },
+        "fireGuest": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": [
+              1013
+            ]
+          },
+          "guest": {
+            "alerts": [
+              395
+            ],
+            "servo": [],
+            "railShots": [
+              1035
+            ]
+          }
+        },
+        "botbot": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "multi": {
+          "host": {
+            "alerts": [
+              277
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "stagger": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "reacquire": {
+          "host": {
+            "alerts": [
+              320
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "far": {
+          "host": {
+            "alerts": [
+              256
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "fireFar": {
+          "host": {
+            "alerts": [
+              320
+            ],
+            "servo": [],
+            "railShots": [
+              960
+            ]
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": [
+              971
+            ]
+          }
+        },
+        "split": {
+          "host": {
+            "alerts": [
+              320
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [
+              320
+            ],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "ally": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "lost": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "wall": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "relock": {
+          "host": {
+            "alerts": [
+              277
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "inspectPrep": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "inspect": {
+          "host": {
+            "alerts": [],
+            "servo": [
+              64
+            ],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "custom": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": [
+              523,
+              587
+            ]
+          },
+          "guest": {
+            "alerts": [
+              320
+            ],
+            "servo": [],
+            "railShots": [
+              523,
+              587
+            ]
+          }
+        },
+        "finish": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "cleanup": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        }
+      },
+      "cueAudio": {
+        "solo-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 248.0,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "wing-guest": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 208.0,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "multi-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 281.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "stagger-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 341.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "fireHost-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 369.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65,
+          "leadMs": 682
+        },
+        "fireGuest-guest": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 404.0,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65,
+          "leadMs": 640
+        },
+        "fireFar-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 320.0,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65,
+          "leadMs": 640
+        },
+        "far-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 261.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "split-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 325.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "split-guest": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 325.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "relock-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 286.67,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        }
+      }
+    },
+    "delayed": {
+      "simulatedRoundTripMs": 100.99,
+      "eventsMs": {
+        "setup": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "idle": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "solo": {
+          "host": {
+            "alerts": [
+              245
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "wing": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [
+              277
+            ],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "fireHost": {
+          "host": {
+            "alerts": [
+              395
+            ],
+            "servo": [],
+            "railShots": [
+              1077
+            ]
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": [
+              1120
+            ]
+          }
+        },
+        "fireGuest": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": [
+              1035
+            ]
+          },
+          "guest": {
+            "alerts": [
+              448
+            ],
+            "servo": [],
+            "railShots": [
+              1109
+            ]
+          }
+        },
+        "botbot": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "multi": {
+          "host": {
+            "alerts": [
+              299
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "stagger": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "reacquire": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "far": {
+          "host": {
+            "alerts": [
+              277
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "fireFar": {
+          "host": {
+            "alerts": [
+              320
+            ],
+            "servo": [],
+            "railShots": [
+              992
+            ]
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": [
+              1067
+            ]
+          }
+        },
+        "split": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [
+              373
+            ],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "ally": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "lost": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "wall": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "relock": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "inspectPrep": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "inspect": {
+          "host": {
+            "alerts": [],
+            "servo": [
+              64
+            ],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "custom": {
+          "host": {
+            "alerts": [
+              341
+            ],
+            "servo": [],
+            "railShots": [
+              544,
+              587
+            ]
+          },
+          "guest": {
+            "alerts": [
+              373
+            ],
+            "servo": [],
+            "railShots": [
+              597,
+              640
+            ]
+          }
+        },
+        "finish": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        },
+        "cleanup": {
+          "host": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          },
+          "guest": {
+            "alerts": [],
+            "servo": [],
+            "railShots": []
+          }
+        }
+      },
+      "cueAudio": {
+        "solo-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 249.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "wing-guest": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 284.0,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "multi-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 302.67,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "stagger-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 342.67,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "fireHost-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 401.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65,
+          "leadMs": 682
+        },
+        "fireGuest-guest": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 449.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65,
+          "leadMs": 661
+        },
+        "fireFar-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 321.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65,
+          "leadMs": 672
+        },
+        "far-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 282.67,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "split-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 346.67,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "split-guest": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 380.0,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        },
+        "relock-host": {
+          "refCorr": 0.9994947,
+          "assetCorr": 1.0,
+          "levelDifferenceDb": 0.043,
+          "peak": -29.72,
+          "rms": -40.33,
+          "startMs": 349.33,
+          "soundMs": [
+            [
+              14.71,
+              244.23
+            ],
+            [
+              433.88,
+              513.67
+            ]
+          ],
+          "pauseMs": 189.65
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "htmlSha256": "f275963233e72c7bd0ac8a71a2c0db1865d6247a0ea1d712b9d985f45f779869",
+  "cases": [
+    {
+      "name": "combat_cover",
+      "width": 1150,
+      "height": 885
+    },
+    {
+      "name": "combat_cover_mobile",
+      "width": 345,
+      "height": 715
+    },
+    {
+      "name": "combat",
+      "width": 1300,
+      "height": 890
+    },
+    {
+      "name": "combat_bot",
+      "width": 920,
+      "height": 750
+    },
+    {
+      "name": "combat_pad",
+      "width": 680,
+      "height": 836
+    },
+    {
+      "name": "combat_phone",
+      "width": 375,
+      "height": 690
+    },
+    {
+      "name": "combat_small",
+      "width": 320,
+      "height": 590
+    },
+    {
+      "name": "combat_wide",
+      "width": 750,
+      "height": 340
+    },
+    {
+      "name": "json_pistol",
+      "width": 1300,
+      "height": 920
+    },
+    {
+      "name": "json_field",
+      "width": 900,
+      "height": 960
+    },
+    {
+      "name": "json_recipe",
+      "width": 770,
+      "height": 1020
+    },
+    {
+      "name": "json_narrow",
+      "width": 320,
+      "height": 990
+    },
+    {
+      "name": "json_phone",
+      "width": 375,
+      "height": 1100
+    },
+    {
+      "name": "shock",
+      "width": 1300,
+      "height": 1020
+    },
+    {
+      "name": "shock_mobile",
+      "width": 350,
+      "height": 1080
+    },
+    {
+      "name": "mkap",
+      "width": 1300,
+      "height": 1020
+    },
+    {
+      "name": "mkap_mobile",
+      "width": 350,
+      "height": 1670
+    }
+  ],
+  "settings": 17,
+  "invalidImports": 16
+}

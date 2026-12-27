@@ -9,6 +9,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.level.BlockEvent;
@@ -57,6 +59,41 @@ public final class TerrainPolicy {
             return CLAIMS.claim.invoke(manager,CLAIMS.location.newInstance(level,pos))==null;
         }catch(ReflectiveOperationException | RuntimeException | LinkageError ex){warn(ex);return false;}
     }
+    /** Keep the port's own damage and distance falloff. Only the conversion of
+     * that damage into material work changes. Costs still accumulate along one ray. */
+    public record Impact(int bullet,boolean preserve,double work,double threshold,double width){}
+    public static Impact impact(EntityKineticBullet b,BlockState state){
+        if(!(b.m_9236_() instanceof ServerLevel level))return null;
+        boolean keep=preserve(level,b);
+        double boost=Combat.round(b)?CombatConfig.IMPACT.get():0;
+        if(boost>0){
+            String id=b.getGunId().m_135815_();
+            // Full RF2 setting. A spread over different panels still costs extra shots.
+            return switch(id){
+                case "nano_mp","silenced_smg","machine_pistol" -> tune(b,keep,state,boost,2.60,.77,.07);
+                case "pistol" -> tune(b,keep,state,boost,2.10,.78,.12);
+                case "shotgun","shotgun_fire" -> tune(b,keep,state,boost,3.30,.72,.06);
+                case "nicw" -> tune(b,keep,state,boost,3.32,.66,.25);
+                case "assault_rifle" -> tune(b,keep,state,boost,3.42,.64,.33);
+                case "precision_rifle" -> tune(b,keep,state,boost,3.06,.66,.46);
+                case "hmg" -> tune(b,keep,state,boost,5.12,.63,.83);
+                case "sniper_rifle" -> tune(b,keep,state,boost,2.12,.78,.65);
+                default -> keep?new Impact(b.m_19879_(),true,1,1,0):null;
+            };
+        }
+        return keep?new Impact(b.m_19879_(),true,1,1,0):null;
+    }
+    static boolean timber(BlockState state){
+        return state.m_204336_(BlockTags.f_13090_) || state.m_204336_(BlockTags.f_13106_);
+    }
+    private static Impact tune(EntityKineticBullet b,boolean keep,BlockState state,double scale,
+                               double work,double threshold,double width){
+        // Vanilla gives planks more mining hardness than concrete. Account for
+        // wood here rather than changing how the port handles hard-surface ricochets.
+        if(timber(state))work*=1.54;
+        return new Impact(b.m_19879_(),keep,1+(work-1)*scale,1-(1-threshold)*Math.min(1,scale),width*scale);
+    }
+
     public static boolean mayMark(EntityKineticBullet bullet,BlockPos pos){
         if(!(bullet.m_9236_() instanceof ServerLevel level))return true;
         Entity actor=bullet.m_19749_();

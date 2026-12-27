@@ -38,8 +38,16 @@
   "sounds": {
     "shoot": "rf2:nicw/fire",
     "shoot_3p": "rf2:nicw/fire",
-    "draw": "rf2:pistol/draw",
-    "put_away": "rf2:pistol/holster",
+    "draw": {
+      "id": "rf2:handling/settle",
+      "volume": 0.46,
+      "pitch": 1.0
+    },
+    "put_away": {
+      "id": "rf2:handling/cloth",
+      "volume": 0.23,
+      "pitch": 1.0
+    },
     "dry_fire": "rf2:pistol/empty"
   }
 }

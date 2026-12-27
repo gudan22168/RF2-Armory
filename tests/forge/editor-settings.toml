@@ -21,3 +21,6 @@
 [ballistics]
   allowWholeBlockBreak = false
   allGunPacks = true
+  impactBoost = 0.85
+  blastCutScale = 1.15
+  railTraceBlocks = 3

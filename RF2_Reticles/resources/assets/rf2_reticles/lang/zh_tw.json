@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "全自動",
   "mode.rf2_reticles.silenced_smg.semi": "單發",
   "mode.rf2_reticles.silenced_smg.auto": "全自動",
-  "message.rf2_reticles.no_stock": "背包裡沒有可掛載的投擲物"
+  "message.rf2_reticles.no_stock": "背包裡沒有可掛載的投擲物",
+  "subtitles.rf2_reticles.rail_warning": "磁軌槍正在瞄準你"
 }

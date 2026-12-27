@@ -197,10 +197,16 @@ public final class Pair {
             ok(invoke(mgr,"getChunk",location)!=null,"registered private claim");
             Cover.build(spot);
             flag("BREAK_BLOCKS",true);
+            var point=new Vec3(24.5,1.5,5);
+            var incoming=new Vec3(0,0,2.1);
             Cover.mark(spot,q,"sniper_rifle",-1);
+            Cover.mark(spot,q,"railgun",-1);
+            Breaches.rocket(q,"wasp",point,incoming);
             ok(Cover.scar(spot)==null&&!Cover.gone(spot),"stranger denied claim terrain");
             var dummy=husk(20,.5);
             Cover.mark(spot,dummy,"sniper_rifle",-1);
+            Cover.mark(spot,dummy,"railgun",-1);
+            Breaches.rocket(dummy,"wasp",point,incoming);
             ok(Cover.scar(spot)==null&&!Cover.gone(spot),"mob denied claim terrain");
             var destroy=com.tacz.guns.config.common.AmmoConfig.EXPLOSIVE_AMMO_DESTROYS_BLOCK;
             boolean initial=destroy.get();
@@ -211,6 +217,8 @@ public final class Pair {
             } finally {destroy.set(initial);}
             Cover.mark(spot,p,"sniper_rifle",-1);
             ok(Cover.size(spot)>0,"owner can mark claim");
+            Breaches.rocket(p,"wasp",point.m_82520_(.13,0,0),incoming);
+            ok(Cover.size(spot)>900&&!Cover.gone(spot),"owner can open reversible rocket scar");
             log("owner mask "+Cover.size(spot));
         }
         if(tick==244)ok(scarReceived,"host received real surfaces");
@@ -225,7 +233,7 @@ public final class Pair {
                 var surface=call(Class.forName("dev.perforation.client.ClientScars"),"get",new BlockPos(24,1,5));
                 if(!scarReceived && surface!=null){
                     int n=((BitSet)field(surface,"holes")).cardinality();
-                    if(n>0){scarReceived=true;log("client mask "+n);}
+                    if(n>900){scarReceived=true;log("client mask "+n);}
                 }else if(scarReceived && !scarCleared && surface==null){scarCleared=true;log("client surface restored");}
             }
             for(var e:mc.f_91073_.m_6907_())if(e!=mc.f_91074_){

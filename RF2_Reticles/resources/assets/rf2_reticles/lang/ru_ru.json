@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "Авто",
   "mode.rf2_reticles.silenced_smg.semi": "Одиночный",
   "mode.rf2_reticles.silenced_smg.auto": "Авто",
-  "message.rf2_reticles.no_stock": "Нет метательных предметов для снаряжения."
+  "message.rf2_reticles.no_stock": "Нет метательных предметов для снаряжения.",
+  "subtitles.rf2_reticles.rail_warning": "Рельсотрон целится в вас"
 }

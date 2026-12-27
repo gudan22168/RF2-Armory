@@ -1,4 +1,4 @@
-"""Standalone read-only consistency checks for RF2 Armory 1.0.0.
+"""Standalone read-only consistency checks for RF2 Armory.
 
 Run with Python 3.11, Pillow and soundfile. No Minecraft libraries required.
 Report directory is always supplied by the caller.
@@ -122,6 +122,9 @@ def check_model(k,view):
                             test(first==last,k,name,bone,channel,'unbalanced track')
     for j in ('hud','slot'):available(texture(view[j]))
     for fx in view.get('sounds',{}).values():
+        if isinstance(fx,dict):
+            test(isinstance(fx.get('id'),str) and 0<=fx.get('volume',1)<=1 and 0<fx.get('pitch',1)<=2,'invalid sound parameters',fx)
+            fx=fx.get('id')
         if isinstance(fx,str) and fx.startswith('rf2:'):available(A/('tacz_sounds/'+local(fx)+'.ogg'))
     hist=tex.getchannel('A').histogram()
     return dict(editor=elems,editorFaces=displayed,cuboids=count,faces=uvs,planes=plane,rotated=rotated,inverted=inverted,
@@ -222,11 +225,12 @@ def run(out):
     throwables=(*THROW,'satchel','spider_bomb','spider_bomb_pvp')
     extra=RET/'assets/rf2_reticles'
     defs=obj(extra/'sounds.json')
-    for code in ['zh_cn','en_us']:
+    available(extra/'sounds/servo.ogg')
+    for code in sorted(p.stem for p in (extra/'lang').glob('*.json')):
         captions=obj(extra/f'lang/{code}.json')
         for key in throwables:
             test(all(captions.get('item.rf2_reticles.'+key+s) for s in ('','.desc')),key,code,'caption')
-        for key in ('cast','attach','skip','pin','arc','select','spring'):
+        for key in ('cast','attach','skip','pin','arc','select','spring','rail_warning'):
             test(defs[key]['subtitle'] in captions,key,'sound caption')
             available(extra/f'sounds/{key}.ogg')
     test(len(tabs)==7 and 'rf2:ammo' in tabs,'workbench tabs')

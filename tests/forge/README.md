@@ -19,6 +19,16 @@ $ap = @("$deps\lrtactical.jar", "$deps\tacz_armory-1.8.83.jar")
 $teams = @("$deps\architectury.jar", "$deps\ftb-library.jar", "$deps\ftb-teams-forge-2001.3.2.jar")
 $holes = "$deps\holes.jar"
 $chunks = "$deps\ftb-chunks.jar"
+python -X utf8 $runner oldport @common --jar "$deps\RF2-Armory-1.1.0-beta.2.jar" --extra $holes
+python -X utf8 $runner stockport @common --extra $holes
+python -X utf8 $runner perforation @common --extra $holes
+python -X utf8 $runner breach @common --extra $holes
+python -X utf8 $runner angles @common --extra $holes
+python -X utf8 $runner pressure @common --extra $holes
+python -X utf8 $runner close @common --extra $holes
+python -X utf8 $runner olddrill @common --jar "$deps\RF2-Armory-1.1.0-beta.2.jar" --extra $holes
+python -X utf8 $runner drill @common --extra $holes
+python -X utf8 $runner gallery @common --extra $holes
 python -X utf8 $runner baseline @common --jar "$deps\RF2-Armory-1.1.0-beta.1.jar"
 python -X utf8 $runner balance @common
 python -X utf8 $runner balanceoff @common
@@ -42,6 +52,12 @@ python -X utf8 $runner upgrade @common --stable "$deps\RF2-Armory-1.0.0.jar"
 | `salvo` | 无 | 使用 TaCZ 原生扳机与 Lua 脚本。检查双模式 1、2、3、5 发的实际消耗，发射后立刻切枪，核对每枚只爆一次及第二波数量。 |
 | `range` | 可选弹孔移植版 | 普通弹挡弹，狙击与磁轨贯穿，火焰、电击、炸药包、火箭、反弹、黏附、切换队伍和独立开关。 |
 | `bank` | 无 | 记录 12 发 Nano GL 各 38 刻的位置，供离线速查表使用。 |
+| `oldport` / `stockport` / `perforation` | 弹孔移植版 | beta.2、关闭普通弹增强、新版默认值。固定同一点，8 把枪各测木板、混凝土、磨制深板岩、铁块和双层混凝土。每组最多 96 发，记录第一处破损、贯通和墙后首次命中，0 表示本轮没有达到。 |
+| `breach` / `angles` | 弹孔移植版 | 硬墙、接缝、半砖、磁轨、爆炸和保护。检查真实后续子弹、事件取消、遮挡、六个朝向和恢复。 |
+| `olddrill` / `drill` | 弹孔移植版 | beta.2 和新版。使用 TaCZ 本身的开火、瞄准、散布和弹速，测 11.5 格外靶墙。实际散布会改变结果。 |
+| `close` | 弹孔移植版 | 5.5 格定点瞄准。记录三款自动武器、手枪、普通和燃烧霰弹、下挂榴弹、MKAP-97 共八个射击配置的开孔。 |
+| `pressure` | 弹孔移植版 | 8 条模拟火线在 180 刻内打入 480 发重机枪弹和 10 发爆炸弹，检查整块保留和最后一次射击后的恢复。耗时只包含开火当刻的服务器同步计算。 |
+| `gallery` | 弹孔移植版 | 固定 6 发重机枪弹、1 发纳米榴弹、1 发 WASP，临时目录中的 `solo/gallery.png` 保存实机画面。可用 `--jar` 指定 beta.2 进行对照。 |
 | `cover` / `saved` | 弹孔移植版 | 两枪包共用掩体、穿透、掉落、停火恢复。`saved` 关闭客户端再重进同一测试世界。 |
 | `wall` | 一款机器人、弹孔移植版 | 出生点、混合射击、爆炸、强制保留对局方块及恢复。 |
 | `tactics` / `arsenal` | 一款机器人 | 双弹匣、12 个选模场景、投掷数量、射击前有队友闯入的取消处理。 |
@@ -53,4 +69,4 @@ python -X utf8 $runner upgrade @common --stable "$deps\RF2-Armory-1.0.0.jar"
 
 退出码 0 表示所有子场景均输出 `RFTEST PASS`，且导出文件逐个匹配对应的 JAR。启动失败时查看工作目录里的场景日志、`logs/latest.log` 或崩溃报告。结果包含随机因素，请按样本报告命中次数。不要把一个样本固定写进下一轮测试的断言。
 
-单独运行 `python -X utf8 tools\field_release_check.py` 只检查存档证据与当前构建。`validation-1.1.0-beta.2` 中的摘要保留摘要值、关键事件和检查结果，不保存完整机器日志或第三方安装包。
+单独运行 `python -X utf8 tools\field_release_check.py` 只检查存档证据与当前构建。`validation-1.1.0-beta.3` 中的摘要保留摘要值、关键事件和检查结果，不保存完整机器日志或第三方安装包。

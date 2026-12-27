@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.burst": "Burst ×3",
   "mode.rf2_reticles.assault_rifle.auto": "Auto",
   "mode.rf2_reticles.silenced_smg.semi": "Semi-auto",
-  "mode.rf2_reticles.silenced_smg.auto": "Auto"
+  "mode.rf2_reticles.silenced_smg.auto": "Auto",
+  "subtitles.rf2_reticles.rail_warning": "Railgun targeting you"
 }

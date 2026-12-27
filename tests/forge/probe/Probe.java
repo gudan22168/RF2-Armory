@@ -45,6 +45,7 @@ public class Probe {
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,Pilot::damage);
         MinecraftForge.EVENT_BUS.addListener(SpiderRun::damage);
         MinecraftForge.EVENT_BUS.addListener(Bank::observe);
+        if(flags.contains("angles"))MinecraftForge.EVENT_BUS.addListener(Angles::veto);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,Arsenal::observe);
         MinecraftForge.EVENT_BUS.addListener(this::client);
     }
@@ -73,12 +74,39 @@ public class Probe {
                 ok(v==7.75f,"preserved 1.0.0 override damage "+v);
             }
             if(flags.contains("settings")&&tick==26){
-                for(var row:Map.of("EFFECTS",false,"SPIDERS",true,"DRONES",2,"RAIL_LOCK",23,"RAIL_ERROR",2.25,"ALL_PACKS",true,"BREAK_BLOCKS",false).entrySet()){
+                for(var row:Map.of("EFFECTS",false,"SPIDERS",true,"DRONES",2,"RAIL_LOCK",23,"RAIL_ERROR",2.25,"ALL_PACKS",true,"BREAK_BLOCKS",false,
+                        "IMPACT",.85,"BREACH",1.15,"RAIL_CUTS",3).entrySet()){
                     var v=((net.minecraftforge.common.ForgeConfigSpec.ConfigValue<?>)field(CombatConfig.class,row.getKey())).get();
                     ok(v.equals(row.getValue()),"Forge read editor "+row.getKey()+"="+v);
                 }
             }
             if(flags.contains("pilot")){Pilot.run(l,p);return;}
+            if(flags.contains("perforation")||flags.contains("oldport")||flags.contains("stockport")){
+                PerforationRange.test(l,p);
+                if(tick==PerforationRange.END){done=true;log("PASS");}
+                return;
+            }
+            if(flags.contains("drill")||flags.contains("olddrill")||flags.contains("close")){
+                Drill.test(l,p);
+                if(tick==Drill.END){done=true;log("PASS");}
+                return;
+            }
+            if(flags.contains("pressure")){
+                Pressure.test(l,p);
+                if(tick==Pressure.END){done=true;log("PASS");}
+                return;
+            }
+            if(flags.contains("angles")){
+                Angles.test(l,p);
+                if(tick==100){done=true;log("PASS");}
+                return;
+            }
+            if(flags.contains("gallery")){Gallery.test(l,p);return;}
+            if(flags.contains("breach")){
+                Breaches.test(l,p);
+                if(tick==Breaches.END){done=true;log("PASS");}
+                return;
+            }
             if(Balance.selected())Balance.run(l,p);
             if(flags.contains("range"))Range.run(l,p);
             if(flags.contains("cover"))Cover.test(l,p);
@@ -113,6 +141,7 @@ public class Probe {
             }
         }
         if(flags.contains("host") || flags.contains("guest"))try{Pair.view(mc);}catch(Throwable err){log("view error "+err);err.printStackTrace();done=true;}
+        if(flags.contains("gallery"))try{Gallery.view(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
         if(flags.contains("pilot"))Pilot.client(mc);
         if(++clientTick>(flags.contains("pilot")?4900:flags.contains("host")?4600:3250) || done)mc.m_91395_();
     }

@@ -9,7 +9,8 @@ public final class CombatConfig {
     private static final ForgeConfigSpec SPEC;
     static final ForgeConfigSpec.BooleanValue DIRECT, BLAST, EFFECTS, SPIDERS, FTB, ARENAS, TACTICS;
     static final ForgeConfigSpec.IntValue GRENADES, DRONES, RAIL_LOCK, RAIL_GAP;
-    static final ForgeConfigSpec.DoubleValue RAIL_ERROR;
+    static final ForgeConfigSpec.DoubleValue RAIL_ERROR, IMPACT, BREACH;
+    static final ForgeConfigSpec.IntValue RAIL_CUTS;
     static final ForgeConfigSpec.BooleanValue BREAK_BLOCKS, ALL_PACKS;
     static {
         var b=new ForgeConfigSpec.Builder();
@@ -31,6 +32,12 @@ public final class CombatConfig {
         b.pop().comment("Optional Forge BLOCK-HOLES port only. The projectile making the final hit selects the policy.").push("ballistics");
         BREAK_BLOCKS=b.comment("Allow the port to remove whole blocks and drop items on ordinary impacts.").define("allowWholeBlockBreak",false);
         ALL_PACKS=b.comment("Apply the policy to all TaCZ gun packs. No effect on their weapon damage or friendly fire.").define("allGunPacks",false);
+        IMPACT=b.comment("RF2 kinetic rounds only. Extra drilling power and chip width. 0 = original port, 1 = RF2 profiles.")
+                .defineInRange("impactBoost",1.0,0.0,2.0);
+        BREACH=b.comment("RF2 launchers and satchel. Scale recoverable craters only. 0 = disabled.")
+                .defineInRange("blastCutScale",1.0,0.0,1.5);
+        RAIL_CUTS=b.comment("How many solid blocks can keep a narrow recoverable rail trace. 0 = none. Beam reach is unchanged.")
+                .defineInRange("railTraceBlocks",2,0,4);
         b.pop();
         SPEC=b.build();
     }

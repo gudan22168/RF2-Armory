@@ -1,0 +1,1671 @@
+{
+  "version": "1.1.0-beta.3",
+  "sha256": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+  "previous": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+  "port": "73dead19f8be995d7bf0cfcdc6cff61da18d20f7c51b1ec947882cd67e94386f",
+  "runs": {
+    "oldport": {
+      "build": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "logSha256": "352f713d4f45591f896e026c63009b9a80d5553a6801dbbdf80e064ef00a46a3",
+      "matrix": {
+        "pistol": {
+          "planks": {
+            "first": 25,
+            "cut": 60,
+            "pass": 60,
+            "voxels": 0,
+            "depth": 0,
+            "final": 86,
+            "second": 0,
+            "damage": 6.101
+          },
+          "concrete": {
+            "first": 22,
+            "cut": 54,
+            "pass": 54,
+            "voxels": 0,
+            "depth": 0,
+            "final": 86,
+            "second": 0,
+            "damage": 6.101
+          },
+          "polished_deepslate": {
+            "first": 54,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 22,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 93,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 5,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 22,
+            "cut": 54,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 86,
+            "second": 32,
+            "damage": 0.0
+          }
+        },
+        "nano_mp": {
+          "planks": {
+            "first": 76,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 5,
+            "second": 0,
+            "damage": 0.0
+          },
+          "concrete": {
+            "first": 67,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 12,
+            "second": 0,
+            "damage": 0.0
+          },
+          "polished_deepslate": {
+            "first": 0,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 0,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 0,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 0,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 67,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 12,
+            "second": 0,
+            "damage": 0.0
+          }
+        },
+        "nicw": {
+          "planks": {
+            "first": 27,
+            "cut": 65,
+            "pass": 65,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 5.868
+          },
+          "concrete": {
+            "first": 24,
+            "cut": 58,
+            "pass": 58,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 5.868
+          },
+          "polished_deepslate": {
+            "first": 58,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 18,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 0,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 0,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 24,
+            "cut": 58,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 27,
+            "damage": 0.0
+          }
+        },
+        "assault_rifle": {
+          "planks": {
+            "first": 22,
+            "cut": 54,
+            "pass": 54,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 6.512
+          },
+          "concrete": {
+            "first": 20,
+            "cut": 48,
+            "pass": 48,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 6.512
+          },
+          "polished_deepslate": {
+            "first": 48,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 37,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 83,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 9,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 20,
+            "cut": 48,
+            "pass": 95,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 137,
+            "damage": 6.512
+          }
+        },
+        "precision_rifle": {
+          "planks": {
+            "first": 8,
+            "cut": 12,
+            "pass": 12,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "concrete": {
+            "first": 7,
+            "cut": 11,
+            "pass": 11,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "polished_deepslate": {
+            "first": 16,
+            "cut": 30,
+            "pass": 30,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "iron": {
+            "first": 27,
+            "cut": 65,
+            "pass": 65,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "double_concrete": {
+            "first": 7,
+            "cut": 11,
+            "pass": 22,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 137,
+            "damage": 10.663
+          }
+        },
+        "hmg": {
+          "planks": {
+            "first": 18,
+            "cut": 34,
+            "pass": 34,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 7.308
+          },
+          "concrete": {
+            "first": 16,
+            "cut": 30,
+            "pass": 30,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 7.308
+          },
+          "polished_deepslate": {
+            "first": 37,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 51,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 65,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 18,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 16,
+            "cut": 30,
+            "pass": 60,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 137,
+            "damage": 7.308
+          }
+        },
+        "sniper_rifle": {
+          "planks": {
+            "first": 2,
+            "cut": 3,
+            "pass": 3,
+            "voxels": 0,
+            "depth": 0,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 165,
+            "depth": 16,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "polished_deepslate": {
+            "first": 3,
+            "cut": 4,
+            "pass": 4,
+            "voxels": 0,
+            "depth": 0,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "iron": {
+            "first": 5,
+            "cut": 8,
+            "pass": 8,
+            "voxels": 0,
+            "depth": 0,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 2,
+            "voxels": 165,
+            "depth": 16,
+            "final": 165,
+            "second": 165,
+            "damage": 21.74
+          }
+        },
+        "tacz:m95": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "polished_deepslate": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "iron": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 194,
+            "damage": 74.7
+          }
+        }
+      }
+    },
+    "stockport": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "6f483263eff040fc6e70b8dfc3d564e07684e5a46242bb24cc2945c8f148c0eb",
+      "matrix": {
+        "pistol": {
+          "planks": {
+            "first": 25,
+            "cut": 60,
+            "pass": 60,
+            "voxels": 0,
+            "depth": 0,
+            "final": 86,
+            "second": 0,
+            "damage": 6.101
+          },
+          "concrete": {
+            "first": 22,
+            "cut": 54,
+            "pass": 54,
+            "voxels": 0,
+            "depth": 0,
+            "final": 86,
+            "second": 0,
+            "damage": 6.101
+          },
+          "polished_deepslate": {
+            "first": 54,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 22,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 93,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 5,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 22,
+            "cut": 54,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 86,
+            "second": 32,
+            "damage": 0.0
+          }
+        },
+        "nano_mp": {
+          "planks": {
+            "first": 76,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 5,
+            "second": 0,
+            "damage": 0.0
+          },
+          "concrete": {
+            "first": 67,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 12,
+            "second": 0,
+            "damage": 0.0
+          },
+          "polished_deepslate": {
+            "first": 0,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 0,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 0,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 0,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 67,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 12,
+            "second": 0,
+            "damage": 0.0
+          }
+        },
+        "nicw": {
+          "planks": {
+            "first": 27,
+            "cut": 65,
+            "pass": 65,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 5.868
+          },
+          "concrete": {
+            "first": 24,
+            "cut": 58,
+            "pass": 58,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 5.868
+          },
+          "polished_deepslate": {
+            "first": 58,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 18,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 0,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 0,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 24,
+            "cut": 58,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 27,
+            "damage": 0.0
+          }
+        },
+        "assault_rifle": {
+          "planks": {
+            "first": 22,
+            "cut": 54,
+            "pass": 54,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 6.512
+          },
+          "concrete": {
+            "first": 20,
+            "cut": 48,
+            "pass": 48,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 6.512
+          },
+          "polished_deepslate": {
+            "first": 48,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 37,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 83,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 9,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 20,
+            "cut": 48,
+            "pass": 95,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 137,
+            "damage": 6.512
+          }
+        },
+        "precision_rifle": {
+          "planks": {
+            "first": 8,
+            "cut": 12,
+            "pass": 12,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "concrete": {
+            "first": 7,
+            "cut": 11,
+            "pass": 11,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "polished_deepslate": {
+            "first": 16,
+            "cut": 30,
+            "pass": 30,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "iron": {
+            "first": 27,
+            "cut": 65,
+            "pass": 65,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 10.663
+          },
+          "double_concrete": {
+            "first": 7,
+            "cut": 11,
+            "pass": 22,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 137,
+            "damage": 10.663
+          }
+        },
+        "hmg": {
+          "planks": {
+            "first": 18,
+            "cut": 34,
+            "pass": 34,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 7.308
+          },
+          "concrete": {
+            "first": 16,
+            "cut": 30,
+            "pass": 30,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 0,
+            "damage": 7.308
+          },
+          "polished_deepslate": {
+            "first": 37,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 51,
+            "second": 0,
+            "damage": 0.0
+          },
+          "iron": {
+            "first": 65,
+            "cut": 0,
+            "pass": 0,
+            "voxels": 0,
+            "depth": 0,
+            "final": 18,
+            "second": 0,
+            "damage": 0.0
+          },
+          "double_concrete": {
+            "first": 16,
+            "cut": 30,
+            "pass": 60,
+            "voxels": 0,
+            "depth": 0,
+            "final": 137,
+            "second": 137,
+            "damage": 7.308
+          }
+        },
+        "sniper_rifle": {
+          "planks": {
+            "first": 2,
+            "cut": 3,
+            "pass": 3,
+            "voxels": 0,
+            "depth": 0,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 165,
+            "depth": 16,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "polished_deepslate": {
+            "first": 3,
+            "cut": 4,
+            "pass": 4,
+            "voxels": 0,
+            "depth": 0,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "iron": {
+            "first": 5,
+            "cut": 8,
+            "pass": 8,
+            "voxels": 0,
+            "depth": 0,
+            "final": 165,
+            "second": 0,
+            "damage": 21.74
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 2,
+            "voxels": 165,
+            "depth": 16,
+            "final": 165,
+            "second": 165,
+            "damage": 21.74
+          }
+        },
+        "tacz:m95": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "polished_deepslate": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "iron": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 194,
+            "damage": 74.7
+          }
+        }
+      }
+    },
+    "perforation": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "066bfe041d950aca5219c5cc190592940f210bc225b161d795660d622cb0d3f1",
+      "matrix": {
+        "pistol": {
+          "planks": {
+            "first": 2,
+            "cut": 3,
+            "pass": 3,
+            "voxels": 0,
+            "depth": 0,
+            "final": 103,
+            "second": 0,
+            "damage": 6.101
+          },
+          "concrete": {
+            "first": 4,
+            "cut": 6,
+            "pass": 6,
+            "voxels": 0,
+            "depth": 0,
+            "final": 103,
+            "second": 0,
+            "damage": 6.101
+          },
+          "polished_deepslate": {
+            "first": 8,
+            "cut": 16,
+            "pass": 16,
+            "voxels": 0,
+            "depth": 0,
+            "final": 103,
+            "second": 0,
+            "damage": 6.101
+          },
+          "iron": {
+            "first": 13,
+            "cut": 33,
+            "pass": 33,
+            "voxels": 0,
+            "depth": 0,
+            "final": 103,
+            "second": 0,
+            "damage": 6.101
+          },
+          "double_concrete": {
+            "first": 4,
+            "cut": 6,
+            "pass": 11,
+            "voxels": 0,
+            "depth": 0,
+            "final": 103,
+            "second": 103,
+            "damage": 6.101
+          }
+        },
+        "nano_mp": {
+          "planks": {
+            "first": 3,
+            "cut": 5,
+            "pass": 5,
+            "voxels": 0,
+            "depth": 0,
+            "final": 95,
+            "second": 0,
+            "damage": 3.493
+          },
+          "concrete": {
+            "first": 6,
+            "cut": 11,
+            "pass": 11,
+            "voxels": 0,
+            "depth": 0,
+            "final": 95,
+            "second": 0,
+            "damage": 3.493
+          },
+          "polished_deepslate": {
+            "first": 15,
+            "cut": 36,
+            "pass": 36,
+            "voxels": 0,
+            "depth": 0,
+            "final": 95,
+            "second": 0,
+            "damage": 3.493
+          },
+          "iron": {
+            "first": 25,
+            "cut": 83,
+            "pass": 83,
+            "voxels": 0,
+            "depth": 0,
+            "final": 95,
+            "second": 0,
+            "damage": 3.493
+          },
+          "double_concrete": {
+            "first": 6,
+            "cut": 11,
+            "pass": 22,
+            "voxels": 0,
+            "depth": 0,
+            "final": 95,
+            "second": 95,
+            "damage": 3.493
+          }
+        },
+        "nicw": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 185,
+            "depth": 16,
+            "final": 185,
+            "second": 0,
+            "damage": 5.868
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 2,
+            "pass": 2,
+            "voxels": 129,
+            "depth": 11,
+            "final": 185,
+            "second": 0,
+            "damage": 5.868
+          },
+          "polished_deepslate": {
+            "first": 3,
+            "cut": 5,
+            "pass": 5,
+            "voxels": 0,
+            "depth": 0,
+            "final": 185,
+            "second": 0,
+            "damage": 5.868
+          },
+          "iron": {
+            "first": 4,
+            "cut": 8,
+            "pass": 8,
+            "voxels": 0,
+            "depth": 0,
+            "final": 185,
+            "second": 0,
+            "damage": 5.868
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 2,
+            "pass": 4,
+            "voxels": 129,
+            "depth": 11,
+            "final": 185,
+            "second": 185,
+            "damage": 5.868
+          }
+        },
+        "assault_rifle": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 201,
+            "depth": 16,
+            "final": 201,
+            "second": 0,
+            "damage": 6.512
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 2,
+            "pass": 2,
+            "voxels": 164,
+            "depth": 13,
+            "final": 201,
+            "second": 0,
+            "damage": 6.512
+          },
+          "polished_deepslate": {
+            "first": 2,
+            "cut": 3,
+            "pass": 3,
+            "voxels": 0,
+            "depth": 0,
+            "final": 201,
+            "second": 0,
+            "damage": 6.512
+          },
+          "iron": {
+            "first": 3,
+            "cut": 6,
+            "pass": 6,
+            "voxels": 0,
+            "depth": 0,
+            "final": 201,
+            "second": 0,
+            "damage": 6.512
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 2,
+            "pass": 4,
+            "voxels": 164,
+            "depth": 13,
+            "final": 201,
+            "second": 201,
+            "damage": 6.512
+          }
+        },
+        "precision_rifle": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 218,
+            "depth": 16,
+            "final": 218,
+            "second": 0,
+            "damage": 10.663
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 218,
+            "depth": 16,
+            "final": 218,
+            "second": 0,
+            "damage": 10.663
+          },
+          "polished_deepslate": {
+            "first": 1,
+            "cut": 2,
+            "pass": 2,
+            "voxels": 177,
+            "depth": 13,
+            "final": 218,
+            "second": 0,
+            "damage": 10.663
+          },
+          "iron": {
+            "first": 2,
+            "cut": 3,
+            "pass": 3,
+            "voxels": 0,
+            "depth": 0,
+            "final": 218,
+            "second": 0,
+            "damage": 10.663
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 2,
+            "voxels": 218,
+            "depth": 16,
+            "final": 218,
+            "second": 218,
+            "damage": 10.663
+          }
+        },
+        "hmg": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 289,
+            "depth": 16,
+            "final": 289,
+            "second": 0,
+            "damage": 7.308
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 289,
+            "depth": 16,
+            "final": 289,
+            "second": 0,
+            "damage": 7.308
+          },
+          "polished_deepslate": {
+            "first": 1,
+            "cut": 2,
+            "pass": 2,
+            "voxels": 253,
+            "depth": 14,
+            "final": 289,
+            "second": 0,
+            "damage": 7.308
+          },
+          "iron": {
+            "first": 1,
+            "cut": 2,
+            "pass": 2,
+            "voxels": 180,
+            "depth": 10,
+            "final": 289,
+            "second": 0,
+            "damage": 7.308
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 2,
+            "voxels": 289,
+            "depth": 16,
+            "final": 289,
+            "second": 289,
+            "damage": 7.308
+          }
+        },
+        "sniper_rifle": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 280,
+            "depth": 16,
+            "final": 280,
+            "second": 0,
+            "damage": 21.74
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 280,
+            "depth": 16,
+            "final": 280,
+            "second": 0,
+            "damage": 21.74
+          },
+          "polished_deepslate": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 280,
+            "depth": 16,
+            "final": 280,
+            "second": 0,
+            "damage": 21.74
+          },
+          "iron": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 280,
+            "depth": 16,
+            "final": 280,
+            "second": 0,
+            "damage": 21.74
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 280,
+            "depth": 16,
+            "final": 280,
+            "second": 280,
+            "damage": 21.74
+          }
+        },
+        "tacz:m95": {
+          "planks": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "polished_deepslate": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "iron": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 0,
+            "damage": 74.7
+          },
+          "double_concrete": {
+            "first": 1,
+            "cut": 1,
+            "pass": 1,
+            "voxels": 194,
+            "depth": 16,
+            "final": 194,
+            "second": 194,
+            "damage": 74.7
+          }
+        }
+      }
+    },
+    "drill": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "b842b2369b8418e251d4613fd4d0a879adbe5acd4a8528247b41a5897d862237",
+      "results": {
+        "hmg": {
+          "rounds": 6,
+          "first": 1,
+          "initial": 288,
+          "hit": 1,
+          "final": 288
+        },
+        "assault_rifle": {
+          "rounds": 10,
+          "first": 1,
+          "initial": 161,
+          "hit": 2,
+          "final": 200
+        },
+        "precision_rifle": {
+          "rounds": 3,
+          "first": 1,
+          "initial": 219,
+          "hit": 1,
+          "final": 219
+        },
+        "sniper_rifle": {
+          "rounds": 1,
+          "first": 1,
+          "initial": 272,
+          "hit": 1,
+          "final": 272
+        },
+        "nano_gl": {
+          "rounds": 1,
+          "first": 1,
+          "initial": 1199,
+          "hit": 0,
+          "final": 1199
+        },
+        "wasp": {
+          "rounds": 1,
+          "first": 1,
+          "initial": 2281,
+          "hit": 0,
+          "final": 2281
+        },
+        "railgun": {
+          "rounds": 1,
+          "first": 1,
+          "initial": 97,
+          "hit": 1,
+          "final": 97
+        },
+        "nicw": {
+          "rounds": 10,
+          "first": 1,
+          "initial": 129,
+          "hit": 2,
+          "final": 188
+        }
+      }
+    },
+    "olddrill": {
+      "build": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "logSha256": "9f95f44bd5a0b5ed621157d659a12c684d9532b5980ef26e5a34a5692781b3d5",
+      "results": {
+        "hmg": {
+          "rounds": 6,
+          "first": 0,
+          "initial": 0,
+          "hit": 0,
+          "final": 0
+        },
+        "assault_rifle": {
+          "rounds": 10,
+          "first": 0,
+          "initial": 0,
+          "hit": 0,
+          "final": 0
+        },
+        "precision_rifle": {
+          "rounds": 3,
+          "first": 0,
+          "initial": 0,
+          "hit": 0,
+          "final": 0
+        },
+        "sniper_rifle": {
+          "rounds": 1,
+          "first": 1,
+          "initial": 171,
+          "hit": 1,
+          "final": 171
+        },
+        "nano_gl": {
+          "rounds": 1,
+          "first": 0,
+          "initial": 0,
+          "hit": 0,
+          "final": 0
+        },
+        "wasp": {
+          "rounds": 1,
+          "first": 0,
+          "initial": 0,
+          "hit": 0,
+          "final": 0
+        },
+        "railgun": {
+          "rounds": 1,
+          "first": 0,
+          "initial": 0,
+          "hit": 1,
+          "final": 0
+        },
+        "nicw": {
+          "rounds": 10,
+          "first": 0,
+          "initial": 0,
+          "hit": 0,
+          "final": 0
+        }
+      }
+    },
+    "close": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "b9d80fa61da2e857d213b1e12ad3ad13414d5c02d3ae50e98b9bbe6544db11fe",
+      "results": {
+        "pistol": {
+          "rounds": 12,
+          "first": 6,
+          "initial": 0,
+          "hit": 8,
+          "final": 101
+        },
+        "machine_pistol": {
+          "rounds": 18,
+          "first": 6,
+          "initial": 0,
+          "hit": 8,
+          "final": 97
+        },
+        "nano_mp": {
+          "rounds": 24,
+          "first": 9,
+          "initial": 0,
+          "hit": 14,
+          "final": 118
+        },
+        "silenced_smg": {
+          "rounds": 24,
+          "first": 8,
+          "initial": 0,
+          "hit": 11,
+          "final": 93
+        },
+        "shotgun": {
+          "rounds": 8,
+          "first": 2,
+          "initial": 0,
+          "hit": 4,
+          "final": 416
+        },
+        "shotgun_fire": {
+          "rounds": 8,
+          "first": 4,
+          "initial": 0,
+          "hit": 0,
+          "final": 74
+        },
+        "nicw_gl": {
+          "rounds": 2,
+          "first": 1,
+          "initial": 748,
+          "hit": 0,
+          "final": 1179
+        },
+        "mkap97": {
+          "rounds": 1,
+          "first": 1,
+          "initial": 872,
+          "hit": 0,
+          "final": 872
+        }
+      }
+    },
+    "before": {
+      "build": "bd6395f2d424f2ca2fbcf1ad8bc58fb9f14acc056d020714c01440464dbb8104",
+      "logSha256": "3baba35bcc3b51dea1edd5db2faa9f7cd001baa43db1264ce8b66142a9cfa091",
+      "geometry": [
+        0,
+        0,
+        0
+      ],
+      "imageSha256": "06b6eb56aa96a4390c70bbc6c3c766304d60b8a1a0092deb78cd68a12128d6fe"
+    },
+    "after": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "4604f514db5ffb24b4ae5a02f8667ad361add9f0626ad020242be79907e36722",
+      "geometry": [
+        978,
+        1324,
+        2412
+      ],
+      "imageSha256": "aafd582b3ad33bb581e9b7f0d3318d11761c2c9d5b7949e12f2cc171c4b877ee"
+    },
+    "pressure": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "7ac03ee8b839a84dda37dabf46aee7346876716722cc317ee85353d3ed1f96e4",
+      "panels": [
+        {
+          "rounds": 480,
+          "blasts": 10,
+          "marked": 24,
+          "voxels": 60986,
+          "drops": 0
+        },
+        {
+          "rounds": 480,
+          "blasts": 10,
+          "marked": 0,
+          "voxels": 0,
+          "drops": 0
+        }
+      ],
+      "timing": {
+        "median": 1.876,
+        "p95": 6.252,
+        "max": 46.565,
+        "elapsedMs": 8999.7
+      }
+    },
+    "pressureShared": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "f6b546bfec5ed5ded6ec38875df55f2c61691404b51a58c6f5835bea8b93dcae",
+      "panels": [
+        {
+          "rounds": 480,
+          "blasts": 10,
+          "marked": 24,
+          "voxels": 60986,
+          "drops": 0
+        },
+        {
+          "rounds": 480,
+          "blasts": 10,
+          "marked": 0,
+          "voxels": 0,
+          "drops": 0
+        }
+      ],
+      "timing": {
+        "median": 2.245,
+        "p95": 7.005,
+        "max": 51.235,
+        "elapsedMs": 8999.6
+      }
+    },
+    "breach": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "b2d6ef103107b8a6b0df7b6b961e01aa4401655e64cdefc39e388ad1384a59d6",
+      "checks": [
+        "rocket bored concrete",
+        "same explosion respects cover",
+        "pistol crossed actual rocket opening",
+        "both sides of seam, next layer intact",
+        "nano single concrete",
+        "underbarrel partial",
+        "underbarrel follow through",
+        "timed charge detonated",
+        "charge opened wall",
+        "iron holds first rocket",
+        "repeated rocket deepens",
+        "two rail traces",
+        "stop special marks Block{minecraft:bedrock}",
+        "stop special marks Block{minecraft:chest}",
+        "stop special marks Block{minecraft:obsidian}",
+        "other launcher unchanged",
+        "timed charge detonated",
+        "special cuts disabled",
+        "no premature adhesive cut",
+        "MKAP delayed partial",
+        "sustained blast leaves cover",
+        "blast persisted to deadline",
+        "blast and adjacent masks recovered",
+        "PASS"
+      ],
+      "hits": {
+        "wasp": {
+          "mask": 2412,
+          "depth": 16,
+          "next": 0,
+          "side": 0
+        },
+        "seam": {
+          "mask": 1268,
+          "depth": 7,
+          "next": 0,
+          "side": 1132
+        },
+        "nano_gl": {
+          "mask": 1324,
+          "depth": 16,
+          "next": 0,
+          "side": 0
+        },
+        "nicw_gl": {
+          "mask": 744,
+          "depth": 14,
+          "next": 0,
+          "side": 0
+        },
+        "nicw_follow": {
+          "mask": 1168,
+          "depth": 16,
+          "next": 0,
+          "side": 0
+        },
+        "charge": {
+          "mask": 2731,
+          "depth": 16,
+          "next": 0,
+          "side": 0
+        },
+        "iron": {
+          "mask": 608,
+          "depth": 11,
+          "next": 0,
+          "side": 0
+        },
+        "iron_follow": {
+          "mask": 1136,
+          "depth": 16,
+          "next": 0,
+          "side": 0
+        },
+        "beam": {
+          "mask": 98,
+          "depth": 16,
+          "next": 98,
+          "side": 0
+        },
+        "mkap97": {
+          "mask": 224,
+          "depth": 10,
+          "next": 0,
+          "side": 0
+        },
+        "stress": {
+          "mask": 2769,
+          "depth": 16,
+          "next": 0,
+          "side": 0
+        }
+      }
+    },
+    "angles": {
+      "build": "449b8b8ce5bbe6a840d046176de89cd334dbc9e637e1621bab1b05927cd414ac",
+      "logSha256": "ba3567572eda91e5650a8a1abe311fc83ed5d7713fc0bd8dd293765f79ab150b",
+      "checks": [
+        "through down n=2412",
+        "through up n=2412",
+        "through north n=2412",
+        "through south n=2412",
+        "through west n=2412",
+        "through east n=2412",
+        "top of bottom slab n=1366",
+        "Forge veto left wall pristine",
+        "airburst beyond contact range",
+        "Forge blast scale 0.25",
+        "Forge blast scale 1.0",
+        "Forge blast scale 1.5",
+        "blast scales [164, 2412, 2731]",
+        "oblique strike across four corners n=2404",
+        "adjacent concealed panel stays intact",
+        "distributed HMG burst n=2874",
+        "PASS"
+      ]
+    }
+  },
+  "changes": [
+    "META-INF/mods.toml",
+    "packs/rf2_armory/assets/rf2/gunpack_info.json",
+    "rf2/reticles/CombatConfig.class",
+    "rf2/reticles/CoverCuts$Crater.class",
+    "rf2/reticles/CoverCuts$Surface.class",
+    "rf2/reticles/CoverCuts.class",
+    "rf2/reticles/PortScars$Cut.class",
+    "rf2/reticles/PortScars.class",
+    "rf2/reticles/TerrainPolicy$Claims.class",
+    "rf2/reticles/TerrainPolicy$Impact.class",
+    "rf2/reticles/TerrainPolicy.class",
+    "rf2/reticles/mixin/BlastSurface.class",
+    "rf2/reticles/mixin/IntegrationPlugin.class",
+    "rf2/reticles/mixin/Perforation.class",
+    "rf2/reticles/mixin/RailRound.class",
+    "rf2_reticles.mixins.json"
+  ]
+}

@@ -28,7 +28,7 @@ public final class IntegrationPlugin implements IMixinConfigPlugin {
             String id=target.startsWith("com.taczarmory.")?"tacz_armory":"taczcsbot";
             return LoadingModList.get().getModFileById(id)!=null;
         }
-        if(mixin.endsWith(".Perforation"))
+        if(mixin.endsWith(".Perforation") || mixin.endsWith(".BlastSurface"))
             return LoadingModList.get().getModFileById("visceral_block_holes")!=null;
         if(!mixin.endsWith(".RefitBridge"))return true;
         var mods=LoadingModList.get().getMods();

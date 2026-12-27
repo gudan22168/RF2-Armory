@@ -42,6 +42,8 @@ public class Cover {
             build(WALL);build(right);back=husk(24.54,7.6);
             BlockPos spawnTest=new BlockPos(0,1,5);build(spawnTest);
             mark(spawnTest,Cs.shooter,"sniper_rifle",-1);
+            mark(spawnTest,Cs.shooter,"railgun",-1);
+            Breaches.rocket(Cs.shooter,"wasp",new Vec3(.5,1.5,5),new Vec3(0,0,2.1));
             ok(scar(spawnTest)==null&&!gone(spawnTest),"bot respected spawn radius");
         }
         if(tick==35){
@@ -60,6 +62,8 @@ public class Cover {
             try{
                 destroy.set(true);satchel(p,center);
                 ok(!gone(extra),"arena timed charge cannot remove blocks");
+                Breaches.rocket(p,"wasp",new Vec3(20.5,1.5,5),new Vec3(0,0,2.1));
+                ok(size(extra)>900&&!gone(extra),"arena rocket opens reversible cover");
                 for(String gun:List.of("wasp","tacz:m95")){
                     equip(p,gun,null);
                     var projectile=ammo(p,center,new Vec3(0,0,1));
@@ -80,7 +84,7 @@ public class Cover {
             for(var pos:List.of(WALL,right))
                 ok(size(pos)*3>=4096*2&&size(pos)<4096&&!gone(pos)&&items()==0,"arena overrides break opt-in "+pos);
         }
-        if(tick==715)for(var pos:List.of(WALL,right))ok(!gone(pos)&&scar(pos)==null,"arena recovered "+pos);
+        if(tick==715)for(var pos:List.of(WALL,right,new BlockPos(20,1,5)))ok(!gone(pos)&&scar(pos)==null,"arena recovered "+pos);
     }
     static void test(ServerLevel level,ServerPlayer player)throws Exception{
         if(tick==24){
@@ -100,7 +104,7 @@ public class Cover {
             var rail=new BlockPos(2,1,5);
             mark(rail,p,"railgun",-1);
             log("rail control n="+size(rail)+" air="+gone(rail)+" health="+behind.m_21223_()+" at="+behind.m_20182_());
-            ok(size(rail)==0 && !gone(rail) && behind.m_21223_()<500,"rail penetrated without port damage");
+            ok(size(rail)>0 && size(rail)<250 && !gone(rail) && behind.m_21223_()<500,"rail penetrated with a narrow trace");
             behind.m_146870_();
         }
         if(flags.contains("reuse")){

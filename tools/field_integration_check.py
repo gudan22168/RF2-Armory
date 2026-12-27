@@ -60,6 +60,12 @@ def verify_balance(proof, actual, version):
     pair = proof["lan"]
     require(pair["players"] == 2 and pair["bots"] == 8 and pair["allyTicks"] == 0 and
             0 < pair["clientSlowITicks"] <= pair["enemyTicks"] == 96, "two-player shock replication")
+    if version in ("1.1.0-beta.3", "1.1.0-beta.5"):
+        lane = pair["cover"]
+        require(lane["gun"] == "nicw" and lane["material"] == "orange_concrete" and
+                0 < lane["rounds"] <= 12 and 0 < lane["cells"] < 4096 and lane["synced"],
+                "live map penetration")
+        require(lane["migration"] == tomllib.loads(defaults_toml())["ballistics"], "world migration")
     print("Balance verified, 14 comparisons, 8 native triggers and 2-player shock synchronization")
 
 
@@ -67,6 +73,9 @@ def verify(root, version):
     base = f"RF2-Armory-{version}"
     jar = root / (base + ".jar")
     actual = digest(jar)
+    audio = version == "1.1.0-beta.5"
+    cover = version == "1.1.0-beta.3" or audio
+    locale_count = 1060 if audio else 1050
     archived = root / ("validation-" + version)
 
     def load(name):
@@ -79,7 +88,7 @@ def verify(root, version):
     require(not pack["errors"] and not pack["notes"], "static pack audit")
     counts = pack["tests"]
     for key, count in {"creative": 14, "profiles": 16, "throwables": 6, "supplies": 10,
-                       "armoryRecipes": 30, "languages": 10, "localizedEntries": 1050}.items():
+                       "armoryRecipes": 30, "languages": 10, "localizedEntries": locale_count}.items():
         require(counts[key] == count, key)
     with ZipFile(jar) as z:
         names = z.namelist()
@@ -89,17 +98,22 @@ def verify(root, version):
                         or n.startswith(("dev/perforation/", "com/tacz", "dev/ftb/")) for n in names), "foreign archive or test")
         require(evidence["protocol"] == 10, "protocol")
         exports = [n for n in names if n.startswith("packs/rf2_armory/") and not n.endswith("/")]
-        require(len(exports) == 237, "number of exported resources")
+        require(len(exports) == (239 if audio else 237), "number of exported resources")
         for n in exports:
             require((root / "RF2_Armory" / n[17:]).read_bytes() == z.read(n), n)
 
+    if audio:
+        from field_warning_check import verify_warning
+        verify_warning(load("warning"), jar, version)
+
     clients = evidence["cases"]
     servers = evidence["servers"]
-    require(len(clients) == 29 and set(servers) == {"plain", "ftb", "bot", "ap"}, "test matrix")
+    require(len(clients) == (30 if cover else 29) and set(servers) == {"plain", "ftb", "bot", "ap"}, "test matrix")
     for key, row in clients.items():
         require(re.fullmatch("[0-9a-f]{64}", row["logSha256"]), key)
         require((row["build"] == actual) == (key != "migration-legacy"), key)
-        require(row["observations"][-1] == "PASS" and row["exported"] == len(exports), key)
+        expected = 237 if key == "migration-legacy" else len(exports)
+        require(row["observations"][-1] == "PASS" and row["exported"] == expected, key)
         require(not {"bot", "ap"}.issubset(row["flags"]), "mutually exclusive mods")
     for key, row in servers.items():
         require(row["config"] and row["entries"] == len(exports) and row["exit"] == 0, "dedicated " + key)
@@ -111,7 +125,11 @@ def verify(root, version):
             require(fragment in body, name + " / " + fragment)
         return body
 
-    for case in ("plain-range", "pcltest-range", "perforation-range", "migration-upgrade-range"):
+    shots = ("plain-range", "pcltest-range", "perforation-range", "migration-upgrade-range")
+    if cover:
+        shots += ("plain-ignore-range",)
+        check("plain-ignore-range", "TaCZ ignore=true")
+    for case in shots:
         check(case, "non-penetrating bullet stopped at ally", "sniper penetration", "rail penetration",
               "satchel selective damage+knockback", "impact warhead selective damage+knockback",
               "incendiary selective fire", "shock and existing slowness", "nano bounce on ally",
@@ -132,7 +150,13 @@ def verify(root, version):
     check("ftbphost", "stranger denied claim terrain", "mob denied claim terrain",
           "stranger charge denied claim terrain", "owner can mark claim", "server + local client recovered")
     for case in ("ftbphost", "ftbpguest"):
-        check(case, "client mask 163", "client surface restored")
+        line = check(case, "client mask ", "client surface restored")
+        n = int(re.search(r"client mask (\d+)", line)[1])
+        if cover:
+            host_size = int(re.search(r"owner mask (\d+)", check("ftbphost", "owner can open reversible rocket scar"))[1])
+            require(n == host_size and 900 < n < 4096, "synchronized breach")
+        else:
+            require(n == 163, "legacy mask")
     for case in ("cs", "protocol"):
         check(case + "-tactics", "14 bot choices and 16 TaCZ profiles",
               "bot native shootAt selected NICW GL", "alternate magazine retained",
@@ -160,7 +184,7 @@ def verify(root, version):
         still = sum(i <= 12 for i in landed)
         moving = len(landed) - still
         require(gap >= 70 and f"still={still} moving={moving} minGap={gap}" in body, "rail summary")
-    check("perforation-cover", "rail penetrated without port damage", "real cut and projectile passthrough",
+    check("perforation-cover", "rail penetrated with a narrow trace" if cover else "rail penetrated without port damage", "real cut and projectile passthrough",
           "over threshold kept, no drops", "mixed magazine all packs intact",
           "unmanaged last shot removed once", "opt-in RF2 removal", "recovered after 600t")
     check("saved-cover-reuse", "scar reload", "saved holes recovered")
@@ -168,12 +192,14 @@ def verify(root, version):
         body = check(case, "bot respected spawn radius", "bot cut and penetrated",
                      "arena timed charge cannot remove blocks", "arena explosive packet kept cover wasp",
                      "arena overrides break opt-in", "items=0")
-        require(body.count("arena recovered BlockPos") == 2, "match recovery")
+        require(body.count("arena recovered BlockPos") == (3 if cover else 2), "match recovery")
+        if cover:
+            check(case, "arena rocket opens reversible cover")
     check("apwall-wall", "Forge read editor RAIL_LOCK=23", "Forge read editor RAIL_ERROR=2.25")
 
     for name, expected in evidence["tests"].items():
         require(name.startswith("tests/forge/") and digest(root / name) == expected, name)
-    require(load("locale")["total"] == 1050, "localization")
+    require(load("locale")["total"] == locale_count, "localization")
     require(len(load("workshop")) == 20 and load("linkage")["samplesPerLeg"] == 1989, "model projects")
     require(len(load("spider")) == 23 and load("spider")[-1]["faces"] == 188, "spider")
     traces = load("traces")[version]
@@ -185,7 +211,7 @@ def verify(root, version):
     require(digest(root / (base + "-速查.html")) == guide["htmlSha256"], "offline guide")
     editor = load("editor")
     require(digest(root / (base + "-整合包编辑器.html")) == editor["htmlSha256"], "editor")
-    balance = version == "1.1.0-beta.2"
+    balance = cover or version == "1.1.0-beta.2"
     if balance:
         require(counts["fieldOptions"] == 28, "gameplay fields")
         verify_balance(load("balance"), actual, version)
@@ -195,9 +221,21 @@ def verify(root, version):
               "remote MKAP 4 first=true second=true")
         require({"shock", "shock_mobile", "mkap", "mkap_mobile"} <= {case["name"] for case in editor["cases"]},
                 "shock and MKAP editor")
-    require(len(editor["cases"]) == (15 if balance else 11) and editor["invalidImports"] == 13, "editor cases")
+    if cover:
+        check("apwall-wall", "Forge read editor IMPACT=0.85", "Forge read editor BREACH=1.15",
+              "Forge read editor RAIL_CUTS=3")
+        require({"combat_cover", "combat_cover_mobile"} <= {c["name"] for c in editor["cases"]}, "cover controls")
+        from field_cover_check import verify_cover
+        penetration = load("penetration")
+        verify_cover(penetration, actual, version)
+        if audio:
+            for frame, build in (("before", 2), ("after", 5)):
+                picture = root / "media" / f"cover-beta{build}.png"
+                require(digest(picture) == penetration["runs"][frame]["imageSha256"], "cover image " + frame)
+    require(len(editor["cases"]) == (17 if cover else 15 if balance else 11)
+            and editor["invalidImports"] == (16 if cover else 13), "editor cases")
     values = {s["id"]: {i["key"]: i["value"] for i in s["fields"]} for s in schema()}
-    require(sum(map(len, values.values())) == editor["settings"] == 14, "TOML keys")
+    require(sum(map(len, values.values())) == editor["settings"] == (17 if cover else 14), "TOML keys")
     require(values == tomllib.loads(defaults_toml()), "default TOML")
     print(version, len(clients)-1, "client runs plus upgrade baseline,", len(servers), "dedicated profiles")
     print("JAR SHA256", actual)

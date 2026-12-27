@@ -5,6 +5,7 @@ packs are inputs. Native TaCZ animation data lives outside Blockbench files.
 Without --sounds the checked-in OGGs are preserved verbatim.
 """
 from argparse import ArgumentParser
+import field_audio
 import field_models
 import field_pack
 import field_satchel
@@ -18,7 +19,7 @@ MAKERS=(field_models.assault,field_models.smg,field_models.sniper,
 
 def main():
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('--sounds',action='store_true',help='Regenerate the 52 synthesized weapon and field cues')
+    parser.add_argument('--sounds',action='store_true',help='Regenerate the synthesized weapon and field cues')
     parser.add_argument('--data-only',action='store_true',
                         help='Preserve exported models, textures and icons')
     args=parser.parse_args()
@@ -38,6 +39,9 @@ def main():
         import field_foley
         field_foley.build()
     field_throwables.build(data=args.data_only)
+    field_audio.apply()
+    if args.sounds:
+        field_audio.effects()
     if not args.data_only:
         import field_sights
         field_sights.build()

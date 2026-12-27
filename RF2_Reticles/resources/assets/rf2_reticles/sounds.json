@@ -45,5 +45,11 @@
     "sounds": [
       "rf2_reticles:servo"
     ]
+  },
+  "rail_warning": {
+    "sounds": [
+      "rf2_reticles:rail_warning"
+    ],
+    "subtitle": "subtitles.rf2_reticles.rail_warning"
   }
 }

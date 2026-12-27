@@ -14,7 +14,7 @@ def require(test,context):
 
 def verify():
     version=read(PACK/'assets/rf2/gunpack_info.json')['version']
-    if version in ('1.1.0-beta.1','1.1.0-beta.2'):
+    if version in ('1.1.0-beta.1','1.1.0-beta.2','1.1.0-beta.3','1.1.0-beta.5'):
         from field_integration_check import verify as verify_integration
         return verify_integration(ROOT,version)
     details=ROOT/('validation-'+version)

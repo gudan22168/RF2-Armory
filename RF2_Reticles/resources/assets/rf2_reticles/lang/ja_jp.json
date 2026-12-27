@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "フルオート",
   "mode.rf2_reticles.silenced_smg.semi": "セミオート",
   "mode.rf2_reticles.silenced_smg.auto": "フルオート",
-  "message.rf2_reticles.no_stock": "装備できる投てき物がありません。"
+  "message.rf2_reticles.no_stock": "装備できる投てき物がありません。",
+  "subtitles.rf2_reticles.rail_warning": "レールガンに狙われている"
 }

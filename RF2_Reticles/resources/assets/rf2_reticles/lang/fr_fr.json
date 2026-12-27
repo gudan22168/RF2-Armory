@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "Auto",
   "mode.rf2_reticles.silenced_smg.semi": "Semi-auto",
   "mode.rf2_reticles.silenced_smg.auto": "Auto",
-  "message.rf2_reticles.no_stock": "Aucun projectile à équiper."
+  "message.rf2_reticles.no_stock": "Aucun projectile à équiper.",
+  "subtitles.rf2_reticles.rail_warning": "Un canon à rails vous vise"
 }

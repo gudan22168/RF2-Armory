@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.burst": "三连发",
   "mode.rf2_reticles.assault_rifle.auto": "全自动",
   "mode.rf2_reticles.silenced_smg.semi": "单发",
-  "mode.rf2_reticles.silenced_smg.auto": "全自动"
+  "mode.rf2_reticles.silenced_smg.auto": "全自动",
+  "subtitles.rf2_reticles.rail_warning": "磁轨枪正在瞄准你"
 }

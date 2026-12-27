@@ -1,3 +1,28 @@
+# 1.1.0-beta.5 · Public beta · 2026-12-27
+
+This update includes the beta.3 cover work and the beta.4 audio pass. The previous public beta was beta.2. [Setup, optional mods and known limits](README-1.1.0-beta.5.md)
+
+- A railgun bot warns only its intended player. The new cue has a short pause and a final confirmation. The complete 550 ms sound replaces the prototype chirp. Overlapping locks merge per target.
+- Quieter draw and stow sounds cover all 16 firearm profiles. Six automatic weapons have a smoother falloff beyond six blocks. Footsteps and local shots stay at their original levels.
+- With the optional BLOCK-HOLES Forge port, rifle fire penetrates thin cover more effectively. Heavy weapons can carve temporary openings. Protected matches always retain whole blocks.
+- Protocol 10 and the existing weapon and recipe settings carry forward. Update both sides together.
+
+本次公开测试包含 beta.3 到 beta.5 的改动。磁轨枪锁定音仅提示目标玩家，切枪和远处连射更轻。选装弹孔移植版后，步枪穿透和重武器开孔能力提升。客户端与服务端请同步升级。
+
+# 1.1.0-beta.4 · Development build · 2026-12-27
+
+- Railgun bots now send a short warning to the player they can see and target. Overlapping locks share a single cue. Six quiet ticks allow a fresh warning.
+- All 16 firearm profiles use quiet handling sounds. The existing inspection, reload, and firing recordings are unchanged.
+- Distant automatic fire from six RF2 weapons fades more smoothly. Local shots, nearby gunfire within six blocks, and vanilla footsteps keep their normal levels.
+- Added a sound asset regression check and localized the new subtitle in all ten supported languages.
+
+# 1.1.0-beta.3 · Development build · 2026-12-26
+
+- Tuned material penetration for RF2 kinetic rounds on the optional Forge port. Non-RF2 ballistics stay unchanged.
+- Added recoverable craters for RF2 launchers and charges, plus narrow rail traces. Explosions finish damage processing before a crater opens.
+- Added three independent world options and editor controls. Set all three to zero for beta.2 behavior.
+- Extended Forge coverage to include physical penetration, controlled and natural spread, wall recovery, blast cancellation, claim checks and synchronized two-client masks.
+
 # 1.1.0-beta.2 · Public beta · 2026-12-26
 
 This is the first public 1.1 beta. It includes the optional integrations and railgun fixes described below for beta.1 and 1.0.1-rc1.
@@ -7,7 +32,7 @@ This is the first public 1.1 beta. It includes the optional integrations and rai
 - Added server overrides for both changes, including independent opt-outs, to the offline editor.
 - Added Forge tests for old and new damage, alternate settings, partial magazines, switching weapons in flight and changing teams between explosions.
 
-# 1.1.0-beta.1 · Local test build · 2026-12-26
+# 1.1.0-beta.1 · Development build · 2026-12-26
 
 - Added server-side protection for RF2 direct hits, blasts, status effects and spider bombs. All four settings default to on. Friendly bodies still intercept projectiles and trigger fuses. Delayed attacks evaluate each victim at impact.
 - Added optional FTB Teams membership, live TACZ CS Bot and Armory Protocol factions, and synchronized reticle contacts. A shared match takes priority over party membership. Changing sides or becoming infected disarms previously deployed spiders.
@@ -16,7 +41,7 @@ This is the first public 1.1 beta. It includes the optional integrations and rai
 - Added 14 world settings to the offline editor and remeasured Nano GL trajectories. Existing balance and crafting overrides remain in the original JSON file.
 - Includes the third-person muzzle fixes from 1.0.1-rc1. Client and server must both use network protocol 10. The required game dependency remains TaCZ. Optional mods are distributed separately.
 
-# 1.0.1-rc1 · Local test build
+# 1.0.1-rc1 · Development build
 
 - The third-person rail beam and muzzle flash now start at the rendered barrel. The rifle kicks back along the rails. Turning, moving away or swapping items leaves the previous trail in world space.
 - The rail gun now renders on TaCZ’s two-handed rifle rig when the player selects a left main hand.

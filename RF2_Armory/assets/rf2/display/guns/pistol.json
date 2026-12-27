@@ -38,8 +38,16 @@
   "sounds": {
     "shoot": "rf2:pistol/fire",
     "shoot_3p": "rf2:pistol/fire",
-    "draw": "rf2:pistol/draw",
-    "put_away": "rf2:pistol/holster",
+    "draw": {
+      "id": "rf2:handling/settle",
+      "volume": 0.46,
+      "pitch": 1.07
+    },
+    "put_away": {
+      "id": "rf2:handling/cloth",
+      "volume": 0.23,
+      "pitch": 1.07
+    },
     "dry_fire": "rf2:pistol/empty",
     "reload_empty": "rf2:pistol/reload",
     "reload_tactical": "rf2:pistol/reload"

@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "Vollauto",
   "mode.rf2_reticles.silenced_smg.semi": "Einzeln",
   "mode.rf2_reticles.silenced_smg.auto": "Vollauto",
-  "message.rf2_reticles.no_stock": "Keine Wurfgegenstände zum Ausrüsten."
+  "message.rf2_reticles.no_stock": "Keine Wurfgegenstände zum Ausrüsten.",
+  "subtitles.rf2_reticles.rail_warning": "Eine Railgun zielt auf dich"
 }

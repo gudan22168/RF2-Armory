@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "Auto",
   "mode.rf2_reticles.silenced_smg.semi": "Semiauto",
   "mode.rf2_reticles.silenced_smg.auto": "Auto",
-  "message.rf2_reticles.no_stock": "Nenhum arremessável para equipar."
+  "message.rf2_reticles.no_stock": "Nenhum arremessável para equipar.",
+  "subtitles.rf2_reticles.rail_warning": "Canhão elétrico mirando em você"
 }

@@ -57,6 +57,7 @@ abstract class RailRound {
             bullet.m_20256_(velocity);
             var owner=bullet.m_19749_();
             int lead=rf2.reticles.ArmoryRules.railLead();
+            rf2.reticles.CoverCuts.rail(level,bullet,start,end);
             new RailShot(owner==null ? -1:owner.m_19879_(),start,end,lead).broadcast(level);
             if(hits!=null) {
                 hits.sort(Comparator.comparingDouble(h->start.m_82557_(h.getHitPos())));

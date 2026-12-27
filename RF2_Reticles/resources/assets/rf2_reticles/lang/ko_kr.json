@@ -50,5 +50,6 @@
   "mode.rf2_reticles.assault_rifle.auto": "자동",
   "mode.rf2_reticles.silenced_smg.semi": "단발",
   "mode.rf2_reticles.silenced_smg.auto": "자동",
-  "message.rf2_reticles.no_stock": "장착할 투척물이 없습니다."
+  "message.rf2_reticles.no_stock": "장착할 투척물이 없습니다.",
+  "subtitles.rf2_reticles.rail_warning": "레일건이 나를 조준함"
 }

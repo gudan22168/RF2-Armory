@@ -8,6 +8,8 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ClipContext;
@@ -25,16 +27,31 @@ import net.minecraftforge.fml.common.Mod;
 public final class BotTactics {
     private BotTactics(){}
     private static final Map<LivingEntity,State> STATES=new WeakHashMap<>();
+    // A group of shooters may acquire a target several ticks apart. Refresh contact
+    // while any of them is still aiming. Re-arm after six quiet ticks per player.
+    // The value never holds the player. Respawns and disconnects do not pin a world.
+    private static final Map<ServerPlayer,Long> WARNED=new WeakHashMap<>();
+    private static final int MERGE_TICKS=6;
+    private static void railContact(LivingEntity target,long now,boolean acquired){
+        if(!(target instanceof ServerPlayer player) || player instanceof net.minecraftforge.common.util.FakePlayer)return;
+        Long last=WARNED.get(player);
+        if(last!=null && last==now)return;
+        WARNED.put(player,now);
+        if(!acquired || last!=null && now>last && now-last<MERGE_TICKS)return;
+        // ServerPlayer.playNotifySound sends only to this player's connection. No emitter
+        // position or global world event: the alert cannot give away an unseen shooter.
+        player.m_6330_(FieldKit.RAIL_WARNING.get(),SoundSource.PLAYERS,.52f,1f);
+    }
     private static final class State {
         UUID target;
         long seen=-100,visibleSince,nextChoice,nextShot,nextRail,nextThrow,handling,sampleAt;
         double range;
-        boolean launcherSafe;
+        boolean launcherSafe,railWarned;
         String held="";
         Vec3 position,lag=Vec3.f_82478_;
         void observe(LivingEntity other,String gun,long now,double distance){
             if(!other.m_20148_().equals(target) || !gun.equals(held) || now-seen>2){
-                target=other.m_20148_();held=gun;visibleSince=now;nextChoice=now;
+                target=other.m_20148_();held=gun;visibleSince=now;nextChoice=now;railWarned=false;
                 position=other.m_20182_();sampleAt=now;lag=Vec3.f_82478_;
             }
             range=distance;seen=now;
@@ -84,13 +101,24 @@ public final class BotTactics {
             state.lose();return true;
         }
         double distance=actor.m_20270_(target);
+        // Beyond the actual rail range a bot has no firing solution. A larger search
+        // radius must not charge an invisible lock or cause a warning at 81+ blocks.
+        if(rail && distance>RailShot.RANGE){state.lose();return true;}
         state.observe(target,id,now,distance);
         if(rail){
             if(now<state.nextRail || BotLoadout.busy(actor)){
-                state.visibleSince=now;return true;
+                state.visibleSince=now;state.railWarned=false;return true;
             }
-            if(now-state.visibleSince==5)FieldKit.play(level,actor.m_146892_(),FieldKit.SERVO,.67f,.73f);
-            return distance>RailShot.RANGE || now-state.visibleSince<CombatConfig.RAIL_LOCK.get();
+            int lock=CombatConfig.RAIL_LOCK.get();
+            long tracking=now-state.visibleSince;
+            // Alert early enough even with the shortest allowed lock. ShootAt may skip
+            // a tick, so use a threshold plus a latch instead of matching only tick 5.
+            int cueAt=Math.min(5,Math.max(1,lock-4));
+            if(tracking>=cueAt && (state.railWarned || tracking<lock)){
+                railContact(target,now,!state.railWarned);
+                state.railWarned=true;
+            }
+            return tracking<lock;
         }
         if(now<state.handling || now<state.nextShot)return true;
         if(BotLoadout.busy(actor))return false;
@@ -194,5 +222,5 @@ public final class BotTactics {
         return axis.m_82490_(distance).m_82549_(right.m_82490_(x)).m_82549_(up.m_82490_(y))
                 .m_82549_(lag).m_82541_().m_82490_(speed);
     }
-    @SubscribeEvent public static void stop(ServerStoppedEvent event){STATES.clear();}
+    @SubscribeEvent public static void stop(ServerStoppedEvent event){STATES.clear();WARNED.clear();}
 }

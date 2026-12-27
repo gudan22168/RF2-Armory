@@ -87,7 +87,8 @@ public final class FieldKit {
     public static final RegistryObject<MobEffect> SHOCK=EFFECTS.register("disoriented",
         ()->new MobEffect(MobEffectCategory.HARMFUL,0x478dee){});
     static final RegistryObject<SoundEvent> CAST=sound("cast"),ATTACH=sound("attach"),SKIP=sound("skip"),
-        PIN=sound("pin"),ARC=sound("arc"),SWITCH=sound("select"),SPRING=sound("spring"),SERVO=sound("servo");
+        PIN=sound("pin"),ARC=sound("arc"),SWITCH=sound("select"),SPRING=sound("spring"),SERVO=sound("servo"),
+        RAIL_WARNING=sound("rail_warning");
     static final ForgeConfigSpec.ConfigValue<String> EQUIPPED;
     private static final ForgeConfigSpec CLIENT;
     static {

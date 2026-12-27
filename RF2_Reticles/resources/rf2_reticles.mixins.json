@@ -7,6 +7,7 @@
   "client": [
     "RefitBridge",
     "FieldModel",
+    "DistantFire",
     "LauncherMode",
     "LauncherSymbol",
     "JeiGunId",
@@ -42,6 +43,7 @@
     "BulletContact",
     "ResourceQueue",
     "Perforation",
+    "BlastSurface",
     "CsCatalog",
     "CsCombat",
     "ArmoryData",
