@@ -29,6 +29,16 @@ abstract class APRound implements APBounce.Carrier {
     @Shadow private boolean explosionDestroyBlock;
     @Unique private APBounce rf2$motion;
 
+    @Inject(method="<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;ZLcom/tacz/guns/resource/pojo/data/gun/GunData;Lcom/tacz/guns/resource/pojo/data/gun/BulletData;)V",at=@At("RETURN"))
+    private void rf2$captureFuse(net.minecraft.world.entity.EntityType<?> type,net.minecraft.world.level.Level level,
+            net.minecraft.world.entity.LivingEntity owner,net.minecraft.world.item.ItemStack stack,
+            net.minecraft.resources.ResourceLocation ammo,net.minecraft.resources.ResourceLocation gun,
+            net.minecraft.resources.ResourceLocation display,boolean tracer,
+            com.tacz.guns.resource.pojo.data.gun.GunData data,com.tacz.guns.resource.pojo.data.gun.BulletData projectile,CallbackInfo ci){
+        rf2.reticles.NanoFuse.launch((EntityKineticBullet)(Object)this,stack);
+    }
+    public APBounce rf2$bounceState(){return rf2$motion;}
+
     @Unique private APFuse.Blast rf2$blast() {
         return new APFuse.Blast(explosionDamage,explosionRadius,explosionKnockback,explosionDestroyBlock);
     }
@@ -40,12 +50,15 @@ abstract class APRound implements APBounce.Carrier {
     private void rf2$rebound(CallbackInfo ci) {
         if (rf2$motion==null) return;
         var bullet = (EntityKineticBullet)(Object)this;
-        if (rf2$motion.step(bullet)) {
-            if (bullet.m_9236_() instanceof ServerLevel)
-                rf2$blast().detonate(bullet.m_19749_(),bullet,bullet.m_20182_());
-            bullet.m_146870_();
-        }
+        if (rf2$motion.step(bullet)) rf2$burst(bullet);
         ci.cancel();
+    }
+
+    @Unique private void rf2$burst(EntityKineticBullet bullet) {
+        if (bullet.m_213877_()) return;
+        if (bullet.m_9236_() instanceof ServerLevel)
+            rf2$blast().detonate(bullet.m_19749_(),bullet,bullet.m_20182_());
+        bullet.m_146870_();
     }
 
     // Normally the outer piercing loop disposes an explosive projectile even
@@ -53,7 +66,8 @@ abstract class APRound implements APBounce.Carrier {
     @Inject(method="onBulletTick",at=@At(value="INVOKE",shift=At.Shift.AFTER,
         target="Lcom/tacz/guns/entity/EntityKineticBullet;onHitEntity(Lcom/tacz/guns/util/TacHitResult;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V"),cancellable=true)
     private void rf2$stopPiercing(CallbackInfo ci) {
-        if (rf2$motion!=null) ci.cancel();
+        var bullet=(EntityKineticBullet)(Object)this;
+        if (rf2$motion!=null || bullet.m_213877_() && APFuse.rebound(bullet)) ci.cancel();
     }
 
     // TaCZ calls onHitBlock even for MISS. Wait for its hit check and
@@ -73,8 +87,16 @@ abstract class APRound implements APBounce.Carrier {
     private void rf2$stickToTarget(TacHitResult hit, Vec3 start, Vec3 end, CallbackInfo ci) {
         var bullet = (EntityKineticBullet)(Object)this;
         if (APFuse.GUN.equals(bullet.getGunId()) || APFuse.rebound(bullet)) {
+            // Only these two payloads replace TaCZ's direct-hit code. Preserve
+            // the incoming round's own fuse even when the panel is destroyed.
+            if(hit.m_82443_() instanceof rf2.reticles.Satchel pack && pack.contact())pack.strike(bullet.m_19749_());
             if (APFuse.armed(bullet)) APFuse.attach(bullet,hit.m_82443_(),hit.m_82450_(),rf2$blast());
-            else APBounce.start(bullet,hit.m_82450_(),bullet.m_20184_().m_82541_().m_82490_(-1),true);
+            else if (APFuse.NANO.equals(bullet.getGunId()) && APBounce.triggers(bullet,hit.m_82443_())) {
+                var at=hit.m_82450_();
+                bullet.m_6034_(at.f_82479_,at.f_82480_,at.f_82481_);
+                bullet.m_20256_(Vec3.f_82478_);
+                rf2$burst(bullet);
+            } else APBounce.start(bullet,hit.m_82450_(),bullet.m_20184_().m_82541_().m_82490_(-1),true);
             ci.cancel();
             return;
         }

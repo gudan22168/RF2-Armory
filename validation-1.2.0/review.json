@@ -1,0 +1,16 @@
+{
+  "page": "review",
+  "version": "1.2.0",
+  "html": "890e90fe90851b9c421043ea0bded07992a231351fe004ca8bc70e5fe290b81a",
+  "sha256": "fdf66ff14f1b9e7ad68fb9ef8f04f969adb8448602796a7407f187fee989fe0d",
+  "cases": [
+    "local bank shot comparison plays and seeks to the wall shot",
+    "fresh build and default station",
+    "slider pointer, keyboard and end stops",
+    "shader pair and neighbor",
+    "unlock, modules, JEI and restored state",
+    "recipe and raw PNG dialog",
+    "offline image index and complete logs",
+    "narrow display and compact controls"
+  ]
+}

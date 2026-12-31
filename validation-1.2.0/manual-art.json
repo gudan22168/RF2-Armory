@@ -1,0 +1,80 @@
+{
+  "sha256": "fdf66ff14f1b9e7ad68fb9ef8f04f969adb8448602796a7407f187fee989fe0d",
+  "captures": {
+    "station-before": {
+      "run": "station",
+      "source": "station-before.png",
+      "sha256": "fd4fee948465a73debee81d3e7b167376b4b6f1b3b62e870e26b7b7ab3057ca3"
+    },
+    "station-after": {
+      "run": "station",
+      "source": "station-after.png",
+      "sha256": "8f02c99c7ad27ebfd55510edfeec2ae8bb8809f0d636972b0dcf80c7504f63af"
+    },
+    "smith": {
+      "run": "ward",
+      "source": "smith.png",
+      "sha256": "2ba0aad0bd80d2af02224a4ce7b9d581cab0fee65ee19fba2ac35f4894b47da7"
+    },
+    "install": {
+      "run": "ward",
+      "source": "install.png",
+      "sha256": "ef2fcee7544044bb644f2e7cf7cc76876e98d6c8c9ea851658900dd31db19f33"
+    },
+    "conversion": {
+      "run": "ward",
+      "source": "conversion.png",
+      "sha256": "7cde7934a933ea967727b79b8cc92f54cc24bca8451f40684863ffaf20d3df77"
+    },
+    "stock": {
+      "run": "ward",
+      "source": "stock.png",
+      "sha256": "81b1c3221e8b555f4897cb36e26e63361fc368dfb57658ad91e71ce0e37c56c8"
+    },
+    "short": {
+      "run": "ward",
+      "source": "short.png",
+      "sha256": "ef7407029b5ff3e034191111bdf227681d6acecbcaaffbbacc78dfa77638d90a"
+    },
+    "sight": {
+      "run": "ward",
+      "source": "sight.png",
+      "sha256": "aeb6ad0556279d1f8ffa4816ddb71bfdf1dc1cee29c4511a917298e86a2115df"
+    },
+    "devices": {
+      "run": "panels",
+      "source": "devices.png",
+      "sha256": "ae7846359d1e288e183455d492e29e9881ec1ce3db1ccfe637d20359db537e95"
+    },
+    "guided": {
+      "run": "guide",
+      "source": "wall-module.png",
+      "sha256": "1cf28cbb399e45ebdcf2256c8cf91d3d1153665b0bc5c48d542ec61a8f269b97"
+    },
+    "stacked": {
+      "run": "guide",
+      "source": "wall-both.png",
+      "sha256": "5e692b9c074f943223c00d6405ac7f473c23e2f00e498be8904c5cbe1cc153dc"
+    },
+    "rack": {
+      "run": "rack",
+      "source": "rack-bag.png",
+      "sha256": "5d0f0efce57dd09e8b574db89154cf296a16665e6e2513c60507ea7655612c55"
+    },
+    "observer": {
+      "run": "network+delay80+transfers",
+      "source": "observer-stow.png",
+      "sha256": "d0da64f485478cd977a0e94e65a50a9f899eb0539c7964862247fe2200a476d5"
+    },
+    "hand-side": {
+      "run": "hands",
+      "source": "drums/limited-42.png",
+      "sha256": "ecd3dc4d429a6b044cfc15d07c58e5599abf9cd43fc0cc28e8194d6dad7b8a4b"
+    },
+    "exchange": {
+      "run": "drums",
+      "source": "drums/empty-22.png",
+      "sha256": "c396c70e065bdbbf6b906074acb55c7bbc968a250a606bed09530943211b7ecf"
+    }
+  }
+}

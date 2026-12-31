@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "RF2 무기고",
-  "pack.rf2.desc": "RF2 작업대, 총기 14종, 투척 무기 6종과 각종 탄약이 포함됩니다.",
+  "pack.rf2.desc": "RF2 작업대, 총기 14종, 투척 무기 7종과 각종 탄약이 포함됩니다.",
   "rf2.gun.pistol": "RF2 제식 권총",
   "rf2.gun.pistol.desc": "경비병의 총집부터 광부의 허리춤까지, 어디서나 볼 수 있는 권총이다.",
   "rf2.block.armory": "RF2 무기 제작대",
-  "rf2.block.armory.desc": "RF2 장비와 탄약을 제작한다.",
+  "rf2.block.armory.desc": "RF2 장비와 탄약을 제작합니다. 개조 코어를 설치하면 장비를 개조할 수 있습니다.",
   "rf2.tab.ammo": "탄약 및 투척 무기",
   "rf2.gun.nicw": "NICW 나노 기술 개인 전투 화기",
   "rf2.gun.nicw_gl": "NICW · 유탄",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "소음 기관단총 · 자동",
   "rf2.tab.machine_guns": "기관단총 및 기관총",
   "rf2.gun.nicw.rifle": "NICW · 소총",
-  "rf2.gun.nicw.launcher": "NICW · 유탄"
+  "rf2.gun.nicw.launcher": "NICW · 유탄",
+  "rf2.gun.nano_gl.short": "Nano GL · 도탄 (단지연)"
 }

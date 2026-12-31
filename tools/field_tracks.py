@@ -42,9 +42,8 @@ def shot(i,idle,detail):
         if i==3:
             anim['bones']['feed_belt']=dict(position=curve([(0,Z),(.027,(-.32,.18,-.025)),
                     (.057,(-.23,.08,.04)),(.087,(.04,-.116,.03)),(.132,Z)],.011))
-        if i==4:
-            anim['bones']['magazine']=dict(rotation=curve([(0,Z),(.088,(0,0,8)),
-                    (.176,(0,0,10)),(.301,Z)],.022))
+        # The Nano GL's indexed rotor follows live ammo in FieldPose. Leave
+        # the casing on its original recoil parent, with no roll or rewind.
     if detail and i==2:
         anim['bones'][BONE]['rotation']=curve([(0,Z),(.383,Z),(.533,(0,0,-15)),
             (.889,(0,0,-15)),(1.057,Z),(1.72,Z)],.043)
@@ -106,9 +105,6 @@ def reloading(i,idle,detail):
         if i==2:
             root['bones'][BONE]['rotation']=curve([(0,Z),(2.077,Z),(2.271,(0,0,-12)),
                (2.505,(0,0,-12)),(2.681,Z),(end,Z)])
-        if i==4:
-            root['bones']['magazine']['rotation']=curve([(0,Z),(.318,Z),(.597,(0,0,-24)),
-               (1.047,(8,-13,-57)),(1.44,(3,-6,-39)),(1.77,(0,0,-20)),(2.005,(0,0,1.32)),(2.13,Z),(end,Z)])
         if i==5:
             root['bones']['root']=clip([(0,Z,Z),(.19,(3,1,4),(.32,-.16,.25)),
                (.44,(15,6,23),(.91,-.84,-.67)),(.78,(28,9,49),(.67,-4.21,-1.12)),
@@ -118,6 +114,87 @@ def reloading(i,idle,detail):
         if i==0:
             root['bones']['magazine']['rotation']=curve([(0,Z),(.31,Z),(.661,(-9,-2,-2)),
                  (1.02,(-16,3,-11)),(1.29,(-14,2,-4)),(1.75,(-3,0,0)),(1.856,Z),(end,Z)])
+    return root
+
+def drum(idle, end, empty):
+    # The latch, release, collar and action coincide with the four existing
+    # Nano GL foley accents (0.39, 0.808, 1.61, 2.154). Time is in seconds.
+    root=clip([(0,Z,Z),(.115,(1.5,.4,1.3),(.08,-.23,-.31)),
+        (.292,(-5.2,-11,-17),(1.16,.99,-1.68)),
+        (.39,(-7,-15,-24),(1.67,1.47,-2.53)),
+        (.457,(-6.2,-15.5,-22.3),(1.52,1.29,-2.36)),
+        (.67,(-7.4,-17.6,-25.7),(1.57,1.47,-2.38)),
+        (.813,(-6.4,-18.6,-27.4),(1.79,1.72,-2.49)),
+        (1.09,(-5.6,-19.3,-28.6),(1.71,1.79,-2.55)),
+        (1.36,(-6.2,-17.3,-26.5),(1.66,1.56,-2.35)),
+        (1.55,(-7.6,-16.5,-24.2),(1.36,1.31,-2.14)),
+        (1.621,(-6,-14.8,-21.8),(1.13,1.66,-2.39)),
+        (1.736,(-6.4,-15.5,-23),(1.29,1.42,-2.21)),
+        (1.93,(-5.1,-13.8,-19),(1.21,1.12,-2.02)),
+        (2.046,(-4.8,-13,-16.7),(1.14,1.35,-2.07)),
+        (2.147,(-5.8,-11.6,-18.5),(1.11,1.12,-1.98)),
+        (2.212,(-4.4,-10.4,-15.7),(.94,.94,-1.78)),
+        (2.403,(-2.3,-5.1,-6.2),(.55,.32,-.81)),
+        (2.524,(.76,.43,.8),(.005,-.085,.078)),(end,Z,Z)])
+    def pose(frames):
+        return dict(position=curve([(t,v) for t,v,_ in frames],.036),
+                    rotation=curve([(t,r) for t,_,r in frames],.036))
+    # Match the original drum pivot. Hide it only once it has left the view.
+    old=[(0,Z,Z),(.345,Z,Z),(.393,(.26,-.043,0),(0,0,-12)),
+         (.462,(1.28,-.386,0),(0,0,-23)),(.59,(3.16,-1.38,0),(0,-6,-31))]
+    if empty:
+        # A released empty shell falls free as the support hand presents the spare.
+        old += [(.688,(3.51,-2.05,.044),(4,-9,-36)),(.816,(3.38,-4.17,-.18),(12,-21,-52)),
+                (.98,(2.75,-8.39,-.51),(28,-39,-89)),(1.15,(1.57,-15.05,-.94),(51,-54,-135))]
+        reveal,retire=.658,1.106
+    else:
+        # With rounds remaining, carry the partial drum down to the pouch.
+        old += [(.721,(4.41,-2.51,.35),(-3,-6,-43)),(.812,(5.67,-5.31,.87),(-8,-13,-56)),
+                (.967,(5.9,-11.39,1.76),(-17,-19,-72)),(1.067,(5.54,-14.95,2.07),(-21,-19,-80))]
+        reveal,retire=1.074,1.016
+    lock=[(1.61,(.89,-.33,.01),(0,-1,-24)),(1.69,(1.01,-.409,0),(0,-1,-23)),
+          (1.891,(.27,-.124,0),(0,0,-22)),(2.045,Z,(0,0,2.4)),(2.106,Z,(0,0,-.79)),
+          (2.17,Z,Z),(end,Z,Z)]
+    fresh=[(0,Z,Z),(.28,Z,Z),(.66,(12.14,-16.8,.45),(-12,14,-4))]
+    if empty:
+        fresh += [(.825,(10.62,-8.6,1.05),(-11,18,2)),(.985,(8.83,-4.34,1.32),(-8,17,9)),
+                  (1.137,(7.13,-2.85,1.25),(-6,14,5))]
+    else:
+        fresh += [(1.054,(10.13,-14.3,.39),(-14,17,21)),(1.205,(8.34,-6.59,1.39),(-8,13,9))]
+    fresh += [(1.341,(5.56,-2.06,.716),(-3,7,-8)),(1.48,(3.49,-1.36,.173),(0,0,-21)),*lock]
+    bones=root['bones']
+    bones['magazine']=pose([*old,*lock])
+    bones['additional_magazine']=pose(fresh)
+    # Two binary channels switch at the identical seated pose. They are sampled
+    # with the same playhead as the transforms in first and third person.
+    gates={0:Z,end:Z}
+    show=hide=0
+    for t,op in sorted([(reveal,'new'),(retire,'old'),(2.052,'seat')]):
+        gates[t-.002]=(show,hide,0)
+        if op=='new':show=1
+        elif op=='old':hide=1
+        else:show=hide=0
+        gates[t+.002]=(show,hide,0)
+    bones['rf2_drum_gate']=dict(position={str(round(t,4)):value for t,value in sorted(gates.items())})
+    bones[BONE]=dict(position=curve([(0,Z),(.294,Z),(.395,(0,0,.694)),(.463,(0,0,.548)),
+        (1.48,(0,0,.55)),(1.618,(0,0,.772)),(1.768,(0,0,.63)),
+        (2.017,(0,0,.66)),(2.105,(0,0,1.13)),(2.156,(0,0,-.062)),(2.215,Z),(end,Z)],.026))
+    # Keep the support hand on the drum during translation, roll the wrist
+    # independently and settle against the front saddle after the lock clicks.
+    hand=[(.187,(-3,3,8),(1.27,-.52,2.16))]
+    def grip(frames):
+        for t,(x,y,z),(a,b,r) in frames:
+            hand.append((t,(-9+a*.31,9+b*.46,14+r*.35),(.95+x,-.77+y,4.7+z)))
+    grip(old[1:5] if empty else old[1:])
+    if empty:
+        hand += [(.688,(-14,15,9),(7.63,-7.34,4.31)),(.758,(-18,16,12),(11.97,-12.72,5.36))]
+        grip(fresh[3:])
+    else:
+        grip(fresh[4:])
+    hand=hand[:-2]
+    hand += [(2.189,(-6,10,9),(1.3,-.45,4.7)),(2.314,(-3,6,7),(1.93,-1.19,2.97)),(2.526,Z,Z)]
+    reach(root,idle,hand)
+    foley(root,(0,'nano_gl/reload'))
     return root
 
 def belt(idle,end,detail):
@@ -169,9 +246,13 @@ def build(i,detail=False):
               (t*.81,(-1,.3,-.9),(.04,.17,-.07)),(round(t,3),Z,Z)])
     a['put_away']=clip([(0,Z,Z),(.12,(5,2,4),(.18,-.88,.24)),(.29,(23,-4,12),(.77,-3.67,1.14))])
     a['shoot']=shot(i,hands,detail)
-    reload=reloading(i,hands,detail)
-    foley(reload,(0,k+'/reload'))
-    for state in ('reload_empty','reload_tactical'):a[state]=reload
+    if i==4 and detail:
+        a['reload_empty']=drum(hands,specs[i].duration,True)
+        a['reload_tactical']=drum(hands,specs[i].duration,False)
+    else:
+        reload=reloading(i,hands,detail)
+        foley(reload,(0,k+'/reload'))
+        for state in ('reload_empty','reload_tactical'):a[state]=reload
     turn=[-47,-54,-37,-32,-43,-28][i]
     ln=[-3.56,-2.83,-4.17,-4.39,-3.31,-5.04][i]
     lean=[1.76,1.82,1.97,1.64,1.97,1.76][i]

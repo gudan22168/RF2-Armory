@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "RF2 Armory",
-  "pack.rf2.desc": "RF2 workbench, 14 guns, 6 throwables and ammunition.",
+  "pack.rf2.desc": "RF2 workbench, 14 guns, 7 throwables and ammunition.",
   "rf2.gun.pistol": "RF2 Service Pistol",
   "rf2.gun.pistol.desc": "A familiar sight on the belts of guards and miners alike.",
   "rf2.block.armory": "RF2 Armory Bench",
-  "rf2.block.armory.desc": "Fabricates RF2 equipment and ammunition.",
+  "rf2.block.armory.desc": "Craft RF2 gear and ammunition. Install a Refit Core to modify equipment.",
   "rf2.tab.ammo": "Ammo & throwables",
   "rf2.gun.nicw": "NICW Individual Combat Weapon",
   "rf2.gun.nicw_gl": "NICW · Grenade",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "Silenced SMG · Automatic",
   "rf2.tab.machine_guns": "SMGs & machine guns",
   "rf2.gun.nicw.rifle": "NICW · Rifle",
-  "rf2.gun.nicw.launcher": "NICW · Grenade"
+  "rf2.gun.nicw.launcher": "NICW · Grenade",
+  "rf2.gun.nano_gl.short": "Nano GL · Short bounce"
 }

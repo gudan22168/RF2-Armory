@@ -100,8 +100,8 @@ def validate(path):
 def main():
     stats={p.stem:validate(p) for p in sorted(SOURCE.glob('*.bbmodel'))}
     expected={p.stem for p in (ROOT/'RF2_Armory/data/rf2/recipes/gun').glob('*.json')}
-    expected.update(('armory','spider_bomb','fire_grenade','shock_grenade','frag_grenade','satchel'))
-    if len(stats)!=20 or set(stats)!=expected:raise ValueError(sorted(set(stats)^expected))
+    expected.update(('armory','spider_bomb','fire_grenade','shock_grenade','frag_grenade','satchel','satchel_contact'))
+    if len(stats)!=21 or set(stats)!=expected:raise ValueError(sorted(set(stats)^expected))
     if len(sys.argv)>1:
         dest=Path(sys.argv[1])
         dest.parent.mkdir(parents=True,exist_ok=True)

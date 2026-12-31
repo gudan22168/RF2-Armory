@@ -1,0 +1,16 @@
+{
+  "page": "review",
+  "version": "1.2.0-alpha.4",
+  "html": "b7b480b572842866b299db7146cc8a84401b90a47f5fc47ea971d914a31a1d40",
+  "sha256": "c5604263369995c32750bdcc52cee5e9330e54d59ea8b71caafc672b6d3ab623",
+  "cases": [
+    "live module scope, magnifier and independent installation",
+    "Bliss overlay compares equivalent native and shaded views",
+    "workbench and loadout frames match the tested JAR",
+    "four before/after pairs and keyboard split",
+    "six screens in each locale and compact layout",
+    "extra screenshots and current version references",
+    "save unedited PNG of the selected scene",
+    "mobile and desktop layouts from 320 to 1440 pixels"
+  ]
+}

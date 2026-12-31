@@ -5,7 +5,7 @@ import json
 from field_rig import DATA, ASSETS, IDS, NAMES, read,write
 from field_balance import COST,SUPPLIES
 from field_flavor import GUNS
-VERSION='1.1.0-beta.5'
+VERSION='1.2.0'
 
 @dataclass(frozen=True)
 class Spec:
@@ -114,7 +114,7 @@ def common():
             lang[k]=a if zh else b
         write(file,lang)
     file=ASSETS/'gunpack_info.json'
-    p=read(file);p.update(version=VERSION,date='2026-12-27')
+    p=read(file);p.update(version=VERSION,date='2026-12-31')
     # This manifest is versioned with LF endings in the signed-off resources.
     # Keep it byte-identical when regenerating under Windows.
     file.write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')

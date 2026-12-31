@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RF2 军械库 · 改装实机验收</title>
+<style>
+:root{color-scheme:light;--paper:#efefeb;--ink:#222522;--sub:#515550;--rail:#c4c6c0;--deep:#303433;--accent:#007474;--aqua:#23e3dc;--warm:#ad440d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(26px,3.4vw,42px);letter-spacing:-.03em;line-height:1.2}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.35}
+p{max-width:70em}
+a{color:var(--accent);text-underline-offset:4px}
+button,select{color:inherit;font:inherit;font-size:14px;cursor:pointer;background:#fbfbf8;border:1px solid #848782;border-radius:2px;padding:7px 14px;min-height:38px}
+button:hover,select:hover{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+button[aria-pressed=true]{background:#323734;border-color:#323734;color:white;box-shadow:inset 0 -3px var(--aqua)}
+:focus-visible{outline:3px solid #b95415;outline-offset:3px}
+[hidden]{display:none!important}
+main,.inside{width:min(1260px,94%);margin:auto}
+header{background:#252a26;color:white;border-bottom:3px solid var(--aqua)}
+header .inside,nav,.tabs,.actions,.row,.options,.tag{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header .inside,.row{justify-content:space-between}
+header .inside{padding:13px 0}
+header strong{font-size:19px;font-weight:850;letter-spacing:1px}
+header strong:before,.tag:before{content:"";transform:skew(-16deg);background:currentColor;color:var(--aqua);margin:0 13px 0 4px;display:inline-block;width:4px;height:.86em;box-shadow:7px 0 currentColor}
+header span{font-family:Consolas,monospace;font-size:14px;color:#cccfca}
+nav a{padding:3px 6px;color:#eee;text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--aqua)}
+section{padding:34px 0 41px;border-bottom:1px solid var(--rail)}
+.tag{font:700 13px/1.4 Consolas,monospace;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
+.tag:before{color:var(--accent);margin-right:6px}
+.strap,.note,.meta,small{color:var(--sub)}
+.strap{font-size:15px;margin:10px 0 19px}
+.tabs{margin:0 0 12px;gap:5px}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:16px;align-items:start}
+.stage{background:var(--deep);line-height:0;position:relative;overflow:hidden;isolation:isolate}
+.stage>img,.stage>div{display:block;width:100%}
+.stage>div{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+.stage>div img{width:100%;height:100%;display:block;object-fit:contain}
+#seam{position:absolute;width:2px;left:var(--cut,50%);bottom:0;top:0;transform:translateX(-50%);background:var(--aqua);box-shadow:0 0 2px #111}
+#seam:before{content:"◀ ▶";display:block;padding:5px;background:var(--aqua);font:12px/1 Consolas,sans-serif;color:#101b1a;position:absolute;top:46%;transform:translateX(-50%);white-space:nowrap}
+.viewer{min-width:0;background:#c7c9c4;padding:5px;border:1px solid #646863;box-shadow:inset 1px 1px #f7f7f4,inset -1px -1px #777c76}
+.options{padding:9px 5px 5px;gap:5px}
+.options button{min-height:35px;padding:5px 12px}
+input[type=range]{flex:1 1 85px;min-width:42px;width:80px;accent-color:var(--accent);cursor:ew-resize;min-height:32px}
+.actions{font-size:14px;gap:12px;margin:9px 1px}
+.actions a{display:inline-block}
+.actions button{min-height:33px;padding:4px 10px;font-size:13px}
+#inspect{width:min(98vw,1770px);max-width:none;max-height:96vh;margin:auto;padding:8px;background:#d0d2ce;border:1px solid #686d69;color:var(--ink)}
+#inspect::backdrop{background:rgb(17 23 20 / 82%)}
+#inspect[open]{display:flex;flex-direction:column;gap:8px}
+#inspect .row{gap:6px;justify-content:flex-start;flex-shrink:0}
+#inspect .row strong{flex:1;min-width:min(100%,132px);padding:2px 6px;font-size:14px}
+#inspect .row button{padding:6px 10px}
+#fullView{min-height:0;overflow:auto;overscroll-behavior:contain;background:#292d2a}
+#fullView img{display:block;max-width:none;margin:auto}
+#fullView.mono img{filter:grayscale(1)}
+#fullView:focus-visible{outline-offset:0}
+@media(max-width:540px){#inspect .row button{font-size:13px;padding:5px 8px}}
+.details{padding:0 3px;min-width:0}
+.details .index{font:700 13px/1.3 Consolas,monospace;color:var(--accent);display:block;padding:2px 0 10px}
+h3{font-size:22px;line-height:1.35}
+.details p,.note{font-size:14px;line-height:1.75}
+.details p{margin:11px 0}
+.details b{color:var(--accent)}
+.details .keys{border-top:1px solid var(--rail);padding-top:11px}
+.details>select{margin-top:5px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-block:1px solid #a7aba5;padding:12px 0;gap:12px}
+.stats strong{display:block;font:700 clamp(21px,3vw,32px)/1.12 Consolas,monospace;letter-spacing:-.035em}
+.stats small{font-size:13px}
+#perf .controls{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.tablewrap{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid #c2c5be}
+th{font-weight:600;background:#dde0da;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td{font-size:15px;background:#fafaf7}
+tbody tr:hover td{background-color:#e2f7f5}
+td[data-bar]{background-image:linear-gradient(to right,#c0e5df var(--percent),transparent var(--percent))}
+.note{margin-top:11px}
+.device{font:14px/1.6 Consolas,monospace;color:var(--sub)}
+#coverage ul{padding-left:20px;max-width:900px}
+#coverage li{margin:9px 0}
+code{overflow-wrap:anywhere;font-family:Consolas,monospace}
+summary{font-weight:600;cursor:pointer;color:var(--accent);margin:8px 0}
+#runs{display:flex;gap:6px;flex-wrap:wrap;padding-top:9px}
+#runs code{padding:3px 7px;background:#e0e3dd;font-size:13px}
+footer{padding:25px 0 50px;font-size:13px;color:var(--sub)}
+@media(max-width:1010px){
+ .compare{grid-template-columns:1fr}.details{padding-top:4px}.details p{margin:6px 0}
+ .details>select{max-width:380px}
+}
+@media(max-width:620px){
+ header .inside{gap:2px}header span{display:none}nav a{padding-left:0}
+ section{padding:25px 0}.strap{font-size:14px}
+ .tabs button,.options button{font-size:13px;padding:6px 8px}
+ .stats{grid-template-columns:1fr 1fr}.viewer{padding:3px}.options{padding-inline:1px}
+ .options input{flex-basis:100%}.controls select{max-width:100%}
+ .actions{font-size:13px}.tablewrap{font-size:14px}
+ th,td{padding:9px 10px}.details p,.note{font-size:14px}
+}
+@media print{
+ header,nav,.tabs,.actions,.options,.controls,select,.index,#toplink{display:none!important}
+ .compare{display:block}.details{margin-top:12px}.tablewrap{overflow:visible}
+ th,td{padding:4px;font-size:10pt}main{width:100%}body{background:white}section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="inside"><strong>RF2 ARMORY</strong><span id="version"></span><nav aria-label="章节"><a href="#compare">实机对照</a><a href="#locales">语言</a><a href="#perf">性能</a><a href="#coverage">联机和范围</a></nav></div></header>
+<main>
+<section id="compare">
+<div class="tag">01 / WORKBENCH</div>
+<h1>把改装页放回军械台</h1>
+<p class="strap">从同一份测试版截取的游戏原图。选择一组画面，单看一侧，或移动分隔线对齐边框、枪背小窗和准星。</p>
+<div class="tabs" id="tabs" role="group" aria-label="画面对照"></div>
+<div class="compare">
+<div>
+<div class="viewer">
+<div class="stage" id="stage"><img id="rightImg" alt=""><div id="leftCrop"><img id="leftImg" alt=""></div><i id="seam" hidden></i></div>
+<div class="options" role="group" aria-label="切换画面">
+<button id="leftBtn" type="button">制造</button><button id="splitBtn" type="button">分屏</button><button id="rightBtn" type="button">改装</button>
+<input type="range" id="cut" min="0" max="100" value="50" aria-label="左图所占比例">
+</div></div>
+<div class="actions"><button type="button" id="openPair" aria-haspopup="dialog">原尺寸对照</button><a id="getLeft" download>保存左图</a><a id="getRight" download>保存右图</a><span class="meta" id="size"></span></div>
+</div>
+<aside class="details" aria-live="polite"><span id="index" class="index"></span><h3 id="title"></h3><p id="copy"></p><p id="tip" class="keys"></p><label for="extra"><b>更多原图</b></label><select id="extra"></select></aside>
+</div>
+</section>
+<section id="locales">
+<div class="tag">02 / READABILITY</div>
+<div class="row"><h2>小界面下的十种语言</h2><select id="lang" aria-label="游戏语言"></select></div>
+<p class="strap">游戏窗口 960 × 720，界面缩放 3，布局可用宽度 320。前三页使用副手和背包材料，挂载页展示两个独立的变种组。</p>
+<div class="compare">
+<div><div class="viewer"><div class="stage"><img id="localImg" width="960" height="720" style="height:auto" alt=""></div></div><div class="actions"><button type="button" id="openLocal" aria-haspopup="dialog">原尺寸查看</button><a id="saveLocal" download>保存语言原图</a></div></div>
+<aside class="details"><div class="tabs" id="localTabs" role="group" aria-label="选择界面"></div><h3 id="localTitle"></h3><p id="localCopy"></p><p class="keys">实机检查覆盖语言切换、当前库存、确认和返回流程。长单词会缩放到可用宽度。翻译仍可由母语玩家继续校对。</p></aside>
+</div>
+</section>
+<section id="perf">
+<div class="tag">03 / PERFORMANCE</div>
+<h2>铺上接触包之后</h2>
+<p class="strap">同一片平地，空场和四种布置。穿行时由放置者本人沿固定路线往返，避免测到一半样本被触发。</p>
+<div class="stats" id="stats"></div>
+<div class="controls">
+<select id="motion" aria-label="测试条件"><option value="still">人站在阵列前方</option><option value="cross">放置者往返穿行</option><option value="settled">移除支撑后重新贴稳</option></select>
+<select id="sample" aria-label="轮次"><option value="0">各项取三轮中位数</option><option value="1">第 1 轮</option><option value="2">第 2 轮</option><option value="3">第 3 轮</option></select>
+</div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="性能实测横向表格">
+<table><thead><tr><th>场地</th><th>每刻 P50 / ms</th><th>每刻 P95 / ms</th><th>最慢一刻 / ms</th><th>平均 FPS</th><th>帧间隔 P95 / ms</th><th>帧间隔 P99 / ms</th></tr></thead><tbody id="measure"></tbody></table>
+</div>
+<p id="method" class="note"></p>
+<p class="note">P95 表示 95% 的样本耗时落在此值以内。浅绿条越长，表示每刻 P95 耗时越高。静止和穿行各测三轮，每轮 1,200 刻。重新贴稳后每种布局另测一轮。帧率上限为 240。这里只反映本机测试环境，256 包是采样数量。</p>
+<p class="device" id="device"></p>
+<div class="actions"><a download="rf2-timings.csv.gz" id="csv">保存每刻原始数据 · CSV.GZ</a></div>
+</section>
+<section id="coverage">
+<div class="tag">04 / MULTIPLAYER</div>
+<h2>两名测试角色，一张军械台</h2>
+<p id="scope" class="strap"></p><ul id="observations"></ul>
+<details><summary id="summary"></summary><div id="runs"></div></details>
+</section>
+<footer>RF2 军械库 · 本地测试版<br>JAR SHA-256　<code id="hash"></code></footer>
+</main>
+<dialog id="inspect" aria-labelledby="zoomTitle">
+<div class="row"><strong id="zoomTitle"></strong><button id="zoomA" type="button"></button><button id="zoomB" type="button"></button><button id="mono" type="button" aria-pressed="false">灰阶</button><button type="button" id="exitZoom">关闭</button></div>
+<div id="fullView" role="region" aria-label="原尺寸画面，可滚动查看各处" tabindex="0"><img id="zoomImg" alt=""></div>
+</dialog>
+<script id="record" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('record').textContent);
+const el=id=>document.getElementById(id);
+const text=(id,value)=>el(id).textContent=value;
+const imageURL=key=>'data:image/png;base64,'+data.images[key][2];
+const label=(node,name)=>{node.textContent=name;return node};
+const make=(tag,name)=>label(document.createElement(tag),name);
+const titleFor=(node,key,name)=>{
+  node.src=imageURL(key);
+  node.alt=name;
+};
+const saveLink=(id,key,name)=>{
+  const link=el(id);
+  link.href=imageURL(key);
+  link.download='RF2-'+data.version+'-'+key+'.png';
+  label(link,name);
+};
+const groups=[
+ ['军械台','smith','制造','install','改装','同一个工作位置','两页共用 TaCZ 军械台的主面板和侧面板。左边是预览，中间选择操作，右边核对材料。青色高亮只用来标记当前选择和动作。','点制造页左上方的 RF2 改装入口。回到制造页时，原来选中的配方会保留，库存重新计算。'],
+ ['引信','craft','制作引信','installed','安装完成','只装到选中的枪','核对武器名称、背包位置、余弹和模式。甲枪 Alpha 有 3 发，另一把 Bravo 在同一个背包里。制作和安装是两步。','拖动模型、滚轮缩放、按住 Shift 看现状。确认后才扣料，拆卸时取回一只引信。'],
+ ['同名两把','same','选中第二把','identical','第二把已装','同名也看背包格','这次两把都叫 Bravo，余弹、射击模式和物品数据相同。方向键选第二把，再点确认。两端都核对了改件只装进第二格。','拆下后各自仍是原装，背包只多回原来的那一只引信。按 Esc 回到原来的配方。'],
+ ['枪背小窗','stock','原装','short','短延时','让原来的屏幕说清变化','保留橙色外壳的连贯侧影。短引信把枪顶的小窗稍微抬高，双箭头和右下角模式提示一起出现。','弹跳模式从首次有效碰撞开始计时。默认从 38 刻缩至 20 刻，直击、反弹力度和伤害保持原值。'],
+ ['举枪','short','腰射','sight','举枪','把准星上方留给目标','双箭头位于屏幕中心下方。两个视角都能读到已经安装的引信。','在这一轮测试中，TaCZ 报告的瞄准进度达到 1.0。视野设置和第三方模型可能影响结果。'],
+ ['同角度弹跳','lane-0116','首次反弹','lane-0138','近处起爆','同一角度，两个落点','上排原装、下排短引信。同一初速，向下 45 度。两发先走同一段轨迹，下方先爆，上方继续前进。','在更多原图中可看最后的远处起爆。完整过程在同版的改装实机视频末尾。'],
+ ['批量改造','conversion','预览 2 包','switch','改完 4 包','数量由玩家确认','定时包每个额外消耗石质压力板和红石粉各一份。预览可以检查扣料与转换后的库存。右图显示随后选择最大数量并确认的结果。','改完后依旧挂原款。点换挂按钮才把接触型设为新的快捷投掷物。'],
+ ['分批改造','half','先改两包','keep','再改两包','留一半时不打断操作','同一张工作台，四包定时型先改两包。还剩两包时不提示切换，改完最后两包才提供换挂。','这次按 Esc 离开，定时包的挂载仍保留，库存归零。再进改装页，上一笔迟到的回执不会重新弹出换挂。'],
+ ['换挂','switch','保留原款','switched','主动换挂','保留零库存的选择','改完最后一个定时包会出现一次换挂机会。关闭页面仍会保留原选择，点按不会误投下一种物品。','如果副手还有原款，或已选择别的投掷物，就不会提出换挂。'],
+ ['投掷物列表','loadout','分组展开','folded','独立收起','松手后继续选','长按 B 后松开，列表保持打开。炸药包和蜘蛛炸弹分别展开或折叠，列表只列背包里有的款式。','滚轮或方向键只移动焦点。点击、回车或空格确认，Esc 放弃。手持投掷物时隐藏挂载操作。'],
+ ['贴附','devices','两款包体','angled','侧视','用压板区分用途','接触包保留红色外壳，靠抬起的压板、下压标记和状态灯与定时包区分。','面板贴稳后才接受接触。移走支撑会掉落，落到新表面后重新工作。'],
+ ['Nano MP','mp-hip','腰射','mp-aim','举枪','复查目标中心','同一位置观察目标的胸口。举枪后枪身仍在目标下方。','另有取消瞄准和双持原图。双持用真实的左右手射击请求分别核对余弹。'],
+ ['JEI','install','基础环境','jei-install','开启 JEI','确认按钮的位置','JEI 在右边继续显示变暗的物品栏，改装交互保留在前景。实测 14 把枪各一项，短引信和接触包各一项。','切换时 JEI 提醒底层军械台未绘制背景。实测配方检索、安装、批量改造、换挂和返回均通过。'],
+ ['创造标签','creative','RF2 军械库','jei-creative','同时装 JEI','26 个独立条目','14 把枪、3 种独有弹药、7 种投掷物、1 只引信、1 张军械台。TaCZ 的 7 种通用弹药仍在其原有弹药页。','从物品栏翻页找磁轨枪图标。实际页数会随其他模组增减。']
+];
+const extras=[
+ ['inspect','旋转和放大'],['missing','未持有引信'],['second','第二把 Nano GL'],['third','第三人称正面'],
+ ['lane-0166','弹跳对照 · 远处起爆'],['jei-conversion','JEI 与批量改造'],['small-install','小窗口 · 预览'],
+ ['small-conversion','小窗口 · 改造'],['small-switch','小窗口 · 换挂'],['remap','改绑后的按键'],
+ ['depleted','挂载数量为零'],['contact-held','手拿接触包'],['mp-return','Nano MP 收枪'],['mp-paired','Nano MP 双持'],
+ ['near','包体近看'],['far','包体远看'],['distant','远距离细节'],['dusk','弱光下的轮廓'],
+ ['layout1','空场'],['layout2','64 包密集'],['layout3','64 包分散'],['layout4','256 包密集'],['layout5','256 包分散']
+];
+const modes=[
+ ['install','安装页','看枪名和余弹','本轮把材料放在快捷栏以外，副手拿同款枪。操作后核对主物品栏和副手同步。'],
+ ['convert','批量改造','看库存和扣料','数量框选中两包。右侧逐行显示原包、压力板和红石粉，底部显示改造后的库存。'],
+ ['handover','换挂提示','看按键和保留项','四包全部转换。当前挂载保留，按钮只供主动切换。'],
+ ['list','挂载列表','看图标和数量','这次在带有原版 CS Bot 的实例里打开挂载列表，测试了释放按键、独立折叠、缺货移除和改绑。']
+];
+const languages={zh_cn:'简体中文',zh_tw:'繁體中文',en_us:'English',de_de:'Deutsch',es_es:'Español',fr_fr:'Français',pt_br:'Português',ru_ru:'Русский',ja_jp:'日本語',ko_kr:'한국어'};
+let groupIndex=0,modeIndex=0;
+function buttons(target,records,labelIndex,use){
+  records.forEach((record,i)=>{
+    const b=make('button',record[labelIndex]);b.type='button';
+    b.onclick=()=>use(i);el(target).append(b);
+  });
+}
+function chosen(node,isOn){node.setAttribute('aria-pressed',String(isOn))}
+function highlight(id,index){[...el(id).children].forEach((n,i)=>chosen(n,i===index))}
+function position(value){
+  const n=Number(value);
+  el('cut').value=n;
+  el('stage').style.setProperty('--cut',n+'%');
+  el('seam').hidden=n===0 || n===100;
+  chosen(el('leftBtn'),n===100);chosen(el('splitBtn'),n>0 && n<100);chosen(el('rightBtn'),n===0);
+  el('cut').setAttribute('aria-valuetext',el('leftBtn').textContent+' '+n+'%，'+el('rightBtn').textContent+' '+(100-n)+'%');
+}
+function showPair(i){
+  groupIndex=i;
+  const [name,a,left,b,right,title,copy,tip]=groups[i];
+  highlight('tabs',i);text('leftBtn',left);text('rightBtn',right);
+  titleFor(el('leftImg'),a,left);titleFor(el('rightImg'),b,right);
+  saveLink('getLeft',a,'保存'+left+'原图');saveLink('getRight',b,'保存'+right+'原图');
+  text('size',data.images[a][0]+' × '+data.images[a][1]);
+  text('index',String(i+1).padStart(2,'0')+' / '+groups.length+'   '+name);
+  text('title',title);text('copy',copy);text('tip',tip);
+  el('extra').value='';
+  el('stage').style.aspectRatio=data.images[b][0]+' / '+data.images[b][1];
+  position(0);
+}
+function option(id,value,name){el(id).add(new Option(name,value))}
+function showExtra(){
+  const key=el('extra').value;
+  if(!key){showPair(groupIndex);return}
+  const name=extras.find(row=>row[0]===key)[1];
+  const companion={
+    inspect:['install','默认预览'],missing:['install','持有引信'],second:['installed','第一把枪'],third:['sight','第一人称'],
+    'lane-0166':['lane-0138','近处起爆'],'jei-conversion':['conversion','基础环境'],
+    'small-install':['small-conversion','改造页'],'small-conversion':['small-install','安装页'],'small-switch':['small-conversion','改造页'],
+    remap:['loadout','挂载列表'],depleted:['loadout','有库存'],'contact-held':['depleted','持枪'],
+    'mp-return':['mp-aim','举枪'],'mp-paired':['mp-hip','单持'],near:['far','远看'],far:['near','近看'],
+    distant:['near','近看'],dusk:['devices','明处'],layout1:['layout4','256 包密集'],layout2:['layout1','空场'],
+    layout3:['layout2','64 包密集'],layout4:['layout1','空场'],layout5:['layout4','256 包密集']
+  }[key];
+  titleFor(el('leftImg'),companion[0],companion[1]);text('leftBtn',companion[1]);saveLink('getLeft',companion[0],'保存'+companion[1]+'原图');
+  titleFor(el('rightImg'),key,name);text('rightBtn',name);saveLink('getRight',key,'保存'+name+'原图');
+  text('title',name);text('size',data.images[key][0]+' × '+data.images[key][1]);text('index','FIELD CAPTURE / '+key);
+  text('copy','游戏帧缓冲区直接保存的完整画面。');text('tip','选择上方主题可恢复成对比较。');
+  el('stage').style.aspectRatio=data.images[key][0]+' / '+data.images[key][1];
+  position(0);
+}
+function localize(index){
+  modeIndex=index;
+  highlight('localTabs',index);
+  const [key,name,head,desc]=modes[index];
+  const id=key+'-'+el('lang').value;
+  titleFor(el('localImg'),id,languages[el('lang').value]+' · '+name);
+  saveLink('saveLocal',id,'保存'+name+'原图');text('localTitle',head);text('localCopy',desc);
+}
+const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)];
+const toNum=n=>n.toLocaleString('zh-CN');
+function stat(count,caption){
+  const span=document.createElement('span');
+  span.append(make('strong',count),make('small',caption));el('stats').append(span);
+}
+function chart(){
+  const what=el('motion').value;
+  const settled=what==='settled';
+  if(settled)el('sample').value='1';
+  el('sample').disabled=settled;
+  const round=Number(el('sample').value);
+  const fields=['p50','p95','max','fps','frameP95','frameP99'];
+  const rows=[];
+  const captions=['空场','64 包 · 中心距 1 格','64 包 · 中心距 2 格','256 包 · 中心距 1 格','256 包 · 中心距 2 格'];
+  for(let i=settled?1:0;i<5;i++){
+    const selected=data.performance.filter(r=>r.layout===i && r.condition===what && (!round || r.series===round));
+    rows.push([captions[i],...fields.map(k=>median(selected.map(r=>r[k])))]);
+  }
+  const max=Math.max(...rows.map(r=>r[2]));
+  const tbody=el('measure');tbody.replaceChildren();
+  for(const row of rows){
+    const tr=document.createElement('tr');
+    row.forEach((v,i)=>{
+      const cell=make('td',i?v.toFixed(i===4?1:3):v);
+      if(i===2){cell.setAttribute('data-bar','');cell.style.setProperty('--percent',(100*v/max).toFixed(2)+'%')}
+      tr.append(cell);
+    });
+    tbody.append(tr);
+  }
+  text('method',settled?'整排撤去支撑，等待重新贴稳后再计时。每种布局各测一轮，没有空场重贴数据。':round?'所选轮次为各组独立测量的原值。':'每一列分别取三轮中位数，包括每轮最慢一刻的中位数。可切换单轮查看峰值。');
+}
+function inspectView(single){
+  const dialog=el('inspect'),view=el('fullView'),photo=el('zoomImg');
+  const slots=single?['localImg']:['leftImg','rightImg'];
+  for(const [j,id] of ['zoomA','zoomB'].entries()){
+    el(id).hidden=single;
+    el(id).textContent=el(j?'rightBtn':'leftBtn').textContent;
+  }
+  view.classList.remove('mono');chosen(el('mono'),false);
+  function change(j,center=false){
+    const src=el(slots[j]);
+    photo.width=src.naturalWidth;photo.height=src.naturalHeight;
+    photo.src=src.src;photo.alt=src.alt;
+    chosen(el('zoomA'),!j);chosen(el('zoomB'),!!j);
+    text('zoomTitle',src.alt+'  ·  '+src.naturalWidth+' × '+src.naturalHeight);
+    if(center){
+      view.scrollTo((view.scrollWidth-view.clientWidth)/2,(view.scrollHeight-view.clientHeight)/2);
+      view.focus({preventScroll:true});
+    }
+  }
+  el('zoomA').onclick=()=>change(0);el('zoomB').onclick=()=>change(1);
+  dialog.onkeydown=e=>{
+    if(single || !['ArrowLeft','ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.shiftKey)return;
+    e.preventDefault();change(e.key==='ArrowLeft'?0:1);
+  };
+  Promise.all(slots.map(k=>el(k).decode())).then(()=>{
+    if(dialog.open)return;
+    dialog.showModal();change(single || Number(el('cut').value)>50?0:1,true);
+  });
+}
+function start(){
+  el('openPair').onclick=()=>inspectView(false);el('openLocal').onclick=()=>inspectView(true);
+  el('exitZoom').onclick=()=>el('inspect').close();
+  el('mono').onclick=()=>chosen(el('mono'),el('fullView').classList.toggle('mono'));
+  text('version',data.version+'   /   '+data.forge);text('hash',data.jar);
+  buttons('tabs',groups,0,showPair);
+  el('leftBtn').onclick=()=>position(100);el('rightBtn').onclick=()=>position(0);el('splitBtn').onclick=()=>position(50);
+  el('cut').oninput=e=>position(e.target.value);
+  option('extra','','选择实机画面');for(const [key,name] of extras)option('extra',key,name);
+  el('extra').onchange=showExtra;showPair(0);
+  for(const [key,name] of Object.entries(languages))option('lang',key,name);
+  el('lang').onchange=()=>localize(modeIndex);buttons('localTabs',modes,1,localize);localize(0);
+  el('motion').onchange=()=>{el('sample').value='0';chart()};
+  el('sample').onchange=chart;
+  const perf=data.performance;
+  stat(perf.length,'计时轮次');
+  stat(toNum(perf.reduce((sum,v)=>sum+v.ticks,0)),'完整服务器刻');
+  stat('640 / 640','失去支撑后重新贴附');
+  stat('640 / 640','合格目标逐一触发');
+  text('device','Intel Core i5-13600KF  /  '+data.device+'  /  Forge '+data.forge);
+  el('csv').href='data:application/gzip;base64,'+data.csv;
+  chart();
+  text('scope','Minecraft Java 1.20.1，TaCZ '+data.tacz+'。同一主机运行独立服务端和两个脚本控制的真实客户端，完成 '+data.local+' 组正常入服测试。另测双端协议不一致时的拒绝登录。未连接公网。');
+  const notes=[
+    '两端各自提交与重复确认，核对两把枪、两份材料和最后一包的归属。断线后重登，拆过的引信只返还一次。',
+    'B 用接到的 Nano GL 再发一枚弹跳弹。碰到队友就反弹，队友不受伤且未被击退，附近的敌对怪物只受伤一次。',
+    '玩家 B 的游戏消息在发送与接收路径分别延迟。两个方向实测中位数为 '+data.lag[0].toFixed(2)+' ms 和 '+data.lag[1].toFixed(2)+' ms。仅模拟延迟，未模拟公网丢包。',
+    '先测原版队伍，再配 FTB Teams，两个 Bot 项目分别接入。测试包括队友直击、踩踏、换边、感染、小回合结束和重新载入。',
+    '连接记录中，独立服务端的客户端在入服前因超时重试 '+data.retries+' 次。局域网双端初次连接后另有 '+data.reconnect+' 次额外尝试。计数只来自最后采用的通过记录。',
+    'JEI 共记录 '+data.warnings+' 条关于被遮挡的 TaCZ 军械台背景的提醒。点击、确认、换挂和返回测试仍通过。YSM 只验证基础加载和武器流程，未载入自定义人模。',
+    '同版另存 '+data.earlier+' 条早期未通过记录。原因和复测过程见检查报告。全部数据来自单机环境，不能作为远程服务器性能保证。'
+  ];
+  notes.forEach(n=>el('observations').append(make('li',n)));
+  text('summary',data.cases.length+' 组通过记录，共 '+data.logCount+' 份日志摘要');
+  for(const k of data.cases)el('runs').append(make('code',k));
+}
+start();
+</script>
+</body>
+</html>

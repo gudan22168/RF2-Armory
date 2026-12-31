@@ -1,0 +1,1334 @@
+{
+  "sha256": "c5604263369995c32750bdcc52cee5e9330e54d59ea8b71caafc672b6d3ab623",
+  "html": "b7b480b572842866b299db7146cc8a84401b90a47f5fc47ea971d914a31a1d40",
+  "images": {
+    "wall-module": {
+      "scenario": "guide",
+      "frame": "wall-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "5b1ca574b9e6ee5f336f39144646da2dfac38406da4fe36f4d2bee203a49d90b"
+    },
+    "wall-both": {
+      "scenario": "guide",
+      "frame": "wall-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "90900721bc36b67d9c455fbb9bc27b604f825eeefb926fd0ebb7dd1cb8cac3fa"
+    },
+    "floor-module": {
+      "scenario": "guide",
+      "frame": "floor-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "c351f81b4dd2acdf17af9d4af008f2d79ea69255cb704a739da10dab363fe224"
+    },
+    "floor-both": {
+      "scenario": "guide",
+      "frame": "floor-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a095e92db5bdc6e559104420c1cf67bca6c33c48cd4b42daaa794fb52007c191"
+    },
+    "corner-module": {
+      "scenario": "guide",
+      "frame": "corner-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "654b77a2a5738b898e1d1d632251fcc9098af55033f77f644c5f8db3ba855b06"
+    },
+    "corner-both": {
+      "scenario": "guide",
+      "frame": "corner-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "18ad51f31c3066a1145720e6d72ed9efe40f12e496a42d127f11981873e69042"
+    },
+    "bare": {
+      "scenario": "guide",
+      "frame": "bare.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "22b33544457f0f8b0ec72f484dffeeb3f677ae77717233fbc889fc4a4748f2eb"
+    },
+    "fuse": {
+      "scenario": "guide",
+      "frame": "fuse.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a5cbd6750623a811ac22cc991f4e30887c53d4bc58d764ad53e622a7020dab4d"
+    },
+    "direct": {
+      "scenario": "guide",
+      "frame": "direct.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "42896a2f95ba9d2b66f4f3c5fda9068ff9c657efff46893040f5b1b51b0ec930"
+    },
+    "hip": {
+      "scenario": "guide",
+      "frame": "hip.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "162dd3a3d62e927a7e21f568cbc14e024ff430e289182e96ac80905778be69f0"
+    },
+    "contact": {
+      "scenario": "guide",
+      "frame": "contact.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6f0a4e1fd7c70c60ddd7586680b4d7b36c5559ebb67842b125b615af3e5ce33f"
+    },
+    "off": {
+      "scenario": "guide",
+      "frame": "off.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "88e65d1213ffb81459993488c88ddb3816c3753891e82dd05b3390e581b88e0b"
+    },
+    "third": {
+      "scenario": "guide",
+      "frame": "third.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "92a35e8ec6135d407ee3121b0f5dbb200580afa79f34aef46aae75e3fb4cdbf8"
+    },
+    "hidden": {
+      "scenario": "guide",
+      "frame": "hidden.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "7537a2a4f4c9a8a02fc36c9347de802ce1399f40df24063f9c30f562d0368848"
+    },
+    "restored": {
+      "scenario": "guide",
+      "frame": "restored.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b01fb140f66e63112f113275fd7ffb7fe78d5eb640dbb7341e9f8afdc0785237"
+    },
+    "long-module": {
+      "scenario": "guide",
+      "frame": "long-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b126904fd6d6665286f4a83375f9285d2a37a457357f17b2f39bc333e75ee1f5"
+    },
+    "long-both": {
+      "scenario": "guide",
+      "frame": "long-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9a5619f52af0fce3290bbd4ac3bd5eeaa434e86882f0ea5bbed0f606a68df466"
+    },
+    "cover": {
+      "scenario": "guide",
+      "frame": "cover.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f35176af04cc475f95276a6a20c4ff3c40bf75fbf212fd94928f8ca0f4aabb88"
+    },
+    "bliss-wall-both": {
+      "scenario": "guide+shader+ysm",
+      "frame": "wall-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8251eed80d4083c2aca739ba6a0eb6a3a4037cb6e4220c90d469e7cc694dfb72"
+    },
+    "bliss-long-both": {
+      "scenario": "guide+shader+ysm",
+      "frame": "long-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9143974c485a85084882de05c1d092e8e0f7db58ba8ae541d7303f756c06f71a"
+    },
+    "fast-wall-module": {
+      "scenario": "guide4",
+      "frame": "wall-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d81134c59b79551b8c2ac45ae31b007bad7c9e24c6ed84c525e4aeeac696b5ce"
+    },
+    "fast-wall-both": {
+      "scenario": "guide4",
+      "frame": "wall-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "3c36f130569576713975c20ca1fd0b68c06b295c74dbd6aec802da5836edf807"
+    },
+    "fast-floor-module": {
+      "scenario": "guide4",
+      "frame": "floor-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "ef06d90d8c836229c5c741def897b43589ff0419acb47affc40be49cd78e9499"
+    },
+    "fast-floor-both": {
+      "scenario": "guide4",
+      "frame": "floor-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f9b6a6d8ba34aff0a4b6c1b6ba5f57122aee6e56d046c118ab707365d31a482e"
+    },
+    "fast-corner-module": {
+      "scenario": "guide4",
+      "frame": "corner-module.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "732f826fc7028506cda53b5b7e459c47590269ba67587851273d4f11437aaf2e"
+    },
+    "fast-corner-both": {
+      "scenario": "guide4",
+      "frame": "corner-both.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "75ecce04cfaa50690ff1fd8d629cc5806d5aead5d1777fed3d30ce7d6f9cefce"
+    },
+    "module-smith": {
+      "scenario": "modules+locales",
+      "frame": "module-smith.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "31b48e29f5078a260f7fcc5e1c4762e48f184ac6c5b815a6bc99802bdc796383"
+    },
+    "module-craft": {
+      "scenario": "modules+locales",
+      "frame": "module-craft.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "11d657a931afa41d32982073e755be50ff72a60beab0c187c574dd93ba364bdb"
+    },
+    "module-fit": {
+      "scenario": "modules+locales",
+      "frame": "module-fit.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "ba458882942bccff4767c1856ed6b99b4b3008f3bc7c78814d2f17c5cf8738f3"
+    },
+    "module-only": {
+      "scenario": "modules+locales",
+      "frame": "module-only.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "cad69b74a7bfac9a4c5fb4a2b126476571d5d55b73f1852eeb58d3dc26025bec"
+    },
+    "stack-fuse": {
+      "scenario": "modules+locales",
+      "frame": "stack-fuse.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "cdf9e80f1d7182e2eed623a55df9314c495fcb7809bdfddd617541a525eb6784"
+    },
+    "stacked": {
+      "scenario": "modules+locales",
+      "frame": "stacked.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "76f1c649e9b8b473c30d2a76df9266bb52d6495da4f36ee6b3f8a3ce44d5567f"
+    },
+    "module-remove": {
+      "scenario": "modules+locales",
+      "frame": "module-remove.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "47bbf640e7ca94f7374275e93f87258668f75a61ea96149b88d3484dfbf34e5b"
+    },
+    "fuse-retained": {
+      "scenario": "modules+locales",
+      "frame": "fuse-retained.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a33275f3bd1b5a26ec606d63f5fc59167389f99dbfd20dcf168283797889aaec"
+    },
+    "restacked": {
+      "scenario": "modules+locales",
+      "frame": "restacked.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a9412ca451f20e258a95b309fe41033b314b3ade49f6064cc4e068f4a6dd9821"
+    },
+    "remove-fuse": {
+      "scenario": "modules+locales",
+      "frame": "remove-fuse.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "3c81fba2b56daf18fb3da37c1b25a2b3b36c93a53cbd03d5ada7b7fcc0afbecd"
+    },
+    "guide-retained": {
+      "scenario": "modules+locales",
+      "frame": "guide-retained.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "cbbac8dadfe3aca15ed3bd49a252c9ae60c827da019e3556bea7498a6e8fe074"
+    },
+    "stock-restored": {
+      "scenario": "modules+locales",
+      "frame": "stock-restored.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d60fdcc463fdc54be11ccb0adef62be38e5552686cf48008ad0b67fc20b8b13e"
+    },
+    "twelve": {
+      "scenario": "batch",
+      "frame": "twelve.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8b1cb6cd69f83985d3960ad53c745ace484ee6274545d22ba8a495d98833690e"
+    },
+    "typing": {
+      "scenario": "batch",
+      "frame": "typing.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6b40e350a4f79c868fec6884f4f665a1d5756a1131cbfb87fd7b024488fde896"
+    },
+    "shortfall": {
+      "scenario": "batch",
+      "frame": "shortfall.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e92aed35449ae06ad84f8a513c86e845068d2f3eb5fec3db82e8ab26fe7d86cb"
+    },
+    "twelve-done": {
+      "scenario": "batch",
+      "frame": "twelve-done.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "7b608d6b962866fca04bd713a7546c34b890f0d105d82603a9b62f6e38d091a2"
+    },
+    "infinite": {
+      "scenario": "batch",
+      "frame": "infinite.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "7aa88038fb438128cbcb84783b1f67c9e06513d237d332ec9b2cf2809e4ff7ec"
+    },
+    "creative-repeat": {
+      "scenario": "batch",
+      "frame": "creative-repeat.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "50d8e7f336ee57936d6a7e611084a2d9c1cb45625d587a1985f7a2c09d9bb41c"
+    },
+    "free-fit": {
+      "scenario": "batch",
+      "frame": "free-fit.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e37a2e73c7baf305aaa44685af73e44dbdd3c117be9a3dd5822ad9eb97b41b9e"
+    },
+    "free-make": {
+      "scenario": "batch",
+      "frame": "free-make.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b7c512206f28bc77de277a95204272d2d05e8301891f7a1cc16377cd4b531511"
+    },
+    "room": {
+      "scenario": "batch",
+      "frame": "room.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "900d8a926ecb5ed9606087bec405742ad6c93017d8ac8c22c22f8f232d1e0c1e"
+    },
+    "room-full": {
+      "scenario": "batch",
+      "frame": "room-full.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "4b3640910c43d6c868b55295a2ccbb7818a9b95db76985cf152d2dc49a75a539"
+    },
+    "mode-change": {
+      "scenario": "batch",
+      "frame": "mode-change.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "2d1d17bde4a1f002a6f4a27f8247c0b18e162f118559ca23dd7bda51b9b4c364"
+    },
+    "small-twelve": {
+      "scenario": "batchsmall+jei",
+      "frame": "twelve.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "d9ef0962c596a58d176f480f1a40ca670fd0611bc2dc9f0ca9f2db8e3fab4974"
+    },
+    "small-infinite": {
+      "scenario": "batchsmall+jei",
+      "frame": "infinite.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "f89891c1fa44e6525d3d816a59e79b3a663110b754205b167dac119a77a14b05"
+    },
+    "small-twelve-done": {
+      "scenario": "batchsmall+jei",
+      "frame": "twelve-done.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "90ecb565ad1e12e1b2b52f73051dcf692b786d415308150e242500492470674b"
+    },
+    "stock": {
+      "scenario": "ward",
+      "frame": "stock.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "bb08f476022f17a7f10be0c7e2a2e41fa8b6e6ebc96795dd0b989ecb00652cda"
+    },
+    "short": {
+      "scenario": "ward",
+      "frame": "short.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e690c67187fc650534dafec0fa0250817920fc4c812a17348c0f14dcdeb51efa"
+    },
+    "sight": {
+      "scenario": "ward",
+      "frame": "sight.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "854565b585c1a8f02c675b395da23bd4e9185a0624b3320b84d69704030b2a01"
+    },
+    "creative": {
+      "scenario": "ward",
+      "frame": "creative.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "5762cafd21ab31cf36f095b6c75c25fe54c16810c60fb2d83459f756e6546593"
+    },
+    "install": {
+      "scenario": "ward",
+      "frame": "install.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f018f4337243761753edb7fe69f3fbbde861626f9a49fe8fbfe6bb057872041b"
+    },
+    "inspect": {
+      "scenario": "ward",
+      "frame": "inspect.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "977ab274a3fa5ff377c4917c0f8f5a27ffeeae7af8cd4fbd63c30b51e01dcf12"
+    },
+    "conversion": {
+      "scenario": "ward",
+      "frame": "conversion.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "562e7df03aa0dd643c92094bb85b766f408d94c6c8618f4e697c7c80d5a85cb1"
+    },
+    "craft": {
+      "scenario": "ward",
+      "frame": "craft.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6064b5691e72413053a5c5f845461b758c1c2cd4e5edc92dcf8add2b6dea5e29"
+    },
+    "crafted": {
+      "scenario": "ward",
+      "frame": "crafted.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "fbeb1090af89885aa8f215193840bfc4dd613c62357f5b0e040c57eaf5a4aebd"
+    },
+    "installed": {
+      "scenario": "ward",
+      "frame": "installed.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6f651a989572594c223b0a773b41fe1977df80f8b4404fecdb1518beff17cab2"
+    },
+    "switch": {
+      "scenario": "ward",
+      "frame": "switch.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "38703d1103cf13b30feb46d65d1ea74178789eeebf81d3895262b3326868fa3c"
+    },
+    "switched": {
+      "scenario": "ward",
+      "frame": "switched.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "79d3d7945c15ba297eed2f6239de3b7824ae8fbed67833b9fafd81d0d76b3293"
+    },
+    "missing": {
+      "scenario": "ward",
+      "frame": "missing.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a63216349cb9055fe05d92e3967642a7bad399a759c04a26277e0defcc318c2b"
+    },
+    "smith": {
+      "scenario": "ward",
+      "frame": "smith.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "97d2950b5403fda7ed0dbc92af42dd86b1789dbfe5e92848a61a5867a9ce356a"
+    },
+    "small-install": {
+      "scenario": "compact",
+      "frame": "install.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "73d8ca1c1af957f448b5f2cda141c1c1dcf7e8db2ae6a04e6eb6729de5b55e1d"
+    },
+    "small-conversion": {
+      "scenario": "compact",
+      "frame": "conversion.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "25851c71e931235d7718ebd7db0fac6ab8be7caa824ee12c404697973ad42f5b"
+    },
+    "small-switch": {
+      "scenario": "compact",
+      "frame": "switch.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "35039b32a3bee0dd29a35903aad983799e8e09a0ebf69d5e2263b4f67c99def9"
+    },
+    "jei-install": {
+      "scenario": "ward+jei",
+      "frame": "install.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "507da48652e61b6a6c9220c095e33117d19244e3cafa2ada90f1180b0e069a70"
+    },
+    "jei-conversion": {
+      "scenario": "ward+jei",
+      "frame": "conversion.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "2fa326681c7ac8e3058058a82546c58214c143fe50ceccf3572e0c4284775cfc"
+    },
+    "jei-installed": {
+      "scenario": "ward+jei",
+      "frame": "installed.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "57d8ce8fb3438690948d66bbf984999988db9f08d60aa8a3531e13415a12c8e8"
+    },
+    "jei-switch": {
+      "scenario": "ward+jei",
+      "frame": "switch.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d67105f0b510a949f94d504ae7e21b0ece8e2fbf28576a4e04ea5204cd7a761c"
+    },
+    "same": {
+      "scenario": "handover+jei",
+      "frame": "same.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "0c9e2297652f7e15d231cad400bb069917d0285de2ef5ee4ea90dc51c9cb61f4"
+    },
+    "identical": {
+      "scenario": "handover+jei",
+      "frame": "identical.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "4ca18e674e34cd7bdb6bed90236f38113bc3cc3f9ad16437c6d98823011f3bc1"
+    },
+    "keep": {
+      "scenario": "handover+jei",
+      "frame": "keep.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "b9f0bd93df99547e3b3990cf9c1609806868458e55317d46b12145e6bae44260"
+    },
+    "half": {
+      "scenario": "handover+jei",
+      "frame": "half.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "f5538e9809c67b34820088e967ec74d0f55288a0f26e42b47747933320bfbdb9"
+    },
+    "removed": {
+      "scenario": "handover+jei",
+      "frame": "removed.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "fe47fb206807fe70427da8b0f12a7581632220b0089f57cb3803e5f4e1692756"
+    },
+    "loadout": {
+      "scenario": "loadout+bot+locales",
+      "frame": "loadout.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "004e6abf5cef4cc770020bd50e7ffa71995574e2dcd1de174031e0d3a1c7eb7a"
+    },
+    "folded": {
+      "scenario": "loadout+bot+locales",
+      "frame": "folded.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "605b81de2cccbc068bc9ecbeed5663fa9896a5abd4f04a51c6be7e8bd9921dc3"
+    },
+    "depleted": {
+      "scenario": "loadout+bot+locales",
+      "frame": "depleted.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "d0bdc73b5059153c94440da006a7ae801defa1175ec7d9ea5b55eb3c205b5025"
+    },
+    "remap": {
+      "scenario": "loadout+bot+locales",
+      "frame": "remap.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "91f7faca35c6eb377392dd3eca65286e0560ed4909a2e6e027a9d7a2a03b6653"
+    },
+    "contact-held": {
+      "scenario": "loadout+bot+locales",
+      "frame": "contact-held.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "ec3dca74e14825c57f21e72110adc5aeb4def688717fec4141e94eb552cf2b77"
+    },
+    "dense-stock": {
+      "scenario": "dense",
+      "frame": "dense-stock.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "ac44a96531be6af91577c169678f27a2b5ecae45171306aec6e6f7e253158d80"
+    },
+    "dense-infinite": {
+      "scenario": "dense",
+      "frame": "dense-infinite.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "81f1f3025e5692226485c8b5c908f7357a6965c81098330d163e07bcbb0a2d0d"
+    },
+    "dense-after": {
+      "scenario": "dense",
+      "frame": "dense-after.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "4cf11c00e9369901329a90a6e531f719503a1f83987925fbeafc729afd5c27ed"
+    },
+    "dense-free-after": {
+      "scenario": "dense",
+      "frame": "dense-free-after.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "c0788394d61da85cbd46d38bdd4aa1e69a4a5852a413fc6a655db6938dd22011"
+    },
+    "devices": {
+      "scenario": "panels",
+      "frame": "devices.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "bb04de2c3e6dfccac12fa09d69d425e35d2a2f67639bf13d67e6143b9895cd94"
+    },
+    "guide-de_de": {
+      "scenario": "modules+locales",
+      "frame": "guide-de_de.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "4022424db4110994f56ac96be4f330ee3f4d204221a90319b9dd6c904f3f5ded"
+    },
+    "unfit-de_de": {
+      "scenario": "modules+locales",
+      "frame": "unfit-de_de.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f1af354e67412eab2837a0bdd83c1055a1cdbadac29202f126d2beb6754012a7"
+    },
+    "install-de_de": {
+      "scenario": "pocket+locales",
+      "frame": "install-de_de.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "9711d28abce34986ba0c2936835f226f3e3fa2558b62df36f617b6cda91cb394"
+    },
+    "convert-de_de": {
+      "scenario": "pocket+locales",
+      "frame": "convert-de_de.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "bf899d97a6a67722c708738aeeab67b99dcbae5d14b15da215a9cb5a310b00a0"
+    },
+    "handover-de_de": {
+      "scenario": "pocket+locales",
+      "frame": "handover-de_de.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "a61215927e1089c514c73b4f7e669b40799477867955beda26d21ac9cd294c2c"
+    },
+    "list-de_de": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-de_de.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "dfb0fd5b4a72cfb237d5a47b5eb4377851ce9095d4567a3924a0322e88e8caf1"
+    },
+    "guide-en_us": {
+      "scenario": "modules+locales",
+      "frame": "guide-en_us.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "5386ecbb882bd78e0260bb9baed74721414253081d494cfec6e067248e1d9cf3"
+    },
+    "unfit-en_us": {
+      "scenario": "modules+locales",
+      "frame": "unfit-en_us.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "4c083b9e88bd76bd1883059180163b3055cb7c313817f277925af6bca5c55827"
+    },
+    "install-en_us": {
+      "scenario": "pocket+locales",
+      "frame": "install-en_us.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "506842b30c6f6371b8325bf5a544ec6d500a6b6d6973c8782a8b68586e136e3f"
+    },
+    "convert-en_us": {
+      "scenario": "pocket+locales",
+      "frame": "convert-en_us.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "dc25e3936214e7218bed3a21ffa50538afa62eccf40b86876a68d82f712d7e1b"
+    },
+    "handover-en_us": {
+      "scenario": "pocket+locales",
+      "frame": "handover-en_us.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "ba0fa8b0ec3968e6120ec5cb82a9fb37cfad5cd25411df41819ac3b3047636db"
+    },
+    "list-en_us": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-en_us.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "1ed029cff65b86bc8ad15c59fd97e27bc8f4e951918d543be4188266adabfac9"
+    },
+    "guide-es_es": {
+      "scenario": "modules+locales",
+      "frame": "guide-es_es.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "abbaafc5615262fc02ae943c6fa3351f768398959eaa742c8865a2daebb679af"
+    },
+    "unfit-es_es": {
+      "scenario": "modules+locales",
+      "frame": "unfit-es_es.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d9f543a62538c34fe61aba6280f558decbfc52c73fb992ed6564833ad4c1944b"
+    },
+    "install-es_es": {
+      "scenario": "pocket+locales",
+      "frame": "install-es_es.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "eee641c04a9dd2ded9bac607b8a923e8ee6003e3c6a8eb581950b6eebd914258"
+    },
+    "convert-es_es": {
+      "scenario": "pocket+locales",
+      "frame": "convert-es_es.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "d99efc07a8ca629cb90d10bc0c480874eec98297ed4c0b1f2903c7cb172aa724"
+    },
+    "handover-es_es": {
+      "scenario": "pocket+locales",
+      "frame": "handover-es_es.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "adebd6ccbff87615f2e45b6e3af2f1dc683e9a08f8dacd4cc1f90be4df248c27"
+    },
+    "list-es_es": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-es_es.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "a99d3125d4bed1951c1a7af0e91b36f0804293564d2390a7958c0b75c5ce55aa"
+    },
+    "guide-fr_fr": {
+      "scenario": "modules+locales",
+      "frame": "guide-fr_fr.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8c0cdfc5d289a12f1049297d3c6a21e824854ccde5baa8d172546124cdcd2360"
+    },
+    "unfit-fr_fr": {
+      "scenario": "modules+locales",
+      "frame": "unfit-fr_fr.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "bafcc82ac6e609019a36a4818d525d449a58641f1a5f0fe393d6e69675f85e7e"
+    },
+    "install-fr_fr": {
+      "scenario": "pocket+locales",
+      "frame": "install-fr_fr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "8fc706cf8996ab2cd1d8e89fe5604cc979cdf7e716eeb365559aa818f70ef0dd"
+    },
+    "convert-fr_fr": {
+      "scenario": "pocket+locales",
+      "frame": "convert-fr_fr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "a753fb440d99624bb5f40dd0677f65d5dd5edc24279e35b06b3010b91ed643bf"
+    },
+    "handover-fr_fr": {
+      "scenario": "pocket+locales",
+      "frame": "handover-fr_fr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "9e163a66cb7f6ed1396a633d33266df7eb105b4088ddb56bd83bfe566c444cff"
+    },
+    "list-fr_fr": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-fr_fr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "0b100d6680e4c3111a8f00fd9431dcecf0bccce81ea2105844ef6cf4f4043d9c"
+    },
+    "guide-ja_jp": {
+      "scenario": "modules+locales",
+      "frame": "guide-ja_jp.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "037526960b607a21dcd9fa415394481cf047ef71a986d6f93f6a8a4860e2b981"
+    },
+    "unfit-ja_jp": {
+      "scenario": "modules+locales",
+      "frame": "unfit-ja_jp.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d427939d9b14754c2ea493690caddc8500a76a59dedb53c6621a288604aee7a2"
+    },
+    "install-ja_jp": {
+      "scenario": "pocket+locales",
+      "frame": "install-ja_jp.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "0e8ed135232304bc3425445eadc1df64dda53df996d8c407b04cfe44da23858c"
+    },
+    "convert-ja_jp": {
+      "scenario": "pocket+locales",
+      "frame": "convert-ja_jp.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "a77560af33a15ed1aa022cc9997af1e7194c46ecf66a4341294c5c9d659fe07e"
+    },
+    "handover-ja_jp": {
+      "scenario": "pocket+locales",
+      "frame": "handover-ja_jp.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "10e590086aec0b87a95e52b20c8f360acd45856a7325042a67bec75541091ebd"
+    },
+    "list-ja_jp": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-ja_jp.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "afb82f60205d2d74d22a02de5960b8d86336cc2f1023ebc763028573687b2cd6"
+    },
+    "guide-ko_kr": {
+      "scenario": "modules+locales",
+      "frame": "guide-ko_kr.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "dd5e41fffdaa9df1bdffc0f3c0e037eb5ce416eac7f471d84eefbd39aa53eeb3"
+    },
+    "unfit-ko_kr": {
+      "scenario": "modules+locales",
+      "frame": "unfit-ko_kr.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8476bb9ab1971667dce8c66d441ac1515b61833663b9cf0031d9d03e73bb2005"
+    },
+    "install-ko_kr": {
+      "scenario": "pocket+locales",
+      "frame": "install-ko_kr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "8a1a5b7a08b9ee6cc8281e1846ebab7234454651d3aeec50d7beb7546590f164"
+    },
+    "convert-ko_kr": {
+      "scenario": "pocket+locales",
+      "frame": "convert-ko_kr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "4720c3f439fa09bce7796afb95d4208b694ffaf54c1e73532627bf922a088218"
+    },
+    "handover-ko_kr": {
+      "scenario": "pocket+locales",
+      "frame": "handover-ko_kr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "a7b4542092f9a1fcabfa3b89bcdc21001f6a01e031a6b49f1a31b2c944e3abd5"
+    },
+    "list-ko_kr": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-ko_kr.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "ce41454a0ccaa281d5226fd358759877a27f16846bafa75b4ab0b7d13acc9aab"
+    },
+    "guide-pt_br": {
+      "scenario": "modules+locales",
+      "frame": "guide-pt_br.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "fb517dde937435bd6a7492d6f145b5232db24946bfa0948bca9b4ce3b063ccfa"
+    },
+    "unfit-pt_br": {
+      "scenario": "modules+locales",
+      "frame": "unfit-pt_br.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "48f24cfb61a816b49ad30804600373bd6bbe8a6c3b6b5c8ebc6563eb0d97c46c"
+    },
+    "install-pt_br": {
+      "scenario": "pocket+locales",
+      "frame": "install-pt_br.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "d19084f893d2029ead9340cbc040657497a2332dbe9de34eeb86290ae3cca188"
+    },
+    "convert-pt_br": {
+      "scenario": "pocket+locales",
+      "frame": "convert-pt_br.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "4be6845aedcc8b42967b95708e6e50fb51512921b19beced973947f94094b522"
+    },
+    "handover-pt_br": {
+      "scenario": "pocket+locales",
+      "frame": "handover-pt_br.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "2eb2d7313af845def2e71a625430fa170b42d427c6d6323cdbae44fd7733c10c"
+    },
+    "list-pt_br": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-pt_br.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "230b894098df54b4d6633f8259810ba958872a84637dc551a81e4dd1beac5153"
+    },
+    "guide-ru_ru": {
+      "scenario": "modules+locales",
+      "frame": "guide-ru_ru.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f93f2d0dcfb250d1b14fc015eca7dab8d87e24077d91888b80419a03a1fa041d"
+    },
+    "unfit-ru_ru": {
+      "scenario": "modules+locales",
+      "frame": "unfit-ru_ru.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "22bb6ec70381e849d34a8d5b68dc0d8a192bce28939585e8c008296aceb80d19"
+    },
+    "install-ru_ru": {
+      "scenario": "pocket+locales",
+      "frame": "install-ru_ru.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "245f6dcc5babc0d6790d20e1b549787f505d581708de887db170ed0c97c69d3c"
+    },
+    "convert-ru_ru": {
+      "scenario": "pocket+locales",
+      "frame": "convert-ru_ru.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "b940e3c21d4556bd7df5dcc2afd042bca563a78abf3d03f588c4c245685ea1bc"
+    },
+    "handover-ru_ru": {
+      "scenario": "pocket+locales",
+      "frame": "handover-ru_ru.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "1a751335e07868aa2addb0a1debe1a773b6385c1cc266fac5d4480c2d6561bae"
+    },
+    "list-ru_ru": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-ru_ru.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "882621cd27dfb04030af424e7e409476de02d3baebd6c7949a74b4d8d1cc2bda"
+    },
+    "guide-zh_cn": {
+      "scenario": "modules+locales",
+      "frame": "guide-zh_cn.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "ee52a6191f2b80e3ca37b650ae276a3f1b66bcb617459cfd75bc56592d4fbbbc"
+    },
+    "unfit-zh_cn": {
+      "scenario": "modules+locales",
+      "frame": "unfit-zh_cn.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "2b7761a681e89583ba075717559d7a3c02d12cf0ed38e7e717af8d68bd53b280"
+    },
+    "install-zh_cn": {
+      "scenario": "pocket+locales",
+      "frame": "install-zh_cn.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "cef2f9c367b1fbc21bca080f1536c243df3bf87f7db6ed86bcf04a7c352ab4ed"
+    },
+    "convert-zh_cn": {
+      "scenario": "pocket+locales",
+      "frame": "convert-zh_cn.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "185f6c2deccb8a71b722ea0d0c04207eafbd9fd643b17a7e7a0f9b43a9021bf2"
+    },
+    "handover-zh_cn": {
+      "scenario": "pocket+locales",
+      "frame": "handover-zh_cn.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "cf494b0ce097b6f70892696a9fc8c12b02e60651ef3705f4b5f7ddb55a4f9f8e"
+    },
+    "list-zh_cn": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-zh_cn.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "9438d5bcb757f09e7732f209ea25f585236e296cfea3fe316ba1a6e2d9d23d5b"
+    },
+    "guide-zh_tw": {
+      "scenario": "modules+locales",
+      "frame": "guide-zh_tw.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "342e219dfe873c9f9ba6f7c54fd10df699e512e61dbd268d1efffd4ceef12151"
+    },
+    "unfit-zh_tw": {
+      "scenario": "modules+locales",
+      "frame": "unfit-zh_tw.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9249bd48e7e5d47fc70208be7d705402566ab3c213472f3b862d42698d4fc15a"
+    },
+    "install-zh_tw": {
+      "scenario": "pocket+locales",
+      "frame": "install-zh_tw.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "b7785016bc925c6d69e22bf22983cc214639db8ab3e004d8986e1f1a1643b9f4"
+    },
+    "convert-zh_tw": {
+      "scenario": "pocket+locales",
+      "frame": "convert-zh_tw.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "9c7d8a31e2a84875d15291680e22fb9f1972e406d79885fc2d4f0002718c6029"
+    },
+    "handover-zh_tw": {
+      "scenario": "pocket+locales",
+      "frame": "handover-zh_tw.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "5b046e44e42a9570dc57d509eb96b66551ec20d0973dc5450024948682da1cc0"
+    },
+    "list-zh_tw": {
+      "scenario": "loadout+bot+locales",
+      "frame": "list-zh_tw.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "e77e1dd84553eeb57f4d3208115bb513d14235277e6d18f8e3e94cb4b09c394a"
+    }
+  },
+  "before": {
+    "install": {
+      "scenario": "ward",
+      "frame": "install.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "cfcd943249c7d322dc79b6e849251c6cc5879993d190c6cacb6300ffe0b5a1cf"
+    },
+    "installed": {
+      "scenario": "ward",
+      "frame": "installed.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "ce17a6f9af71bbf77062115e77d9638a45c8880f5ad800565834fdb7cd4cd138"
+    },
+    "creative": {
+      "scenario": "ward",
+      "frame": "creative.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "989f0a7de6b802dd2be1a6c5311db384d65494e07de53a685194a7b95593fe0e"
+    },
+    "smith": {
+      "scenario": "ward",
+      "frame": "smith.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b1033aef3aac32d28c0c463e5794b2de5d059319bd70cc514527eef09e04ed34"
+    }
+  },
+  "interface": [
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "preview-edge",
+      "xywh": [
+        285,
+        168,
+        9,
+        552
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "preview-base",
+      "xywh": [
+        285,
+        720,
+        402,
+        9
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "preview-controls",
+      "xywh": [
+        300,
+        183,
+        99,
+        30
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "scroll-arrow",
+      "xywh": [
+        713,
+        336,
+        288,
+        18
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "list-edge",
+      "xywh": [
+        695,
+        312,
+        6,
+        412
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "material-edge",
+      "xywh": [
+        1029,
+        306,
+        288,
+        9
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "action-edge",
+      "xywh": [
+        1029,
+        633,
+        288,
+        9
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "confirm-top",
+      "xywh": [
+        1152,
+        657,
+        144,
+        6
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "jei-install",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "jei-install",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "jei-install",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "conversion",
+      "other": "jei-conversion",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "conversion",
+      "other": "jei-conversion",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "conversion",
+      "other": "jei-conversion",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "installed",
+      "other": "jei-installed",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "installed",
+      "other": "jei-installed",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "installed",
+      "other": "jei-installed",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "switch",
+      "other": "jei-switch",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "switch",
+      "other": "jei-switch",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "switch",
+      "other": "jei-switch",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    }
+  ]
+}

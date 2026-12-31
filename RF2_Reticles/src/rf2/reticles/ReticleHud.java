@@ -60,7 +60,7 @@ public final class ReticleHud {
             String prefix="rf2.gun."+id.m_135815_()+".";
             String state=switch (id.m_135815_()) {
                 case "mkap97" -> auto?"sticky":"bounce";
-                case "nano_gl" -> auto?"rebound":"impact";
+                case "nano_gl" -> auto?(NanoFuse.fitted(stack)?"short":"rebound"):"impact";
                 case "assault_rifle" -> auto?"auto":"burst";
                 case "silenced_smg" -> auto?"auto":"semi";
                 default -> null;
@@ -150,6 +150,7 @@ public final class ReticleHud {
         pending = -1;
         processed = null;
         if (index < 0 || scoped) return;
+        if(index==24 && NanoSight.reticle(event))return;
         int height = switch (index) {
             case 0 -> 42;
             case 8,10 -> 32;

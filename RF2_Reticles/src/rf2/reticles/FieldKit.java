@@ -1,7 +1,6 @@
 package rf2.reticles;
 
 import com.tacz.guns.api.entity.IGunOperator;
-import com.tacz.guns.init.ModCreativeTabs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +20,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
@@ -55,10 +53,12 @@ public final class FieldKit {
         SHOCK("shock_grenade",31,0xff67cbff),
         PACK("satchel",70,0xffef8d84),
         SPIDER("spider_bomb",0,0xff79e3d1),
-        DUEL("spider_bomb_pvp",0,0xffff7666);
+        DUEL("spider_bomb_pvp",0,0xffff7666),
+        CONTACT("satchel_contact",0,0xffc3a1ff);
         public final String id;
         public final int fuse,color;
         Kind(String name,int time,int rgb){id=name;fuse=time;color=rgb;}
+        public boolean pack(){return this==PACK || this==CONTACT;}
         public boolean pin(){return this==FRAG || this==FIRE || this==SHOCK;}
         public boolean spider(){return this==SPIDER || this==DUEL;}
         public Item item(){
@@ -66,6 +66,7 @@ public final class FieldKit {
                 case FRAG -> FRAG_ITEM.get(); case FIRE -> FIRE_ITEM.get();
                 case SHOCK -> SHOCK_ITEM.get(); case PACK -> CHARGE.get();
                 case SPIDER -> HUNTER.get(); case DUEL -> DUELIST.get();
+                case CONTACT -> SENSOR.get();
             };
         }
         Component title(){return Component.m_237115_("item.rf2_reticles."+id);}
@@ -73,7 +74,16 @@ public final class FieldKit {
     static final Kind[] TYPES_IN_ORDER=Kind.values();
     public static final RegistryObject<Item> CHARGE=item(Kind.PACK), FRAG_ITEM=item(Kind.FRAG),
             FIRE_ITEM=item(Kind.FIRE), SHOCK_ITEM=item(Kind.SHOCK),
-            HUNTER=item(Kind.SPIDER), DUELIST=item(Kind.DUEL);
+            HUNTER=item(Kind.SPIDER), DUELIST=item(Kind.DUEL), SENSOR=item(Kind.CONTACT);
+    public static final RegistryObject<Item> CORE=component("refit_core"),
+            FUSE=component("short_fuse"),GUIDE=component("trajectory_module");
+    private static RegistryObject<Item> component(String id){
+        return ITEMS.register(id,()->new Item(new Item.Properties().m_41487_(16)){
+            @Override public void m_7373_(ItemStack s,Level level,List<Component> lines,TooltipFlag flag){
+                lines.add(Component.m_237115_("item.rf2_reticles."+id+".desc"));
+            }
+        });
+    }
     static final int PULL_TICKS=11;
     public static final RegistryObject<EntityType<Satchel>> PROJECTILE=TYPES.register("satchel",()->
         EntityType.Builder.<Satchel>m_20704_(Satchel::new,MobCategory.MISC).m_20699_(.25f,.25f)
@@ -89,13 +99,15 @@ public final class FieldKit {
     static final RegistryObject<SoundEvent> CAST=sound("cast"),ATTACH=sound("attach"),SKIP=sound("skip"),
         PIN=sound("pin"),ARC=sound("arc"),SWITCH=sound("select"),SPRING=sound("spring"),SERVO=sound("servo"),
         RAIL_WARNING=sound("rail_warning");
-    static final ForgeConfigSpec.ConfigValue<String> EQUIPPED;
+    static final ForgeConfigSpec.ConfigValue<String> EQUIPPED,TRAJECTORY;
     private static final ForgeConfigSpec CLIENT;
     static {
         var builder=new ForgeConfigSpec.Builder();
         EQUIPPED=builder.comment("Hold the RF2 throw key to change this setting. An empty selection never spends a different item.")
                 .defineInList("equipped","auto",java.util.stream.Stream.concat(java.util.stream.Stream.of("auto"),
                     java.util.Arrays.stream(TYPES_IN_ORDER).map(k->k.id)).toList());
+        TRAJECTORY=builder.comment("Nano GL sight with the trajectory module installed. full, contact or off.")
+                .defineInList("trajectory","full",List.of("full","contact","off"));
         CLIENT=builder.build();
     }
     private static RegistryObject<Item> item(Kind k){return ITEMS.register(k.id,()->k.spider()?new SpiderItem(k):new ThrowableItem(k));}
@@ -109,7 +121,8 @@ public final class FieldKit {
         context.registerConfig(ModConfig.Type.CLIENT,CLIENT,"rf2-armory-client.toml");
         IEventBus bus=context.getModEventBus();
         ITEMS.register(bus);TYPES.register(bus);SOUNDS.register(bus);EFFECTS.register(bus);
-        bus.addListener(FieldKit::creative);
+        GunCatalog.register(bus);
+        RefitCore.register(bus);
         bus.addListener(SpiderBomb::attributes);
         DualPistols.NET.registerMessage(4,Cast.class,(a,b)->{b.m_130068_(a.kind);b.writeBoolean(a.held);},
                 b->new Cast(b.m_130066_(Kind.class),b.readBoolean()),(m,ctx)->{
@@ -131,10 +144,6 @@ public final class FieldKit {
             var c=ctx.get();
             c.enqueueWork(()->FieldClient.gesture(m));c.setPacketHandled(true);
         },Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-    }
-    static void creative(BuildCreativeModeTabContentsEvent e) {
-        if(ModCreativeTabs.AMMO_TAB!=null && ModCreativeTabs.AMMO_TAB.isPresent() && e.getTab()==ModCreativeTabs.AMMO_TAB.get())
-            for(Kind kind:TYPES_IN_ORDER)e.accept(kind::item);
     }
     public record Cast(Kind kind,boolean held) {}
     public record Gesture(int actor,Kind kind,InteractionHand hand,boolean quick,boolean cancel) {}
@@ -219,8 +228,9 @@ public final class FieldKit {
             item.m_41619_() || busy(p) || p.m_36335_().m_41519_(kind.item()))return false;
         if(kind.spider()){
             if(!SpiderBomb.launch(level,p,item))return false;
-        } else if(kind==Kind.PACK) {
+        } else if(kind.pack()) {
             var charge=new Satchel(PROJECTILE.get(),p,level);
+            if(kind==Kind.CONTACT && !charge.configure(level,p))return false;
             charge.m_37251_(p,p.m_146909_(),p.m_146908_(),-2.4f,1.03f,.35f);
             if(!level.m_7967_(charge))return false;
         } else {
@@ -231,7 +241,7 @@ public final class FieldKit {
         if(!p.m_150110_().f_35937_)item.m_41774_(1);
         int delay=ArmoryRules.ticks("throw",kind.pin()?"grenade_ticks":"device_ticks");
         for(Kind k:TYPES_IN_ORDER)p.m_36335_().m_41524_(k.item(),delay);
-        play(level,p.m_20182_(),CAST,.89f,kind==Kind.PACK?1:1.09f);
+        play(level,p.m_20182_(),CAST,.89f,kind.pack()?1:1.09f);
         p.m_21011_(hand,true);
         return true;
     }

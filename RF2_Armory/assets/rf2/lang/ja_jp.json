@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "RF2 武器庫",
-  "pack.rf2.desc": "RF2 の作業台、銃器14種、投擲武器6種と各種弾薬。",
+  "pack.rf2.desc": "RF2 の作業台、銃器14種、投擲武器7種と各種弾薬。",
   "rf2.gun.pistol": "RF2 制式拳銃",
   "rf2.gun.pistol.desc": "警備員のホルスターにも鉱夫の腰にも、見慣れた一丁がある。",
   "rf2.block.armory": "RF2 兵器作業台",
-  "rf2.block.armory.desc": "RF2 の装備と弾薬を製作する。",
+  "rf2.block.armory.desc": "RF2 装備と弾薬を製作できる。改装コアを取り付けると改装が可能になる。",
   "rf2.tab.ammo": "弾薬・投擲武器",
   "rf2.gun.nicw": "NICW ナノテク個人戦闘火器",
   "rf2.gun.nicw_gl": "NICW · 榴弾",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "消音SMG · フルオート",
   "rf2.tab.machine_guns": "短機関銃・機関銃",
   "rf2.gun.nicw.rifle": "NICW · ライフル",
-  "rf2.gun.nicw.launcher": "NICW · 榴弾"
+  "rf2.gun.nicw.launcher": "NICW · 榴弾",
+  "rf2.gun.nano_gl.short": "Nano GL · 跳弾（短時間）"
 }

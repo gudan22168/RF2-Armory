@@ -1,5 +1,5 @@
 {
   "whitelist": [
-    "^rf2:.*$"
+    "^rf2:(?!ammo/(?:short_fuse|trajectory_module)$).*$"
   ]
 }

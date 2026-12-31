@@ -25,7 +25,7 @@ abstract class FieldModel {
             rf2$checked=true;
             rf2$field=FieldPose.create((BedrockGunModel)(Object)this,stack);
         }
-        if(rf2$field!=null)rf2$field.apply(stack,ctx);
+        if(rf2$field!=null)rf2$field.apply(stack,ctx,pose);
     }
     @Inject(method=RF2_FIELD_RENDER,at=@At("RETURN"))
     private void rf2$restoreMotion(CallbackInfo ci) {

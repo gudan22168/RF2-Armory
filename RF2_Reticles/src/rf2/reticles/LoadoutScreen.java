@@ -1,221 +1,246 @@
 package rf2.reticles;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-
 import org.lwjgl.glfw.GLFW;
 import rf2.reticles.FieldKit.Kind;
+import static rf2.reticles.FieldPanel.*;
 
-/** Hold one remappable key, move towards a slot or scroll, release to equip.
- * Dismissing this screen never sends a throw packet. */
+/** Release leaves the selector open. Track row identity across folds and inventory updates. */
 final class LoadoutScreen extends Screen {
-    // Clockwise from north. Keep the four original cardinal shortcuts.
-    private static final int[] ORDER={0,1,5,2,4,3},SECTOR={0,1,3,5,4,2};
-    private static final int[] X={0,1,1,0,-1,-1},Y={-2,-1,1,2,1,-1};
-    private final int equipped;
-    private int selected;
-    private int stockTick=Integer.MIN_VALUE,visible;
-    private boolean lostSelection;
-    private final int[] quantities=new int[ORDER.length];
-    private final ItemStack[] icons=new ItemStack[ORDER.length];
-    private int lastX=Integer.MIN_VALUE,lastY=Integer.MIN_VALUE;
-    private boolean committed;
-    LoadoutScreen(Kind equipped){
-        super(Component.m_237115_("screen.rf2_reticles.loadout"));
-        this.equipped=selected=equipped.ordinal();
+    private enum Row {
+        FRAG(Kind.FRAG,"frag_grenade"), FIRE(Kind.FIRE,"fire_grenade"), SHOCK(Kind.SHOCK,"shock_grenade"),
+        PACKS(null,"packs"), TIMER(Kind.PACK,"timed"), CONTACT(Kind.CONTACT,"contact"),
+        SPIDERS(null,"spider"), HUNTER(Kind.SPIDER,"hunter"), DUEL(Kind.DUEL,"duel");
+        final Kind kind;final String label;
+        Row(Kind kind,String label){this.kind=kind;this.label=label;}
+        Row parent(){return kind==null?null:kind.pack()?PACKS:kind.spider()?SPIDERS:null;}
+        boolean open(){return this==PACKS?packs:spiders;}
     }
-    // Keep the clock positions stable when stock changes. Empty sectors do
-    // not draw, respond to shortcuts, or receive mouse/scroll focus.
-    private boolean refresh(boolean force){
+    private static final Row[] ORDER=Row.values();
+    private static boolean packs=true,spiders=true;
+    private final List<Row> rows=new ArrayList<>(9);
+    private final int[] counts=new int[FieldKit.TYPES_IN_ORDER.length];
+    private final Kind equipped;
+    private Row focus;
+    private int stock=-1,scroll,mouseX=Integer.MIN_VALUE,mouseY=Integer.MIN_VALUE;
+    private boolean lost,closed;
+    LoadoutScreen(Kind current){
+        super(Component.m_237115_("screen.rf2_reticles.loadout"));equipped=current;
+    }
+    private int count(Kind k){return counts[k.ordinal()];}
+    private int variants(Row group){
+        int n=0;
+        for(var r:ORDER)if(r.parent()==group && count(r.kind)>0)n++;
+        return n;
+    }
+    private boolean refresh(){
         var p=f_96541_.f_91074_;
         if(!FieldClient.canMount(p))return false;
-        if(!force && stockTick==p.f_19797_)return visible!=0;
-        boolean first=stockTick==Integer.MIN_VALUE;
-        stockTick=p.f_19797_;
-        visible=0;
-        for(int n:ORDER){
-            var kind=FieldKit.TYPES_IN_ORDER[n];
-            quantities[n]=FieldClient.amount(p,kind);
-            if(quantities[n]>0){
-                visible|=1<<SECTOR[n];
-                if(icons[n]==null)icons[n]=new ItemStack(kind.item());
-            }
+        int mask=0;
+        for(Kind k:FieldKit.TYPES_IN_ORDER){
+            counts[k.ordinal()]=FieldClient.amount(p,k);
+            if(count(k)>0)mask|=1<<k.ordinal();
         }
-        if(visible==0)return false;
-        if(quantities[selected]<=0){
-            selected=ORDER[Integer.numberOfTrailingZeros(visible)];
-            // No silent reassignment if the selected stack vanishes under
-            // the cursor. Require a fresh gesture to commit another choice.
-            lostSelection=!first;
+        if(mask==0)return false;
+        if(stock!=mask){
+            boolean first=stock==-1;stock=mask;
+            rebuild();
+            if(first){
+                for(var r:ORDER)if(r.kind==equipped && count(equipped)>0)focus=rows.contains(r)?r:r.parent();
+                if(focus==null)focus=rows.get(0);
+            }else{
+                // The same screen coordinate can now refer to a different item.
+                lost=true;
+                if(!rows.contains(focus))focus=null;
+            }
+            reveal();
         }
         return true;
     }
-    private void choose(int index){
-        if(quantities[index]>0){selected=index;lostSelection=false;}
+    private void rebuild(){
+        rows.clear();
+        for(var r:ORDER)if(r.kind==null?variants(r)>0:count(r.kind)>0 && (r.parent()==null || r.parent().open()))rows.add(r);
+        scroll=Math.max(0,Math.min(scroll,rows.size()-capacity()));
     }
-    private void cycle(int by){
-        if(!refresh(true))return;
-        for(int step=1;step<=ORDER.length;step++){
-            int s=Math.floorMod(SECTOR[selected]+by*step,ORDER.length);
-            if((visible & 1<<s)!=0){choose(ORDER[s]);return;}
-        }
-    }
-    @Override protected void m_7856_(){
-        super.m_7856_();
-        refresh(true);
-    }
-    @Override public void m_86600_(){
-        if(!refresh(true))f_96541_.m_91152_(null);
-    }
-    private int radiusX(){return Math.min(137,f_96543_/2-half()-9);}
-    private int radiusY(){return Math.max(45,Math.min(81,f_96544_/2-66));}
-    private int half(){return Math.min(61,Math.max(45,(f_96543_-38)/6));}
-    private int screenY(){return Math.min(f_96544_/2,f_96544_-66-radiusY());}
-    private int slotX(int sector){return f_96543_/2+X[sector]*radiusX();}
-    private int slotY(int sector){return screenY()+Y[sector]*radiusY()/2;}
-    private void confirm(){
-        if(committed)return;
-        committed=true;
-        var player=f_96541_.f_91074_;
-        if(refresh(true) && !lostSelection){
-            Kind k=FieldKit.TYPES_IN_ORDER[selected];
-            if(!k.id.equals(FieldKit.EQUIPPED.get())){
-                FieldKit.EQUIPPED.set(k.id);
-                FieldKit.EQUIPPED.save();
-            }
-            player.m_5496_(FieldKit.SWITCH.get(),.53f,1);
-            player.m_5661_(Component.m_237110_("message.rf2_reticles.selected",k.title()),true);
-        }
+    @Override protected void m_7856_(){super.m_7856_();if(refresh())reveal();}
+    @Override public void m_86600_(){if(!refresh())m_7379_();}
+    @Override public boolean m_7043_(){return false;}
+    @Override public void m_7379_(){
+        if(closed)return;
+        closed=true;
+        FieldClient.endSelection();
         f_96541_.m_91152_(null);
     }
-    @Override public boolean m_7043_(){return false;}
+    private static final int HEADER=29,INSET=7,FOOT=6;
+    private static final int CANVAS=0xee181818,HOT=0xff444444,LIT=0xff204844,LEAF=0xff222222;
+    private int width(){return Math.min(f_96543_-20,218);}
+    private int left(){return (f_96543_-width())/2;}
+    private int step(){return Math.max(19,Math.min(25,(f_96544_-HEADER-FOOT-12)/ORDER.length));}
+    private int capacity(){return Math.max(1,(f_96544_-HEADER-FOOT-12)/step());}
+    private int height(){return HEADER+FOOT+step()*Math.min(capacity(),rows.size());}
+    // Keep the header and items above a group stationary as it expands or collapses.
+    private int top(){
+        int n=stock==-1?0:Integer.bitCount(stock);
+        if(variants(Row.PACKS)>0)n++;
+        if(variants(Row.SPIDERS)>0)n++;
+        return (f_96544_-HEADER-FOOT-step()*Math.min(capacity(),n))/2;
+    }
+    private boolean closeAt(double x,double y){return over(x,y,left()+width()-26,top()+3,22,21);}
+    private void reveal(){
+        int i=rows.indexOf(focus);
+        if(i>=0)scroll=Math.max(0,Math.min(i,Math.max(scroll,i-capacity()+1)));
+        scroll=Math.min(scroll,Math.max(0,rows.size()-capacity()));
+    }
+    private Row at(double x,double y){
+        int i=(int)(y-top()-HEADER)/step()+scroll;
+        if(y<top()+HEADER || i>=Math.min(rows.size(),scroll+capacity()))return null;
+        return x>=left()+INSET && x<left()+width()-INSET?rows.get(i):null;
+    }
+    private void shift(int by){
+        if(!refresh()){m_7379_();return;}
+        int i=rows.indexOf(focus);
+        focus=rows.get(i<0?(by<0?rows.size()-1:0):Math.floorMod(i+by,rows.size()));
+        lost=false;reveal();
+    }
+    private void toggle(Row group){
+        if(group==Row.PACKS)packs=!packs;else spiders=!spiders;
+        focus=group;lost=false;rebuild();reveal();
+    }
+    private void select(){
+        if(closed || !refresh()){m_7379_();return;}
+        if(lost || focus==null || !rows.contains(focus))return;
+        if(focus.kind==null){toggle(focus);return;}
+        var player=f_96541_.f_91074_;
+        Kind k=focus.kind;
+        if(count(k)==0)return;
+        if(!k.id.equals(FieldKit.EQUIPPED.get())){
+            FieldKit.EQUIPPED.set(k.id);FieldKit.EQUIPPED.save();
+        }
+        player.m_5496_(FieldKit.SWITCH.get(),.48f,1);
+        player.m_5661_(Component.m_237110_("message.rf2_reticles.selected",k.title()),true);
+        m_7379_();
+    }
     @Override public boolean m_6050_(double x,double y,double d){
-        if(d!=0)cycle(d<0?1:-1);
+        if(d!=0)shift(d<0?1:-1);
         return true;
     }
+    @Override public boolean m_6375_(double x,double y,int button){
+        if(button!=0)return true;
+        if(!refresh()){m_7379_();return true;}
+        if(closeAt(x,y)){m_7379_();return true;}
+        var hit=at(x,y);
+        if(hit==null)return true;
+        focus=hit;
+        if(lost){lost=false;return true;}
+        select();return true;
+    }
     @Override public boolean m_7933_(int key,int scan,int mods){
-        if(key==GLFW.GLFW_KEY_ESCAPE){f_96541_.m_91152_(null);return true;}
+        if(key==GLFW.GLFW_KEY_ESCAPE){m_7379_();return true;}
         if(FieldClient.CAST.m_90832_(key,scan))return true;
-        if(!refresh(true)){f_96541_.m_91152_(null);return true;}
+        if(!refresh()){m_7379_();return true;}
         switch(key){
-            case GLFW.GLFW_KEY_UP,GLFW.GLFW_KEY_W -> choose(0);
-            case GLFW.GLFW_KEY_D -> choose(1);
-            case GLFW.GLFW_KEY_RIGHT -> cycle(1);
-            case GLFW.GLFW_KEY_LEFT -> cycle(-1);
-            case GLFW.GLFW_KEY_TAB -> cycle((mods&GLFW.GLFW_MOD_SHIFT)==0?1:-1);
-            case GLFW.GLFW_KEY_DOWN,GLFW.GLFW_KEY_S -> choose(2);
-            case GLFW.GLFW_KEY_A -> choose(3);
-            case GLFW.GLFW_KEY_ENTER,GLFW.GLFW_KEY_KP_ENTER -> confirm();
+            case GLFW.GLFW_KEY_UP,GLFW.GLFW_KEY_W -> shift(-1);
+            case GLFW.GLFW_KEY_DOWN,GLFW.GLFW_KEY_S -> shift(1);
+            case GLFW.GLFW_KEY_TAB -> shift((mods&GLFW.GLFW_MOD_SHIFT)==0?1:-1);
+            case GLFW.GLFW_KEY_LEFT,GLFW.GLFW_KEY_A -> {
+                if(focus!=null && focus.parent()!=null){focus=focus.parent();lost=false;reveal();}
+                else if(focus!=null && focus.kind==null && focus.open())toggle(focus);
+            }
+            case GLFW.GLFW_KEY_RIGHT,GLFW.GLFW_KEY_D -> {
+                if(focus!=null && focus.kind==null){if(!focus.open())toggle(focus);else shift(1);}
+            }
+            case GLFW.GLFW_KEY_ENTER,GLFW.GLFW_KEY_KP_ENTER,GLFW.GLFW_KEY_SPACE -> select();
             default -> {return super.m_7933_(key,scan,mods);}
         }
         return true;
     }
     @Override public boolean m_7920_(int key,int scan,int mods){
-        if(FieldClient.CAST.m_90832_(key,scan)){confirm();return true;}
-        return super.m_7920_(key,scan,mods);
+        return FieldClient.CAST.m_90832_(key,scan) || super.m_7920_(key,scan,mods);
     }
     @Override public boolean m_6348_(double x,double y,int button){
-        if(FieldClient.CAST.m_90830_(button)){confirm();return true;}
-        return super.m_6348_(x,y,button);
+        return FieldClient.CAST.m_90830_(button) || super.m_6348_(x,y,button);
     }
-    private boolean point(int x,int y){
-        double dx=x-f_96543_/2,dy=y-screenY();
-        if(dx*dx+dy*dy<144)return false;
-        for(int i=0;i<ORDER.length;i++){
-            if((visible & 1<<i)==0)continue;
-            if(Math.abs(x-slotX(i))<half()+2 && Math.abs(y-slotY(i))<=18){
-                choose(ORDER[i]);return true;
+    private static void marker(GuiGraphics g,int x,int y,boolean open,int color){
+        for(int i=0;i<4;i++){
+            if(open){
+                box(g,x+i-4,y+i-2,2,1,color);box(g,x+2-i,y+i-2,2,1,color);
+            }else{
+                box(g,x+i-2,y+i-4,1,2,color);box(g,x+i-2,y+2-i,1,2,color);
             }
         }
-        double angle=Math.atan2(dx*.866/radiusX(),-dy/radiusY());
-        int sector=Math.floorMod((int)Math.round(angle*3/Math.PI),ORDER.length);
-        if((visible & 1<<sector)==0)return false;
-        choose(ORDER[sector]);return true;
     }
-    @Override public boolean m_6375_(double x,double y,int button){
-        if(FieldClient.CAST.m_90830_(button))return true;
-        if(button!=0)return super.m_6375_(x,y,button);
-        if(refresh(true) && point((int)x,(int)y))confirm();
-        return true;
+    private static void check(GuiGraphics g,int x,int y){
+        var d=new FieldDial(g);
+        d.quad(x-5,y,x-2,y+3,x-1,y+2,x-4,y-1,ACCENT);
+        d.quad(x-2,y+3,x+4,y-3,x+3,y-4,x-3,y+2,ACCENT);
+        d.finish();
     }
-    private void center(GuiGraphics g,String text,int x,int y,int color) {
-        FieldClient.fitted(g,text,x,y,Math.min(f_96543_-16,230),color,true);
+    private void header(GuiGraphics g,int l,int t,int w,int h,boolean close){
+        box(g,l+2,t+3,w,h,0x55000000);
+        box(g,l,t,w,h,CANVAS);
+        box(g,l,t,w,1,0xff696969);
+        box(g,l+INSET,t+25,w-2*INSET,1,0xff454545);
+        var d=new FieldDial(g);
+        d.mark(l+11,t+8,10,ALERT);
+        d.finish();
+        text(g,tr("loadout"),l+29,t+9,w-61,PAPER);
+        int end=l+w-15;
+        if(close)box(g,end-8,t+5,16,16,0xff474747);
+        for(int j=-3;j<=3;j++){
+            box(g,end+j,t+13+j,1,1,close?PAPER:MUTED);
+            box(g,end+j,t+13-j,1,1,close?PAPER:MUTED);
+        }
     }
-    private static String tr(String key){return Component.m_237115_("screen.rf2_reticles."+key).getString();}
-    private void panels(GuiGraphics g,int cx,int cy,int sy){
-        var f=new FieldDial(g);
-        int half=half();
-        int title=Math.min(94,Math.max(56,f_96547_.m_92895_(tr("loadout"))/2+27));
-        f.plate(cx-title-3,sy-5,cx+title-3,sy+12,6,FieldDial.EDGE,0xf3292422,0xf4100c0d);
-        f.mark(cx-title+6,sy-2,11,0xffe84f3b);
-        f.mark(cx+title-16,sy-2,11,0xffe84f3b);
-        f.bar(cx-title-38,sy+3,cx-title-4,sy+4,0,FieldDial.EDGE);
-        f.bar(cx+title+4,sy+3,cx+title+38,sy+4,0,FieldDial.EDGE);
-        f.sight(cx,cy,SECTOR[selected],FieldKit.TYPES_IN_ORDER[selected].color,visible);
-        for(int i=0;i<ORDER.length;i++){
-            if((visible & 1<<i)==0)continue;
-            int n=ORDER[i];
-            int x=slotX(i),y=slotY(i);
-            int h=i==SECTOR[selected]?18:17;
-            boolean active=selected==n;
-            int l=x-half,r=x+half;
-            int slope=X[i]==1?-9:9;
-            int offset=-slope/2;
-            int mark=FieldKit.TYPES_IN_ORDER[n].color;
-            f.plate(l+offset,y-h,r+offset,y+h,slope,
-                active?FieldDial.GOLD:FieldDial.EDGE,
-                active?0xfa584225:0xf0202325,active?0xf5161009:0xeb040509);
-            f.bar(l+offset+2,y-h+2,l+offset+5,y+h-2,slope*.89f,mark);
-            if(active){
-                f.bar(l+offset+1,y+h-2,r+offset-1,y+h,0,FieldDial.GOLD);
-                f.bar(l-offset+2,y-h,r-offset-2,y-h+1,0,FieldDial.GOLD);
+    private void category(GuiGraphics g,Row r,int x,int cy,int w,boolean hot){
+        boolean open=r.open();
+        marker(g,x+13,cy,open,hot?PAPER:MUTED);
+        Row folded=null;
+        if(!open)for(var entry:ORDER)if(entry.kind==equipped && entry.parent()==r && count(equipped)>0)folded=entry;
+        String name=tr(r.label);
+        int space=w-(folded==null?35:113);
+        int end=x+25+Math.min(space,f_96547_.m_92895_(name));
+        text(g,name,x+25,cy-4,space,hot?PAPER:MUTED);
+        if(folded!=null){
+            glyph(g,equipped,x+w-73,cy-8);
+            check(g,x+w-47,cy);
+            right(g,"× "+count(equipped),x+w-9,cy-4,34,ACCENT);
+        }else if(end+17<x+w)box(g,end+8,cy,w+x-end-16,1,hot?RULE:0xff444444);
+    }
+    private void item(GuiGraphics g,Row r,int x,int cy,int w,boolean active){
+        glyph(g,r.kind,x+6,cy-8);
+        text(g,tr(r.label),x+29,cy-4,w-87,active?ACCENT:PAPER);
+        if(active)check(g,x+w-48,cy);
+        right(g,"× "+count(r.kind),x+w-9,cy-4,33,active?ACCENT:PAPER);
+    }
+    @Override public void m_88315_(GuiGraphics g,int mx,int my,float partial){
+        if(closed || rows.isEmpty())return;
+        if(mouseX!=mx || mouseY!=my){
+            var hit=at(mx,my);
+            if(mouseX!=Integer.MIN_VALUE && hit!=null){focus=hit;lost=false;}
+            mouseX=mx;mouseY=my;
+        }
+        int w=width(),l=left(),t=top(),h=height(),step=step(),end=Math.min(rows.size(),scroll+capacity());
+        g.m_280024_(0,0,f_96543_,f_96544_,0x3d080808,0x83080808);
+        header(g,l,t,w,h,closeAt(mx,my));
+        for(int i=scroll;i<end;i++){
+            Row r=rows.get(i);
+            boolean group=r.kind==null,active=r.kind==equipped && !group,hot=r==focus && !lost;
+            int inset=r.parent()==null?0:16;
+            int x=l+INSET+inset,y=t+HEADER+(i-scroll)*step,bw=w-2*INSET-inset;
+            if(inset>0)box(g,l+INSET+12,y,1,step,0xff454545);
+            if(active || hot || !group){
+                int base=active?(hot?0xff275951:LIT):hot?HOT:LEAF;
+                box(g,x,y+1,bw,step-2,base);
+                if(hot || active && inset==0)box(g,x,y+1,2,step-2,active?ACCENT:PAPER);
             }
-            if(equipped==n)f.mark(r-offset-13,y-h-3,7,0xfffa6248);
+            if(group)category(g,r,x,y+step/2,bw,hot);
+            else item(g,r,x,y+step/2,bw,active);
         }
-        f.finish();
-    }
-    private void contents(GuiGraphics g,int i){
-        int n=ORDER[i],x=slotX(i),y=slotY(i),l=x-half(),r=x+half();
-        Kind k=FieldKit.TYPES_IN_ORDER[n];
-        boolean active=selected==n;
-        int qty=quantities[n];
-        var pose=g.m_280168_();pose.m_85836_();
-        try{
-            float size=active?26:23;
-            pose.m_252880_(l+20-size/2,y-size/2,0);
-            pose.m_85841_(size/16,size/16,1);
-            g.m_280480_(icons[n],0,0);
-        }finally{pose.m_85849_();}
-        String name=k.spider()?tr("spider"):k.title().getString();
-        int left=l+35,right=r-7,space=right-left;
-        if(!k.spider() && f_96547_.m_92895_(name)>space*1.22f)name=tr(k.id);
-        FieldClient.fitted(g,name,left,y-11,space,active?FieldDial.GOLD:FieldDial.WHITE,false);
-        String value="×"+qty;
-        int w=f_96547_.m_92895_(value);
-        if(k.spider()){
-            FieldClient.fitted(g,tr(k==Kind.SPIDER?"hunter":"duel"),left,y+2,space-w-2,k.color,false);
-        }
-        g.m_280488_(f_96547_,value,k.spider()?right-w:left,y+2,
-                active?FieldDial.GOLD:0xffd9d8c7);
-    }
-    @Override public void m_88315_(GuiGraphics g,int mouseX,int mouseY,float partial){
-        if(!refresh(false)){f_96541_.m_91152_(null);return;}
-        if(mouseX!=lastX || mouseY!=lastY){
-            if(lastX!=Integer.MIN_VALUE)point(mouseX,mouseY);
-            lastX=mouseX;lastY=mouseY;
-        }
-        int cx=f_96543_/2,cy=screenY(),sy=Math.max(6,cy-radiusY()-55);
-        g.m_280024_(0,0,f_96543_,f_96544_,0xae100f0e,0x89090a0c);
-        panels(g,cx,cy,sy);
-        FieldClient.fitted(g,tr("loadout"),cx,sy,135,FieldDial.WHITE,true);
-        FieldClient.fitted(g,tr("controls"),cx,sy+19,f_96543_-14,0xffeeeae0,true);
-        for(int i=0;i<ORDER.length;i++)if((visible & 1<<i)!=0)contents(g,i);
-        FieldClient.fitted(g,FieldClient.CAST.m_90863_().getString(),cx,cy-4,25,FieldDial.WHITE,true);
-        var kind=FieldKit.TYPES_IN_ORDER[selected];
-        if(kind.spider() && cy+radiusY()+35<=f_96544_-49){
-            center(g,tr(kind==Kind.SPIDER?"hunt_targets":"duel_targets"),cx,cy+radiusY()+24,kind.color);
-        }
+        if(rows.size()>capacity())
+            box(g,l+w-4,t+HEADER+scroll*capacity()*step/rows.size(),1,capacity()*capacity()*step/rows.size(),ACCENT);
     }
 }

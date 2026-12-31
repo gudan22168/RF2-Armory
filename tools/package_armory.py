@@ -14,6 +14,9 @@ from check_armory import run as audit
 def main():
     root = Path(__file__).resolve().parents[1]
     info=json.loads((root/'RF2_Armory/assets/rf2/gunpack_info.json').read_text(encoding='utf-8'))
+    if info['version']=='1.2.0':
+        from field_package import main as package_refits
+        return package_refits()
     base='RF2-Armory-'+info['version']
     target=root/(base+'.zip')
     jar=root/(base+'.jar')

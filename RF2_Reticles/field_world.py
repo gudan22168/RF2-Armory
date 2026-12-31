@@ -7,12 +7,12 @@ world view uses TaCZ player animations for the body and hands.
 import json,math
 from pathlib import Path
 
-NODES=('rf2_action','magazine','feed_cover','feed_belt')
+NODES={0:'rf2_action',1:'magazine',2:'feed_cover',3:'feed_belt',7:'additional_magazine',8:'rf2_drum_gate'}
 GUNS=('assault_rifle','silenced_smg','sniper_rifle','hmg','nano_gl','wasp')
 
 def compile_track(src):
     rows=[]
-    for i,name in enumerate(NODES):
+    for i,name in NODES.items():
         node=src['bones'].get(name,{})
         # Match TaCZ's ModelTranslateListener and writeBedrockRotation.
         # A positive pitch lifts the lid's rear edge at its front pivot.
@@ -36,12 +36,13 @@ def bake(root:Path,dest:Path):
         data=json.loads((root/f'RF2_Armory/data/rf2/data/guns/{gun}.json').read_text('utf8'))
         src=json.loads((root/f'RF2_Armory/assets/rf2/animations/{gun}.animation.json').read_text('utf8'))['animations']
         reload=src['reload_tactical']
-        if reload!=src['reload_empty']:raise ValueError('Separate reload tracks: '+gun)
+        empty=src['reload_empty']
+        extra=compile_track(empty) if reload!=empty else 'null'
         feed=round(data['reload']['feed']['tactical']*1000)
         duration=round(reload['animation_length']*1000)
         shot=round(src['shoot']['animation_length']*1000)
-        parts.append('static FieldPose.Tracks %s(){return new FieldPose.Tracks(%s,%s,%s,%s,%s);}'%(
-                     gun,feed,duration,shot,compile_track(reload),compile_track(src['shoot'])))
+        parts.append('static FieldPose.Tracks %s(){return new FieldPose.Tracks(%s,%s,%s,%s,%s,%s);}'%(
+                     gun,feed,duration,shot,compile_track(reload),compile_track(src['shoot']),extra))
     parts.append('static FieldPose.Tracks lookup(String name){return switch(name){')
     for gun in GUNS:parts.append('case "'+gun+'" -> '+gun+'();')
     parts.append('default -> null;};}}')

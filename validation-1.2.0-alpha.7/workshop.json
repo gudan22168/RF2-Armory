@@ -1,0 +1,191 @@
+{
+  "armory": {
+    "cubes": 313,
+    "meshes": 0,
+    "elements": 313,
+    "faces": 1878,
+    "groups": 14,
+    "textures": 1,
+    "texels": 1048576
+  },
+  "assault_rifle": {
+    "cubes": 279,
+    "meshes": 0,
+    "elements": 279,
+    "faces": 1494,
+    "groups": 18,
+    "textures": 1,
+    "texels": 262144
+  },
+  "fire_grenade": {
+    "cubes": 45,
+    "meshes": 0,
+    "elements": 45,
+    "faces": 180,
+    "groups": 2,
+    "textures": 2,
+    "texels": 4352
+  },
+  "frag_grenade": {
+    "cubes": 41,
+    "meshes": 0,
+    "elements": 41,
+    "faces": 172,
+    "groups": 2,
+    "textures": 2,
+    "texels": 4352
+  },
+  "hmg": {
+    "cubes": 345,
+    "meshes": 0,
+    "elements": 345,
+    "faces": 1785,
+    "groups": 21,
+    "textures": 1,
+    "texels": 262144
+  },
+  "machine_pistol": {
+    "cubes": 251,
+    "meshes": 0,
+    "elements": 251,
+    "faces": 1506,
+    "groups": 20,
+    "textures": 1,
+    "texels": 262144
+  },
+  "mkap97": {
+    "cubes": 407,
+    "meshes": 0,
+    "elements": 407,
+    "faces": 2262,
+    "groups": 22,
+    "textures": 1,
+    "texels": 1048576
+  },
+  "nano_gl": {
+    "cubes": 341,
+    "meshes": 0,
+    "elements": 341,
+    "faces": 1768,
+    "groups": 35,
+    "textures": 1,
+    "texels": 262144
+  },
+  "nano_mp": {
+    "cubes": 826,
+    "meshes": 0,
+    "elements": 826,
+    "faces": 3096,
+    "groups": 44,
+    "textures": 1,
+    "texels": 262144
+  },
+  "nicw": {
+    "cubes": 484,
+    "meshes": 0,
+    "elements": 484,
+    "faces": 2319,
+    "groups": 77,
+    "textures": 1,
+    "texels": 262144
+  },
+  "pistol": {
+    "cubes": 246,
+    "meshes": 0,
+    "elements": 246,
+    "faces": 1476,
+    "groups": 19,
+    "textures": 1,
+    "texels": 262144
+  },
+  "precision_rifle": {
+    "cubes": 326,
+    "meshes": 0,
+    "elements": 326,
+    "faces": 1931,
+    "groups": 21,
+    "textures": 1,
+    "texels": 262144
+  },
+  "railgun": {
+    "cubes": 384,
+    "meshes": 0,
+    "elements": 384,
+    "faces": 2259,
+    "groups": 29,
+    "textures": 1,
+    "texels": 262144
+  },
+  "satchel": {
+    "cubes": 44,
+    "meshes": 0,
+    "elements": 44,
+    "faces": 224,
+    "groups": 0,
+    "textures": 1,
+    "texels": 4096
+  },
+  "satchel_contact": {
+    "cubes": 39,
+    "meshes": 0,
+    "elements": 39,
+    "faces": 199,
+    "groups": 0,
+    "textures": 1,
+    "texels": 4096
+  },
+  "shock_grenade": {
+    "cubes": 46,
+    "meshes": 0,
+    "elements": 46,
+    "faces": 185,
+    "groups": 2,
+    "textures": 2,
+    "texels": 4352
+  },
+  "shotgun": {
+    "cubes": 405,
+    "meshes": 0,
+    "elements": 405,
+    "faces": 2425,
+    "groups": 19,
+    "textures": 1,
+    "texels": 262144
+  },
+  "silenced_smg": {
+    "cubes": 221,
+    "meshes": 0,
+    "elements": 221,
+    "faces": 1197,
+    "groups": 18,
+    "textures": 1,
+    "texels": 262144
+  },
+  "sniper_rifle": {
+    "cubes": 256,
+    "meshes": 0,
+    "elements": 256,
+    "faces": 1379,
+    "groups": 19,
+    "textures": 1,
+    "texels": 262144
+  },
+  "spider_bomb": {
+    "cubes": 28,
+    "meshes": 13,
+    "elements": 41,
+    "faces": 419,
+    "groups": 13,
+    "textures": 1,
+    "texels": 4096
+  },
+  "wasp": {
+    "cubes": 303,
+    "meshes": 0,
+    "elements": 303,
+    "faces": 1563,
+    "groups": 18,
+    "textures": 1,
+    "texels": 262144
+  }
+}

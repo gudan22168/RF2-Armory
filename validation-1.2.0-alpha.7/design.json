@@ -1,0 +1,13 @@
+{
+  "page": "design",
+  "version": "1.2.0-alpha.7",
+  "html": "998b54f3ac399422cb72796f83128555dac9f257806d8d33f66faf82964e49c0",
+  "sha256": "9cad2426fadea4658a76efd59e0fb1d957d57a998337825f6abaaeefbf70dff0",
+  "cases": [
+    "top screen stock and fitted, no missing assets",
+    "all 14 silhouettes, keyboard navigation, wrap",
+    "measured corner points and hits for both target layouts",
+    "seven full resolution captures, 8 review items and clear",
+    "no horizontal overflow 320 – 1440 px, printer layout"
+  ]
+}

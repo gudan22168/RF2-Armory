@@ -34,7 +34,19 @@ import net.minecraftforge.eventbus.api.EventPriority;
 public final class FieldClient {
     private static int hold,downSlot=-1;
     private static Kind previous,downKind;
-    private static final ItemStack[] icons=new ItemStack[FieldKit.TYPES_IN_ORDER.length];
+    private static boolean waitForRelease;
+    static void endSelection(){hold=0;downSlot=-1;waitForRelease=true;}
+    private static boolean physicalPress(){
+        var key=((net.minecraftforge.client.extensions.IForgeKeyMapping)CAST).getKey();
+        long window=Minecraft.m_91087_().m_91268_().m_85439_();
+        int code=key.m_84873_();
+        if(code<0)return false;
+        return switch(key.m_84868_()){
+            case MOUSE -> GLFW.glfwGetMouseButton(window,code)==GLFW.GLFW_PRESS;
+            case KEYSYM -> GLFW.glfwGetKey(window,code)==GLFW.GLFW_PRESS;
+            default -> CAST.m_90857_();
+        };
+    }
     static final KeyMapping CAST=new KeyMapping("key.rf2_reticles.cast",GLFW.GLFW_KEY_B,"key.categories.rf2_reticles");
     private static int count;
     private static String label="";
@@ -58,6 +70,13 @@ public final class FieldClient {
     }
     @Mod.EventBusSubscriber(modid=FieldKit.MOD,value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
     public static final class Load {
+        private static final ResourceLocation FAR=new ResourceLocation(FieldKit.MOD,"item/satchel_contact_far");
+        private static net.minecraft.client.resources.model.BakedModel far;
+        @SubscribeEvent public static void extra(net.minecraftforge.client.event.ModelEvent.RegisterAdditional e){e.register(FAR);}
+        @SubscribeEvent public static void loaded(net.minecraftforge.client.event.ModelEvent.BakingCompleted e){
+            var model=e.getModels().get(FAR);
+            far=model==e.getModelManager().m_119409_()?null:model;
+        }
         @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e) {e.register(CAST);}
         @SubscribeEvent public static void models(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(FieldKit.PROJECTILE.get(),ChargeRenderer::new);
@@ -141,6 +160,11 @@ public final class FieldClient {
         var p=mc.f_91074_;
         boolean pressed=false;
         while(CAST.m_90859_())pressed=true;
+        if(waitForRelease){
+            // A menu releases KeyMapping even while the physical button is held.
+            // Do not turn key repeat or the closing gesture into a quick throw.
+            pressed=false;waitForRelease=physicalPress() || CAST.m_90857_();
+        }
         show=false;
         profile=null;
         if(p==null || handSlot!=p.m_150109_().f_35977_)handSlot=-1;
@@ -157,7 +181,7 @@ public final class FieldClient {
         if(pressed && hold==0){hold=1;downSlot=p.m_150109_().f_35977_;downKind=hand;}
         if(hold>0) {
             // Never reinterpret a held item's gesture after switching hand or slot.
-            if(downSlot!=p.m_150109_().f_35977_ || downKind!=hand)hold=0;
+            if(downSlot!=p.m_150109_().f_35977_ || downKind!=hand)endSelection();
             else if(!CAST.m_90857_()){tap=true;hold=0;}
             else if(++hold>=8){
                 hold=0;
@@ -181,7 +205,6 @@ public final class FieldClient {
             label=CAST.m_90863_().getString();
             quantity="×"+n;
             previous=k;count=n;
-            if(icons[k.ordinal()]==null)icons[k.ordinal()]=new ItemStack(k.item());
         }
         show=hand==null && (n>0 || !"auto".equals(FieldKit.EQUIPPED.get()) || hold>0);
         if(!tap)return;
@@ -195,7 +218,7 @@ public final class FieldClient {
         }
     }
     private enum Mode {
-        DIRECT("nano_gl.impact",false), BOUNCE("nano_gl.rebound",true),
+        DIRECT("nano_gl.impact",false), BOUNCE("nano_gl.rebound",true), SHORT("nano_gl.short",true),
         SCATTER("mkap97.bounce",false), STICKY("mkap97.sticky",true),
         RIFLE("nicw.rifle",false), LAUNCHER("nicw.launcher",true),
         BURST("assault_rifle.burst",false), AUTO("assault_rifle.auto",true),
@@ -213,7 +236,7 @@ public final class FieldClient {
         if(id==null || !(stack.m_41720_() instanceof IGun gun))return null;
         boolean auto=gun.getFireMode(stack)==FireMode.AUTO;
         return switch(id.m_135815_()){
-            case "nano_gl" -> auto?Mode.BOUNCE:Mode.DIRECT;
+            case "nano_gl" -> auto?(NanoFuse.fitted(stack)?Mode.SHORT:Mode.BOUNCE):Mode.DIRECT;
             case "mkap97" -> auto?Mode.STICKY:Mode.SCATTER;
             case "nicw" -> Mode.RIFLE;
             case "nicw_gl" -> Mode.LAUNCHER;
@@ -230,7 +253,7 @@ public final class FieldClient {
         try {
             pose.m_252880_(center?x-(int)(w*scale*.5f):x,y+Math.round((1-scale)*4),0);
             pose.m_85841_(scale,scale,1);
-            g.m_280488_(font,s,0,0,color);
+            g.m_280056_(font,s,0,0,color,true);
         }finally{pose.m_85849_();}
     }
     @SubscribeEvent public static void draw(RenderGuiEvent.Post event) {
@@ -270,7 +293,7 @@ public final class FieldClient {
             frame.bar(7*scale,y-10*scale,cut*scale,y+10*scale,6*scale,count==0?0xff53211f:0xff56251f);
             // A thin matching stripe stays visible when the sensors are only one pixel.
             frame.bar(cut*scale,y-10*scale,(cut+(previous.spider()?2:1))*scale,y+10*scale,6*scale,
-                    previous.spider()?previous.color:FieldDial.EDGE);
+                    previous.color);
             if(hold>0)frame.bar(6*scale,y+10*scale,(6+(right-6)*hold/8f)*scale,y+12*scale,scale,FieldDial.GOLD);
         }
         frame.finish();
@@ -281,14 +304,14 @@ public final class FieldClient {
             pose.m_252880_(0,y,0);
             pose.m_85841_(scale,scale,1);
             fitted(g,label,9+key/2,-4,key-5,FieldDial.WHITE,true);
-            g.m_280480_(icons[previous.ordinal()],cut+6,-8);
+            FieldPanel.glyph(g,previous,cut+6,-8);
             int c=count==0?FieldDial.RED:FieldKit.busy(mc.f_91074_)?0xffaaaba9:FieldDial.GOLD;
             g.m_280488_(font,quantity,cut+24,-4,c);
         }finally{pose.m_85849_();}
     }
     private static final class ChargeRenderer extends EntityRenderer<Satchel> {
         private final ItemRenderer renderer;
-        private final ItemStack visual=new ItemStack(FieldKit.CHARGE.get());
+        private final ItemStack visual=new ItemStack(FieldKit.CHARGE.get()),sensor=new ItemStack(FieldKit.SENSOR.get());
         private static final Quaternionf[] FLAT={
             new Quaternionf().rotationX((float)Math.PI/2),new Quaternionf().rotationX((float)-Math.PI/2),
             new Quaternionf().rotationY((float)Math.PI),new Quaternionf(),
@@ -318,7 +341,11 @@ public final class FieldClient {
                 }
                 pose.m_252781_(side<0?new Quaternionf().rotationXYZ((s.f_19797_+partial)*.42f,yaw*.0174533f,0):FLAT[side]);
                 pose.m_85841_(.56f,.56f,.56f);
-                renderer.m_269128_(visual,ItemDisplayContext.NONE,light,OverlayTexture.f_118083_,pose,buffer,s.m_9236_(),s.m_19879_());
+                // A seated panel beyond eight blocks is usually under 32 px high.
+                // Keep the same outline, front stamp, depth and actual hit volume.
+                if(side>=0 && s.contact() && Load.far!=null && mc.f_91063_.m_109153_().m_90583_().m_82557_(s.m_20182_())>64){
+                    renderer.m_115143_(sensor,ItemDisplayContext.NONE,false,pose,buffer,light,OverlayTexture.f_118083_,Load.far);
+                }else renderer.m_269128_(s.contact()?sensor:visual,ItemDisplayContext.NONE,light,OverlayTexture.f_118083_,pose,buffer,s.m_9236_(),s.m_19879_());
             } finally {pose.m_85849_();}
             super.m_7392_(s,yaw,partial,pose,buffer,light);
         }

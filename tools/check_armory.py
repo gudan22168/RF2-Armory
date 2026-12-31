@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image
 from collections import Counter
-import argparse,base64,hashlib,io,json,math,sys,tomllib
+import argparse,base64,hashlib,io,json,math,re,sys,tomllib
 import soundfile as sf
 from field_locale_check import check as locale_check
 from field_sights import sprites, sight
@@ -90,6 +90,23 @@ def check_model(k,view):
         test(inverted==duplicates==0,k,'unexpected mirror or duplicate',duplicates,inverted)
     editor=BB/(ALT.get(k,k)+'.bbmodel')
     book=obj(available(editor))
+    if k=='nano_mp':
+        # Compare the non-rendering ADS locator with the editable project.
+        # On this rig the fixed upper shroud and slide have axis-aligned
+        # top faces. Project their far edges as a static regression check.
+        # Gameplay captures cover the remaining rotated parts and recoil.
+        anchor=rig['iron_view']['pivot']
+        origins=[node['origin'] for node in book['outliner']
+                 if isinstance(node,dict) and node.get('name')=='iron_view']
+        test(origins==[anchor],k,'editor and exported ADS anchors differ')
+        x,y,z=anchor
+        half_tan=math.tan(math.radians(view['zoom_model_fov']/2))
+        test(x==0 and view.get('show_crosshair'),k,'expected centered ADS and visible crosshair')
+        for part in ('frame','nano_slider'):
+            edges=[(c['origin'][1]+c['size'][1],c['origin'][2])
+                   for c in rig[part]['cubes'] if not any(c.get('rotation',[])) and c['origin'][2]<z]
+            test(edges and all(y-top >= .10*2*half_tan*(z-front) for top,front in edges),
+                 k,part,'ADS clearance below 10% of screen height at rest')
     elems=len(book['elements'])
     displayed=sum(1 for g in book['elements'] for face in g['faces'].values() if face.get('texture') is not None)
     if k not in ALT and (elems!=count or displayed!=uvs):notices.append(f'{k} editor: {elems}/{displayed} runtime: {count}/{uvs}')
@@ -222,26 +239,47 @@ def run(out):
         report['tests'].update(entries=len(names),javaSources=java,mixins=len(config['client'])+len(config['mixins']),
           classes=sum(n.endswith('.class') for n in names),json=sum(n.endswith('.json') for n in names),
           png=sum(n.endswith('.png') for n in names),ogg=sum(n.endswith('.ogg') for n in names))
-    throwables=(*THROW,'satchel','spider_bomb','spider_bomb_pvp')
+    throwables=(*THROW,'satchel','spider_bomb','spider_bomb_pvp','satchel_contact')
     extra=RET/'assets/rf2_reticles'
     defs=obj(extra/'sounds.json')
     available(extra/'sounds/servo.ogg')
     for code in sorted(p.stem for p in (extra/'lang').glob('*.json')):
         captions=obj(extra/f'lang/{code}.json')
-        for key in throwables:
+        test(captions.get('itemGroup.rf2_reticles.armory'),code,'creative label')
+        for key in (*throwables,'short_fuse','trajectory_module','refit_core'):
             test(all(captions.get('item.rf2_reticles.'+key+s) for s in ('','.desc')),key,code,'caption')
         for key in ('cast','attach','skip','pin','arc','select','spring','rail_warning'):
             test(defs[key]['subtitle'] in captions,key,'sound caption')
             available(extra/f'sounds/{key}.ogg')
-    test(len(tabs)==7 and 'rf2:ammo' in tabs,'workbench tabs')
+    test(len(tabs)==7 and 'rf2:ammo' in tabs and 'rf2:refit' not in tabs,'workbench tabs')
+    filt=obj(D/'recipe_filters/armory.json')['whitelist']
+    private={'short_fuse','trajectory_module'}
+    core=obj(D/'recipes/refit_core.json')
+    test(core['type']=='minecraft:crafting_shaped' and core['pattern']==['ICI','R=R','ICI'] and
+         core['result']=={'item':'rf2_reticles:refit_core'} and
+         [core['key'][x]['item'] for x in 'ICR=']==['minecraft:'+k for k in ('iron_ingot','copper_ingot','redstone','comparator')],'core recipe')
+    test(obj(D/'advancements/recipes/refit_core.json')['rewards']['recipes']==['rf2:refit_core'],'core discovery')
+    test(obj(extra/'models/item/refit_core.json')['textures']=={'layer0':'rf2_reticles:item/refit_core'}
+         and Image.open(extra/'textures/item/refit_core.png').size==(32,32),'core item')
+    screens={'ammo':0,'gun':0}
     for group in ('ammo','gun'):
         for file in (D/('recipes/'+group)).glob('*.json'):
             rec=obj(file);result=rec['result']
-            test(result['group'] in tabs,file.name,'unknown tab',result['group'])
+            public=file.stem not in private
+            test((result['group'] in tabs)==public,file.name,'wrong page',result['group'])
+            test(any(re.fullmatch(reg,'rf2:'+group+'/'+file.stem) for reg in filt)==public,file.name,'recipe filter')
+            if public:screens[group]+=1
             parts=rec['materials']
             test(1<=len(parts)<=6 and all(0<m['count']<=64 for m in parts),file.name,'material cost')
             test(len({m['item']['item'] for m in parts})==len(parts),file.name,'duplicate ingredient')
-            if file.stem in throwables:
+            test(file.stem!='satchel_contact',file.name,'contact must only come from conversion')
+            if file.stem=='short_fuse':
+                test(group=='ammo' and result==dict(type='custom',group='rf2:refit',item=dict(item='rf2_reticles:short_fuse',count=1)),file.name,'short fuse output')
+                test({v['item']['item']:v['count'] for v in parts}==dict.fromkeys(['minecraft:copper_ingot','minecraft:quartz','minecraft:redstone'],1),'fuse price')
+            elif file.stem=='trajectory_module':
+                test(group=='ammo' and result==dict(type='custom',group='rf2:refit',item=dict(item='rf2_reticles:trajectory_module',count=1)),file.name,'guide output')
+                test({v['item']['item']:v['count'] for v in parts}=={'minecraft:copper_ingot':2,'minecraft:amethyst_shard':1,'minecraft:redstone':2},'module price')
+            elif file.stem in throwables:
                 test(result==dict(type='custom',group='rf2:ammo',item=dict(item='rf2_reticles:'+file.stem,count=2)),file.name,'throwable result')
             elif group=='ammo':
                 test(result['type']=='ammo' and 0<result['count']<=64,file.name,'ammo result')
@@ -258,14 +296,57 @@ def run(out):
             test(data['fire_mode']==[['burst','auto'],['semi','auto'],['semi'],['auto'],['semi','auto'],['semi']][i],k,'modes')
             test(data['reload']['cooldown']['empty']>=data['reload']['feed']['empty'],k,'reload phases')
         report['models'][k]=check_model(k,view)
+    gl=obj(A/'geo_models/gun/nano_gl.json')['minecraft:geometry'][0]
+    parts={b['name']:b for b in gl['bones'] if b['name'].startswith('rf2_short_timer')}
+    test(set(parts)=={'rf2_short_timer','rf2_short_timer_illuminated'},'timer bones')
+    test(parts['rf2_short_timer_illuminated']['parent']=='rf2_short_timer' and parts['rf2_short_timer']['parent']=='frame','timer parent')
+    glass=[cube for bone in parts.values() for cube in bone.get('cubes',[])]
+    test(len(glass)<=6 and all(c['origin'][1]>6 and c['origin'][1]+c['size'][1]<7.42 and
+         abs(c['origin'][0]+c['size'][0]/2)<1.8 and -9.2<c['origin'][2]<-8.5 for c in glass),'top glass only')
+    test(sum(len(c['uv']) for c in glass)<=30,'timer budget')
+    module=[b for b in gl['bones'] if b['name']=='rf2_guide_illuminated']
+    test(len(module)==1 and module[0]['parent']=='frame','independent guide bone')
+    marks=module[0]['cubes']
+    test(len(marks)==2 and marks[0]['uv']==marks[1]['uv'] and all(set(c['uv'])=={'south'}
+        and c['size']==[.312,.182,0] and abs(c['origin'][0])<=1.54 and 6.3<c['origin'][1]<6.5
+        and -8.7<c['origin'][2]<-8.55 for c in marks),'two inset faces on existing top display')
+    test(obj(extra/'models/item/trajectory_module.json')=={'parent':'minecraft:item/generated',
+        'textures':{'layer0':'rf2_reticles:item/trajectory_module'}},'guide inventory model')
+    chip=Image.open(extra/'textures/item/trajectory_module.png')
+    test(chip.size==(32,32) and chip.getchannel('A').getextrema()==(0,255),'module cutout')
     box=obj(RET/'assets/rf2_reticles/models/item/satchel.json')
     bb=obj(BB/'satchel.bbmodel')
     n=len(box['elements']);f=sum(len(b['faces']) for b in box['elements'])
     dims=Image.open(RET/'assets/rf2_reticles/textures/item/satchel.png').size
     test(n==len(bb['elements']) and n<=55 and max(dims)<=128,'satchel budget')
     report['models']['satchel']=dict(editor=n,cuboids=n,faces=f,planes=0,size=dims,materials=1,pixels=math.prod(dims),inverted=0)
-    report['tests'].update(creative=len(gunsmith),profiles=len(guns),ammoRecipes=len(list((D/'recipes/ammo').glob('*.json'))),tabs=len(tabs))
-    test(report['tests']['ammoRecipes']==16,'ammo recipe count')
+    panel=obj(extra/'models/item/satchel_contact.json')
+    new=panel['elements']
+    nf=sum(len(e['faces']) for e in new)
+    test(panel['display']==box['display'] and new[:17]==box['elements'][:17],'same shell and hand transforms')
+    test(len(new)==len(obj(BB/'satchel_contact.bbmodel')['elements']) and len(new)<n and nf<f,'contact geometry')
+    test(all(0<=v<=16 for e in new for face in e['faces'].values() for v in face['uv']),'contact UV')
+    test(Image.open(extra/'textures/item/satchel_contact.png').size==(64,64),'contact atlas')
+    report['models']['satchel_contact']=dict(editor=len(new),cuboids=len(new),faces=nf,planes=0,size=[64,64],materials=1,pixels=4096,inverted=0)
+    far=obj(extra/'models/item/satchel_contact_far.json')['elements']
+    count=sum(len(b['faces']) for b in far)
+    test(len(far)==6 and count==15 and count*10<nf,'distance geometry')
+    test(all(0<=v<=16 for e in far for face in e['faces'].values() for v in face['uv']),'distance UV')
+    small=Image.open(extra/'textures/item/satchel_contact_far.png')
+    test(small.size==(128,128) and small.getpixel((0,0))[-1]==0 and small.getpixel((32,32))[-1]==255,'distance case')
+    test(min(e['from'][2] for e in far)==min(e['from'][2] for e in new)
+        and max(e['to'][2] for e in far)==max(e['to'][2] for e in new),'seating depth')
+    report['distance']=dict(source='satchel_contact',fromBlocks=8,cuboids=len(far),faces=count,size=list(small.size))
+    test(Image.open(extra/'textures/item/short_fuse.png').size==(32,32) and
+         obj(extra/'models/item/short_fuse.json')['parent']=='minecraft:item/generated','fuse icon')
+    glyph=Image.open(extra/'textures/gui/loadout.png')
+    test(glyph.size==(128,16) and len({glyph.crop((16*i,0,16*(i+1),16)).getchannel('A').tobytes() for i in range(7)})==7,'seven distinct icon silhouettes')
+    source=(ROOT/'RF2_Reticles/src/rf2/reticles/FieldKit.java').read_text('utf8')
+    ids=['frag_grenade','fire_grenade','shock_grenade','satchel','spider_bomb','spider_bomb_pvp','satchel_contact']
+    order=[source.index('("'+k+'",') for k in ids]
+    test(order==sorted(order) and all(id not in source[source.index('enum Kind'):source.index('public final String id;')] for id in ('short_fuse','trajectory_module','refit_core')),'wire order or fuse in throwable list')
+    report['tests'].update(creative=len(gunsmith),profiles=len(guns),ammoRecipes=screens['ammo'],tabs=len(tabs))
+    test(report['tests']['ammoRecipes']==16 and screens['gun']==14,'16 supplies and 14 guns on native tabs')
     for k in THROW:report['models'][k]=check_throw(k)
     project=obj(BB/'spider_bomb.bbmodel')
     tex=extra/'textures/item/spider_bomb.png'
@@ -298,9 +379,9 @@ def run(out):
         for k in gunsmith:
             words=tr['rf2.gun.'+k+'.desc']
             test(not any(c.isdigit() for c in words) and '\\n' not in words,k,'numeric or multiline tooltip')
-        for k in ('mkap97.bounce','mkap97.sticky','nicw.rifle','nicw.launcher','assault_rifle.burst','assault_rifle.auto','nano_gl.impact','nano_gl.rebound','silenced_smg.auto','silenced_smg.semi'):
+        for k in ('mkap97.bounce','mkap97.sticky','nicw.rifle','nicw.launcher','assault_rifle.burst','assault_rifle.auto','nano_gl.impact','nano_gl.rebound','nano_gl.short','silenced_smg.auto','silenced_smg.semi'):
             test(bool(tr.get('rf2.gun.'+k)),k,'missing mode translation')
-    report['tests'].update(throwables=len(throwables),supplies=10,armoryRecipes=30)
+    report['tests'].update(throwables=len(throwables),supplies=10,armoryRecipes=sum(screens.values()),conversions=1,parts=2,creativeTab=28,cores=1)
     locales=locale_check()
     rules=tuning_rules()
     test(obj(tuning_path)==rules,'outdated settings, regenerate the configuration schema')

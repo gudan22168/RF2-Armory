@@ -45,6 +45,40 @@ public class Probe {
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,Pilot::damage);
         MinecraftForge.EVENT_BUS.addListener(SpiderRun::damage);
         MinecraftForge.EVENT_BUS.addListener(Bank::observe);
+        if(DrumTrial.enabled)MinecraftForge.EVENT_BUS.addListener(DrumTrial::render);
+        if(flags.contains("bravo") && flags.contains("transfers")){
+            MinecraftForge.EVENT_BUS.addListener(Viewer::remotePlayer);
+            MinecraftForge.EVENT_BUS.addListener(Viewer::remoteFrame);
+        }
+        if(HandsTrial.enabled){
+            MinecraftForge.EVENT_BUS.addListener(HandsTrial::orbit);
+            MinecraftForge.EVENT_BUS.addListener(HandsTrial::player);
+            MinecraftForge.EVENT_BUS.addListener(HandsTrial::film);
+        }
+        if(RotorTrial.enabled){MinecraftForge.EVENT_BUS.addListener(RotorTrial::render);MinecraftForge.EVENT_BUS.addListener(RotorTrial::film);}
+        if(TravelTrial.enabled){MinecraftForge.EVENT_BUS.addListener(TravelTrial::birth);MinecraftForge.EVENT_BUS.addListener(FuseTrial::blast);}
+        if(GuideTrial.enabled){
+            MinecraftForge.EVENT_BUS.addListener(GuideTrial::observe);
+            MinecraftForge.EVENT_BUS.addListener(FuseTrial::blast);
+        }
+        if(ImpactTrial.enabled)MinecraftForge.EVENT_BUS.addListener(ImpactTrial::damage);
+        if(flags.contains("botimpact")){
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,ImpactTrial::arenaBlast);
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,true,ImpactTrial::arenaDamage);
+        }
+        if(flags.contains("lanes") || flags.contains("botimpact") || ImpactTrial.enabled)MinecraftForge.EVENT_BUS.addListener(FuseTrial::blast);
+        if(flags.contains("corner"))MinecraftForge.EVENT_BUS.addListener(Elbow::veto);
+        if(flags.contains("fallresume"))MinecraftForge.EVENT_BUS.addListener(FallSave::load);
+        if(flags.contains("corner") || flags.contains("twins") || flags.stream().anyMatch(x->x.startsWith("fuse"))){
+            MinecraftForge.EVENT_BUS.addListener(FuseTrial::seen);
+            MinecraftForge.EVENT_BUS.addListener(FuseTrial::blast);
+        }
+        if(flags.contains("migrate")||flags.contains("revisit")){
+            MinecraftForge.EVENT_BUS.addListener(UpgradeTrial::join);
+            MinecraftForge.EVENT_BUS.addListener(UpgradeTrial::blast);
+        }
+        if(flags.contains("crowd") || flags.contains("crowdcheck"))MinecraftForge.EVENT_BUS.addListener(Crowd::render);
+        if(flags.contains("fallresume")||flags.contains("contact")||flags.contains("revisit") || flags.contains("crowd") || flags.contains("crowdcheck"))MinecraftForge.EVENT_BUS.addListener(ContactTrial::detonate);
         if(flags.contains("angles"))MinecraftForge.EVENT_BUS.addListener(Angles::veto);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,Arsenal::observe);
         MinecraftForge.EVENT_BUS.addListener(this::client);
@@ -101,6 +135,30 @@ public class Probe {
                 if(tick==100){done=true;log("PASS");}
                 return;
             }
+            if(flags.contains("rack")){RackTrial.server(l,p);return;}
+            if(StationTrial.enabled){StationTrial.server(l,p);return;}
+            if(flags.contains("modules")){ModuleTrial.server(l,p);return;}
+            if(DrumTrial.enabled){DrumTrial.server(l,p);return;}
+            if(RotorTrial.enabled){RotorTrial.server(l,p);return;}
+            if(TravelTrial.enabled){TravelTrial.server(l,p);return;}
+            if(GuideTrial.enabled){GuideTrial.run(l,p);return;}
+            if(flags.contains("pocket") || flags.contains("ward") || flags.contains("compact")){Ward.server(l,p);return;}
+            if(flags.contains("migrate")||flags.contains("revisit")){UpgradeTrial.run(l,p);return;}
+            if(flags.contains("loadout")){LoadoutTrial.server(l,p);return;}
+            if(flags.contains("kit") || flags.contains("sightline")){KitTrial.server(l,p);return;}
+            if(flags.contains("contact")){ContactTrial.run(l,p);return;}
+            if(flags.contains("fallstart")||flags.contains("fallresume")){FallSave.run(l,p);return;}
+            if(flags.contains("botimpact")){ImpactTrial.bots(l,p);return;}
+            if(ImpactTrial.enabled){ImpactTrial.run(l,p);return;}
+            if(flags.contains("corner")){Elbow.test(l,p);return;}
+            if(flags.contains("crowd") || flags.contains("crowdcheck")){Crowd.run(l,p);return;}
+            if(flags.contains("prices") || flags.contains("rapid")){PriceTrial.run(l,p);return;}
+            if(flags.contains("twins")){TwinTrial.run(l,p);return;}
+            if(flags.contains("batch") || flags.contains("batchsmall") || flags.contains("dense")){BatchTrial.server(l,p);return;}
+            if(flags.contains("handover")){Handover.server(l,p);return;}
+            if(flags.contains("lanes")){BankFilm.run(l,p);return;}
+            if(flags.contains("panels")){Panels.server(l,p);return;}
+            if(flags.contains("bench")){Bench.run(l,p);return;}
             if(flags.contains("gallery")){Gallery.test(l,p);return;}
             if(flags.contains("breach")){
                 Breaches.test(l,p);
@@ -117,6 +175,7 @@ public class Probe {
             if(flags.contains("modes"))Modes.run(l,p);
             if(flags.contains("spider"))SpiderRun.run(l,p);
             if(flags.contains("bank"))Bank.run(l,p);
+            if(flags.stream().anyMatch(x->x.startsWith("fuse"))){FuseTrial.run(l,p);return;}
             if(flags.contains("arsenal"))Arsenal.run(l,p);
             int end=Balance.selected()?Balance.END:flags.contains("arsenal")?616:flags.contains("bank")?948:flags.contains("spider")?264:flags.contains("modes")?30:flags.contains("live")?665:flags.contains("host")?(flags.contains("chunks")?865:515):flags.contains("wall")?724:flags.contains("tactics")?214:flags.contains("cover")?(flags.contains("savecase")?110:flags.contains("reuse")?657:790):flags.contains("range")?170:60;
             if(tick==end){done=true;log("PASS");}
@@ -140,9 +199,28 @@ public class Probe {
                 }
             }
         }
+        if(flags.contains("pocket") || flags.contains("ward") || flags.contains("compact") || flags.contains("loadout"))mc.m_91300_().m_94919_();
         if(flags.contains("host") || flags.contains("guest"))try{Pair.view(mc);}catch(Throwable err){log("view error "+err);err.printStackTrace();done=true;}
+        if(flags.contains("rack"))try{RackTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(ImpactTrial.enabled)try{ImpactTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(StationTrial.enabled)try{StationTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(flags.contains("modules"))try{ModuleTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(DrumTrial.enabled)try{DrumTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(RotorTrial.enabled)try{RotorTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(TravelTrial.enabled)try{TravelTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(GuideTrial.enabled)try{GuideTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(flags.contains("loadout"))try{LoadoutTrial.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(flags.contains("pocket") || flags.contains("ward") || flags.contains("compact"))try{Ward.client(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
         if(flags.contains("gallery"))try{Gallery.view(mc);}catch(Throwable err){log("FAIL "+err);err.printStackTrace();done=true;}
+        if(flags.contains("crowd") || flags.contains("crowdcheck"))try{Crowd.client(mc);}catch(Throwable e1){log("FAIL "+e1);done=true;}
+        if(flags.contains("prices") || flags.contains("rapid"))try{PriceTrial.client();}catch(Throwable e1){log("FAIL "+e1);e1.printStackTrace();done=true;}
+        if(flags.contains("batch") || flags.contains("batchsmall") || flags.contains("dense"))try{BatchTrial.client(mc);}catch(Throwable e1){log("FAIL "+e1);e1.printStackTrace();done=true;}
+        if(flags.contains("handover"))try{Handover.client(mc);}catch(Throwable e1){log("FAIL "+e1);e1.printStackTrace();done=true;}
+        if(flags.contains("lanes"))try{BankFilm.client(mc);}catch(Throwable e1){log("FAIL "+e1);e1.printStackTrace();done=true;}
+        if(flags.contains("panels"))try{Panels.client(mc);}catch(Throwable e1){log("FAIL "+e1);e1.printStackTrace();done=true;}
         if(flags.contains("pilot"))Pilot.client(mc);
-        if(++clientTick>(flags.contains("pilot")?4900:flags.contains("host")?4600:3250) || done)mc.m_91395_();
+        if(flags.contains("kit") || flags.contains("sightline"))try{KitTrial.client(mc);}catch(Throwable error){log("FAIL "+error);error.printStackTrace();done=true;}
+        if(flags.contains("viewer"))try{Viewer.step(mc);}catch(Throwable error){log("FAIL "+error);error.printStackTrace();done=true;}
+        if(++clientTick>(flags.contains("crowd")?57000:flags.contains("crowdcheck")?5900:flags.contains("viewer")?6800:flags.contains("pilot")?4900:flags.contains("host")?4600:3250) || done)mc.m_91395_();
     }
 }

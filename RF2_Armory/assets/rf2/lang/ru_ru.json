@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "Оружейная RF2",
-  "pack.rf2.desc": "Верстак RF2, 14 видов оружия, 6 метательных устройств и боеприпасы.",
+  "pack.rf2.desc": "Верстак RF2, 14 видов оружия, 7 метательных устройств и боеприпасы.",
   "rf2.gun.pistol": "Табельный пистолет RF2",
   "rf2.gun.pistol.desc": "Знаком и охране, и шахтёрам, которые носят его за поясом.",
   "rf2.block.armory": "Оружейный верстак RF2",
-  "rf2.block.armory.desc": "Для сборки снаряжения и боеприпасов RF2.",
+  "rf2.block.armory.desc": "Изготовление снаряжения и боеприпасов RF2. Для модификаций установите ядро.",
   "rf2.tab.ammo": "Боеприпасы и гранаты",
   "rf2.gun.nicw": "Индивидуальное оружие NICW",
   "rf2.gun.nicw_gl": "NICW · Граната",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "ПП · Авто",
   "rf2.tab.machine_guns": "ПП и пулемёты",
   "rf2.gun.nicw.rifle": "NICW · Винтовка",
-  "rf2.gun.nicw.launcher": "NICW · Граната"
+  "rf2.gun.nicw.launcher": "NICW · Граната",
+  "rf2.gun.nano_gl.short": "Nano GL · Короткая задержка"
 }

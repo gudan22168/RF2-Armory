@@ -188,8 +188,10 @@ def nano(polish=False):
     c('Revolving magazine',2.27,-5.18,5.01,4.67,'ochre',bone='magazine')
     c('Front flange',2.27,-7.43,5.16,.46,'dark',bone='magazine')
     c('Rear flange',2.27,-2.98,5.19,.54,'umber',bone='magazine')
-    c('Bearing',2.27,-2.67,3.99,.22,'cold',bone='magazine')
-    c('Hub',2.27,-2.5,2.09,.29,'black',bone='magazine')
+    rotor='rf2_rotor' if polish else 'magazine'
+    if polish:r.bone(rotor,'magazine',[0,2.27,-2.55])
+    c('Bearing',2.27,-2.67,3.99,.22,'cold',bone=rotor)
+    c('Hub',2.27,-2.5,1.32 if polish else 2.09,.29,'black',bone=rotor)
     if not polish:c('Charge band',2.27,-6.58,5.08,.18,'mint',bone='magazine')
     t('Hand saddle',0,2.14,-9.22,3.92,1.64,3.79,'dark','cold',.23)
     t('Rear bridge',0,3.91,4.32,2.37,1.39,7.43,'ochre','orange',.34)

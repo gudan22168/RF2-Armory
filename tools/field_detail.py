@@ -352,11 +352,49 @@ def strip(n):
         d.line((x,1,x+2,1),fill=PALETTE['aqua'])
     return pic
 
+def timer(r):
+    """Raise only the rear-facing glass inside the amber brow. The existing
+    segmented strip and its animation still run along the bottom edge."""
+    frame,led='rf2_short_timer','rf2_short_timer_illuminated'
+    r.bone(frame,'frame',[0,6.7,-8.79])
+    r.bone(led,frame,[0,6.9,-8.68])
+    r.b('Timer seat',0,6.805,-8.807,3.436,.66,.202,'void',bone=frame)
+    r.b('Upper lip',0,7.139,-8.792,3.156,.098,.267,'gun',bone=frame)
+    for side in [-1,1]:
+        r.b('Beveled end',side*1.644,7.014,-8.799,.244,.235,.243,'cold',rz=45,bone=frame)
+    # One glyph, one quad. The chamfered bezel leaves the original side armor untouched.
+    pic=Image.new('RGBA',(81,12),(17,29,34))
+    d=ImageDraw.Draw(pic)
+    d.line((0,0,80,0),fill=(56,80,85))
+    d.line((0,11,80,11),fill=(35,59,66))
+    for u in (31,40):
+        d.polygon([(u,1),(u+6,1),(u+11,5),(u+11,6),(u+6,10),(u,10),(u+5,6),(u+5,5)],fill=(110,255,226))
+        d.line((u+1,1,u+5,1),fill=(204,255,251))
+    for side in [-1,1]:
+        for i in range(4):
+            x=40+side*(16+i*5)
+            d.rectangle([x-1,4,x+1,7],fill=(40,115+22*i,108+20*i))
+        x=40+side*37
+        d.rectangle((x-1,3,x+1,8),fill=(152,108,53))
+    r.mark('Short timer',pic,(0,6.851,-8.679),3.151,.448,0,led)
+
 def nano(r):
     # 255.7 / 262 / 266.5 s. The angular stripe belongs to the forward armour.
     b,c,s,t=r.b,r.cyl,r.strut,r.cut
     pulse='rf2_pulse_illuminated'
     band='rf2_ring_illuminated'
+    timer(r)
+    # Two small illuminated diamonds sit at the ends of the existing lower
+    # strip. One UV island, one face per end. The stock pulse still moves.
+    guide='rf2_guide_illuminated'
+    r.bone(guide,'frame',[0,6.48,-8.672])
+    tile=Image.new('RGBA',(11,7),(17,29,34,255))
+    dot=ImageDraw.Draw(tile)
+    dot.polygon([(5,0),(9,3),(5,6),(1,3)],fill=(255,166,41))
+    dot.line([(1,3),(5,0),(9,3)],fill=(255,233,149))
+    dot.polygon([(5,2),(6,3),(5,4),(4,3)],fill=(70,47,23))
+    for side in (-1,1):
+        r.mark('Range lamp',tile,(side*1.373,6.48,-8.672),.312,.182,0,guide)
     r.bones[LIT]['name']='rf2_gl_shield_illuminated'
     r.bone(pulse,'frame',[0,6.48,-8.62])
     r.bone(band,MAG,[0,2.27,-6.41])
@@ -409,14 +447,51 @@ def nano(r):
         r.stud(a*1.345,3.857,6.893,.312,'gun')
         r.stud(a*2.146,4.224,-1.147,.251,'umber')
         r.stud(a*2.039,3.572,-12.564,.237,'dark')
+    # The spare uses TaCZ's native additional_magazine instancing. The outgoing
+    # carrier can be hidden without muting the shared drum and cyan band.
+    pivot=list(r.bones[MAG]['pivot'])
+    r.bone('rf2_drum_carrier','root',pivot)
+    r.bones[MAG]['parent']='rf2_drum_carrier'
+    r.bones={'root':r.bones['root'],'rf2_drum_carrier':r.bones['rf2_drum_carrier'],**r.bones}
+    r.bone('rf2_drum_gate','root',pivot)
+    r.bone('additional_magazine','root',pivot)
+    # The body is instanced by the spare magazine. A separate, single set
+    # of live bases follows the occupied drum, with an identical local axis.
+    r.bone('rf2_payload','root',pivot)
+    rotor='rf2_rotor'
+    axis=r.bones[rotor]['pivot']
+    r.bone('rf2_carousel','rf2_payload',axis)
+    seat=Image.new('RGBA',(18,18),(0,0,0,0))
+    rim=ImageDraw.Draw(seat)
+    for rad,color in [(8,'#191f25'),(7,'#67717b'),(6,'#30363d'),(5,'#10151b'),(3,'#090d12')]:
+        rim.ellipse((8-rad,8-rad,9+rad,9+rad),fill=color)
+    rim.line((5,2,10,1),fill='#9da3a8')
+    rim.line((7,15,12,14),fill='#242c35')
+    brass=Image.new('RGBA',(14,14),(0,0,0,0))
+    pen=ImageDraw.Draw(brass)
+    for rad,color in [(6,'#191c20'),(5,'#86502d'),(4,'#ffbc57'),(3,'#d98731'),(2,'#804c2d'),(1,'#ffe2a0')]:
+        pen.ellipse((6-rad,6-rad,7+rad,7+rad),fill=color)
+    pen.line((3,3,6,2),fill='#ffebac')
+    # Chamber 5 is at twelve o'clock in a full drum. Radius = bore Y - hub Y.
+    for i in range(6):
+        socket='rf2_chamber_'+str(i)
+        a=radians(150+60*i)
+        x,y=1.22*cos(a),axis[1]+1.22*sin(a)
+        r.bone(socket,'rf2_carousel',axis)
+        # Keep both decals on the bearing face (Z -2.56), a texel fraction
+        # apart to prevent flicker even when viewed at a shallow angle.
+        r.mark('Empty breech',seat,(x,y,-2.552),.99,.99,0,rotor)
+        r.mark('40 mm base',brass,(x,y,-2.543),.79,.79,0,socket)
+    # Two raised pawls between sockets make the last, empty turn readable.
+    for side in (-1,1):
+        b('Index lug',1.754*side,2.27,-2.55,.258,.392,.176,'side' if side<0 else 'ochre',bone=rotor)
     # The drum and its illuminated ring turn and leave together.
     c('Magazine band',2.27,-6.428,5.103,.419,'brown',bone=MAG)
     c('Charge band',2.27,-6.421,5.158,.167,'mint',bone=band)
-    c('Recessed drive',2.27,-2.344,1.299,.213,'side',bone=MAG)
+    c('Recessed drive',2.27,-2.344,1.007,.213,'side',bone=rotor)
     for j in range(8):
         angle=j*45
         x,y=sin(radians(angle)),cos(radians(angle))
-        b('Flange lock',1.704*x,2.27+1.704*y,-2.545,.348,.362,.199,'gun',rz=-angle,bone=MAG)
         for k in range(3):
             b('Magazine slot',2.509*x,2.27+2.509*y,-4.462+.309*k,1.259-.211*k,.082,.172,'umber',rz=-angle,bone=MAG)
     t('Extension socket',0,3.797,7.521,2.51,1.932,1.175,'dark','cold',.367)

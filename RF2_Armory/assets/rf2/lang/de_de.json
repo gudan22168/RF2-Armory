@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "RF2 Waffenkammer",
-  "pack.rf2.desc": "RF2-Werkbank, 14 Schusswaffen, 6 Wurfgeräte und Munition.",
+  "pack.rf2.desc": "RF2-Werkbank, 14 Schusswaffen, 7 Wurfgeräte und Munition.",
   "rf2.gun.pistol": "RF2-Dienstpistole",
   "rf2.gun.pistol.desc": "An den Gürteln von Wachen und Bergleuten ist sie ein vertrauter Anblick.",
   "rf2.block.armory": "RF2-Waffenwerkbank",
-  "rf2.block.armory.desc": "Hier lassen sich Ausrüstung und Munition für RF2 herstellen.",
+  "rf2.block.armory.desc": "Fertigt RF2-Ausrüstung und Munition. Ein Umrüstkern schaltet Umbauten frei.",
   "rf2.tab.ammo": "Munition & Wurfgeräte",
   "rf2.gun.nicw": "NICW-Kombigewehr",
   "rf2.gun.nicw_gl": "NICW · Granate",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "MP · Vollauto",
   "rf2.tab.machine_guns": "MPs & Maschinengewehre",
   "rf2.gun.nicw.rifle": "NICW · Gewehr",
-  "rf2.gun.nicw.launcher": "NICW · Granate"
+  "rf2.gun.nicw.launcher": "NICW · Granate",
+  "rf2.gun.nano_gl.short": "Nano GL · Abpraller (kurz)"
 }

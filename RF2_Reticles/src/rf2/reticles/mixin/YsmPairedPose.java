@@ -12,6 +12,10 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import rf2.reticles.DualPistols;
+import rf2.reticles.DrumGrip;
+import rf2.reticles.NanoFuse;
+import org.joml.Vector3f;
+import com.elfmcys.yesstevemodel.oOooOoooOoo0OOOOOoOooOO0;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -33,9 +37,32 @@ abstract class YsmPairedPose {
     private void rf2$pose(@Coerce Object wrapper,ResourceLocation texture,float yaw,float partial,PoseStack pose,
                           MultiBufferSource buffers,int light,CallbackInfo ci) {
         var data=(OooOOo000OoooOO00ooo0OOO<?>)wrapper;
-        if (!(data.O000o000O0oOo00OO00oO0oo() instanceof Player p) || !DualPistols.paired(p)) return;
+        if (!(data.O000o000O0oOo00OO00oO0oo() instanceof Player p)) return;
         var model=data.ooOoOOOOO0000Oo0o0000ooo();
         if (model==null) return;
+        if (NanoFuse.launcher(p.m_21205_())){
+            if (!DrumGrip.active(p))return;
+            var path=model.O0oooo00OOOoO000OoOOO0oo();
+            if(path==null || path.isEmpty() || !"LeftHandLocator".equals(path.get(path.size()-1).OOoOoOOo0oooOoOOooo0oO0o()))return;
+            var main=model.O0OOO000OoO0OOO0ooOOooo0();
+            if(main!=null && !main.isEmpty()){
+                var goal=new Vector3f();
+                float pull;
+                pose.m_85836_();
+                try{
+                    oOooOoooOoo0OOOOOoOooOO0.OooOoOO0oOo0OOO0ooO0oOoo(pose,main);
+                    pull=DrumGrip.support(p,pose,goal);
+                }finally{pose.m_85849_();}
+                if(pull>0 && goal.isFinite())rf2$reach(pose,path,goal,pull);
+            }
+            pose.m_85836_();
+            try{
+                oOooOoooOoo0OOOOOoOooOO0.OooOoOO0oOo0OOO0ooO0oOoo(pose,path);
+                DrumGrip.locator(p,pose);
+            }finally{pose.m_85849_();}
+            return;
+        }
+        if(!DualPistols.paired(p))return;
         var right=model.O0OOO000OoO0OOO0ooOOooo0();
         var left=model.O0oooo00OOOoO000OoOOO0oo();
         List<Runnable> restore=new ArrayList<>(5);
@@ -64,6 +91,65 @@ abstract class YsmPairedPose {
         rf2$restoreFrames.push(restore);
     }
 
+    // While taking or seating the drum, let the support wrist meet the
+    // actual latch before continuing to the foregrip. Rotate only existing
+    // joints, without stretching the mesh or replacing the authored clip.
+    @Unique private void rf2$reach(PoseStack pose,List<OO00oOOOoOoOOoo0O0O0OoOO> path,Vector3f goal,float amount){
+        OO00oOOOoOoOOoo0O0O0OoOO upper=null,fore=null;
+        for(var b:path){
+            switch(b.OOoOoOOo0oooOoOOooo0oO0o()){
+                case "LeftArm" -> upper=b;
+                case "LeftForeArm" -> fore=b;
+            }
+        }
+        if(upper==null || fore==null)return;
+        var hand=new Vector3f();
+        rf2$endpoint(pose,path,hand);
+        if(!hand.isFinite() || hand.distanceSquared(goal)>2.25f)return;
+        goal.lerp(hand,1-amount);
+        var arm=upper;var elbow=fore;
+        float x=arm.OooOoOO0oOo0OOO0ooO0oOoo(),y=arm.Oooo0o0o0o0o0O00o0oO0o0O(),z=arm.OOO0OOoo0o0O0O00o0O0ooOo();
+        float e=elbow.OooOoOO0oOo0OOO0ooO0oOoo();
+        rf2$restoreFrames.pop();
+        rf2$restoreFrames.push(List.of(()->{
+            arm.OooOoOO0oOo0OOO0ooO0oOoo(x);
+            arm.Oooo0o0o0o0o0O00o0oO0o0O(y);
+            arm.OOO0OOoo0o0O0O00o0O0ooOo(z);
+            elbow.OooOoOO0oOo0OOO0ooO0oOoo(e);
+        }));
+        // Estimate the endpoint tangent in the model's coordinate system.
+        // Two bounded sweeps accommodate different proportions and bone rolls.
+        var change=new Vector3f();
+        for(int sweep=0;sweep<2;sweep++)for(int axis=0;axis<4;axis++){
+            if(hand.distanceSquared(goal)<.0008f)return;
+            var joint=axis==3?elbow:arm;
+            float rest=switch(axis){case 0->x;case 1->y;case 2->z;default->e;};
+            float angle=switch(axis){case 1->joint.Oooo0o0o0o0o0O00o0oO0o0O();case 2->joint.OOO0OOoo0o0O0O00o0O0ooOo();default->joint.OooOoOO0oOo0OOO0ooO0oOoo();};
+            rf2$turn(joint,axis,angle+.018f);
+            rf2$endpoint(pose,path,change);
+            change.sub(hand).mul(1/.018f);
+            float arc=((goal.x-hand.x)*change.x+(goal.y-hand.y)*change.y+(goal.z-hand.z)*change.z)/(change.lengthSquared()+.005f);
+            float limit=axis==3?.78f:.61f;
+            float offset=Float.isFinite(arc)?Math.max(-limit,Math.min(limit,angle-rest+arc)):0;
+            rf2$turn(joint,axis,rest+offset);
+            rf2$endpoint(pose,path,hand);
+        }
+    }
+    @Unique private static void rf2$turn(OO00oOOOoOoOOoo0O0O0OoOO part,int axis,float value){
+        switch(axis){
+            case 1->part.Oooo0o0o0o0o0O00o0oO0o0O(value);
+            case 2->part.OOO0OOoo0o0O0O00o0O0ooOo(value);
+            default->part.OooOoOO0oOo0OOO0ooO0oOoo(value);
+        }
+    }
+    @Unique private static void rf2$endpoint(PoseStack pose,List<OO00oOOOoOoOOoo0O0O0OoOO> path,Vector3f point){
+        pose.m_85836_();
+        try{
+            oOooOoooOoo0OOOOOoOooOO0.OooOoOO0oOo0OOO0ooO0oOoo(pose,path);
+            pose.m_85850_().m_252922_().getTranslation(point);
+        }finally{pose.m_85849_();}
+    }
+
     @Unique private static Runnable rf2$mirror(OO00oOOOoOoOOoo0O0O0OoOO src,OO00oOOOoOoOOoo0O0O0OoOO dst) {
         float x=dst.OooOoOO0oOo0OOO0ooO0oOoo(), y=dst.Oooo0o0o0o0o0O00o0oO0o0O(), z=dst.OOO0OOoo0o0O0O00o0O0ooOo();
         float dx=dst.oOOo0o0OOoO000OOo0o00oOo(), dy=dst.O0oooo00OOOoO000OoOOO0oo(), dz=dst.OooOO0OO0ooOoOoooO00o0o0();
@@ -80,5 +166,5 @@ abstract class YsmPairedPose {
     }
 
     @Inject(method=RENDER,at=@At("RETURN"),require=0)
-    private void rf2$end(CallbackInfo ci) { rf2$restoreFrames.pop().forEach(Runnable::run); }
+    private void rf2$end(CallbackInfo ci) { DrumGrip.clear();rf2$restoreFrames.pop().forEach(Runnable::run); }
 }

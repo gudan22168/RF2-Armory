@@ -44,11 +44,13 @@ def rules():
         limits['rf2:'+f.stem]=read(f)['stack_size']
     for f in sorted((DATA/'recipes').glob('*/*.json')):
         r=read(f)['result']
-        limit=1 if r['type']=='gun' else 16 if r['type']=='custom' else limits[r['id']]
+        limit=1 if r['type']=='gun' or f.stem in ('short_fuse','trajectory_module') else 16 if r['type']=='custom' else limits[r['id']]
         assert r.get('item',r).get('count',1)<=limit
         recipes[f.parent.name+'/'+f.stem]=limit
-    assert len(guns)==16 and len(recipes)==30
-    return dict(version=1,parameters=props,guns=guns,recipes=recipes,field=fields())
+    recipes['refit/satchel_contact']=1
+    assert len(guns)==16 and len(recipes)==33
+    return dict(version=1,parameters=props,guns=guns,recipes=recipes,field=fields(),
+                conversion={'minecraft:stone_pressure_plate':1,'minecraft:redstone':1})
 if __name__=='__main__':
     d=rules()
     if '--write' in sys.argv:SCHEMA.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')

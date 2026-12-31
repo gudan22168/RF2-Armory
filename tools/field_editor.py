@@ -13,6 +13,9 @@ def build():
     profile={}
     for item in items:
         key=item['id']
+        if key=='satchel_contact':
+            item.update(recipe='refit/satchel_contact',parts=schema['conversion'])
+            continue
         recipe=('gun/' if item['group']=='gun' else 'ammo/')+key
         cost=read(DATA/'recipes'/(recipe+'.json'))['materials']
         item['recipe']=recipe

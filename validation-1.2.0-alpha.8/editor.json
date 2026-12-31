@@ -1,0 +1,20 @@
+{
+  "page": "editor",
+  "version": "1.2.0-alpha.8",
+  "html": "7dbc7081f81b6ab340721986276b4172a73e8a6f4ca562314e6be8afaf32861b",
+  "sha256": "b77dfdb05399e89abf5d953751f4cbc6980b36e36595629e25bcc9385a8f990f",
+  "cases": [
+    "all refit records and input ranges",
+    "trajectory module recipe, fixed output and undo",
+    "fuse material and fixed output",
+    "contact fixed input guard, valid extra materials",
+    "Nano GL timing and JSON round trip",
+    "bad imports cannot replace state",
+    "server defaults, contact flag, TOML export, import, undo",
+    "mobile editor"
+  ],
+  "inputs": 148,
+  "records": 34,
+  "invalidImports": 21,
+  "settings": 18
+}

@@ -28,7 +28,6 @@ import java.util.Map;
 public final class APFuse {
     public static final ResourceLocation GUN = new ResourceLocation("rf2","mkap97");
     public static final ResourceLocation NANO=new ResourceLocation("rf2","nano_gl");
-    private static final String BANK="rf2:rebound";
     private static final String ARMED = "rf2:sticky";
     private static final DustParticleOptions MINT = new DustParticleOptions(new Vector3f(.15f,1,.35f),.7f);
     private static final DustParticleOptions FLASH = new DustParticleOptions(new Vector3f(.82f,1,.54f),.95f);
@@ -67,15 +66,9 @@ public final class APFuse {
     public static void launch(EntityJoinLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel)
                 || !(event.getEntity() instanceof EntityKineticBullet bullet)
-                || !(GUN.equals(bullet.getGunId()) || NANO.equals(bullet.getGunId()))
+                || !GUN.equals(bullet.getGunId())
                 || !(bullet.m_19749_() instanceof LivingEntity shooter)) return;
         var stack = shooter.m_21205_();
-        if(NANO.equals(bullet.getGunId())) {
-            if (stack.m_41720_() instanceof IGun gun && NANO.equals(gun.getGunId(stack))
-                    && gun.getFireMode(stack)==FireMode.AUTO)
-                ((IForgeEntity)bullet).getPersistentData().m_128379_(BANK,true);
-            return;
-        }
         boolean sticky=stack.m_41720_() instanceof IGun gun && GUN.equals(gun.getGunId(stack))
                 && gun.getFireMode(stack) == FireMode.AUTO;
         double angle=APVolley.launch(shooter,bullet,sticky);
@@ -98,9 +91,16 @@ public final class APFuse {
         }
     }
 
+    @SubscribeEvent
+    public static void track(net.minecraftforge.event.entity.player.PlayerEvent.StartTracking event){
+        if(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
+                && event.getTarget() instanceof EntityKineticBullet bullet
+                && (NANO.equals(bullet.getGunId()) || GUN.equals(bullet.getGunId())))APBounce.track(player,bullet);
+    }
+
     public static boolean rebound(EntityKineticBullet bullet) {
         return NANO.equals(bullet.getGunId()) && bullet.m_9236_() instanceof ServerLevel
-                && ((IForgeEntity)bullet).getPersistentData().m_128471_(BANK);
+                && NanoFuse.ticks(bullet)>0;
     }
 
     public static boolean armed(EntityKineticBullet bullet) {

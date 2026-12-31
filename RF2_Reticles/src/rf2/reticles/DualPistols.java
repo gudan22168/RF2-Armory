@@ -34,7 +34,7 @@ public final class DualPistols {
     record Move(InteractionHand hand, Action action) {}
     record Motion(InteractionHand hand, Action action, int ticks) {}
     static final SimpleChannel NET = NetworkRegistry.newSimpleChannel(new ResourceLocation("rf2_reticles","paired"),
-        () -> "10", "10"::equals, "10"::equals);
+        () -> "13", "13"::equals, "13"::equals);
     private static final Map<ServerPlayer,EnumMap<InteractionHand,HandState>> ACTIVE = new IdentityHashMap<>();
 
     private static final class HandState {

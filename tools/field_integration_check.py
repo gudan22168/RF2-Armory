@@ -70,6 +70,9 @@ def verify_balance(proof, actual, version):
 
 
 def verify(root, version):
+    if version=="1.2.0-alpha.6":
+        from field_refit_check import verify as verify_refits
+        return verify_refits(root,version)
     base = f"RF2-Armory-{version}"
     jar = root / (base + ".jar")
     actual = digest(jar)

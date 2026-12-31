@@ -92,7 +92,9 @@ public final class Combat {
         if(!protectedMap && !event.getAffectedBlocks().isEmpty()){
             event.getAffectedBlocks().removeIf(pos->!TerrainPolicy.mayModify(level,owner,pos));
         }
-        event.getAffectedEntities().removeIf(e->shieldBlast(owner,e));
+        if(source instanceof Satchel charge && charge.contact())
+            event.getAffectedEntities().removeIf(charge::protects);
+        else event.getAffectedEntities().removeIf(e->shieldBlast(owner,e));
     }
     static boolean shieldBlast(Entity source,Entity target){
         var policy=relation(source,target);

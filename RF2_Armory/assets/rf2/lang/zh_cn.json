@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "RF2 军械库",
-  "pack.rf2.desc": "RF2 军械台、14 种枪械、6 种投掷物及配套弹药。",
+  "pack.rf2.desc": "RF2 军械台、14 种枪械、7 种投掷物及配套弹药。",
   "rf2.gun.pistol": "RF2 制式手枪",
   "rf2.gun.pistol.desc": "从警卫的枪套到矿工的腰间，处处能见到这把老伙计。",
   "rf2.block.armory": "RF2 军械台",
-  "rf2.block.armory.desc": "制作 RF2 装备与补给弹药。",
+  "rf2.block.armory.desc": "制造 RF2 装备和弹药。安装改装核心后可改装装备。",
   "rf2.tab.ammo": "弹药与投掷物",
   "rf2.gun.nicw": "NICW 纳米科技单兵战斗武器",
   "rf2.gun.nicw_gl": "NICW · 榴弹",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "消音冲锋枪 · 全自动",
   "rf2.tab.machine_guns": "冲锋枪与机枪",
   "rf2.gun.nicw.rifle": "NICW · 步枪",
-  "rf2.gun.nicw.launcher": "NICW · 榴弹"
+  "rf2.gun.nicw.launcher": "NICW · 榴弹",
+  "rf2.gun.nano_gl.short": "Nano GL · 弹跳（短延时）"
 }

@@ -1,0 +1,9 @@
+{
+  "type": "rf2_reticles:refit_core",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "tacz:blocks/workbench_b"
+    }
+  ]
+}

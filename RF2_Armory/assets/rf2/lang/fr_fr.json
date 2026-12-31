@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "Armurerie RF2",
-  "pack.rf2.desc": "Établi RF2, 14 armes à feu, 6 armes de jet et leurs munitions.",
+  "pack.rf2.desc": "Établi RF2, 14 armes à feu, 7 armes de jet et leurs munitions.",
   "rf2.gun.pistol": "Pistolet de service RF2",
   "rf2.gun.pistol.desc": "On le retrouve aussi bien à la ceinture des gardes qu’à celle des mineurs.",
   "rf2.block.armory": "Établi d’armurerie RF2",
-  "rf2.block.armory.desc": "Permet de fabriquer du matériel et des munitions RF2.",
+  "rf2.block.armory.desc": "Fabriquez du matériel et des munitions RF2. Installez un noyau pour les modifications.",
   "rf2.tab.ammo": "Munitions et armes de jet",
   "rf2.gun.nicw": "Arme individuelle de combat NICW",
   "rf2.gun.nicw_gl": "NICW · Grenade",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "PM · Auto",
   "rf2.tab.machine_guns": "PM et mitrailleuses",
   "rf2.gun.nicw.rifle": "NICW · Fusil",
-  "rf2.gun.nicw.launcher": "NICW · Grenade"
+  "rf2.gun.nicw.launcher": "NICW · Grenade",
+  "rf2.gun.nano_gl.short": "Nano GL · Rebond court"
 }

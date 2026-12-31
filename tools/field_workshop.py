@@ -89,12 +89,15 @@ def inventory_icon(skin,key):
     image.resize((128,128),Image.Resampling.LANCZOS).save(ASSETS/f'textures/gun/slot/{key}.png',optimize=True)
 
 
-def preview(skin,w,h,eye,*,slot=False):
+def preview(skin,w,h,eye,*,slot=False,fitted=False,guided=False):
     eye=unit(np.array(eye,dtype=float))
     right=unit(np.cross([0,1,0],eye));up=np.cross(eye,right)
     basis=np.array([right,up,eye])
     candidates=[]
     for tile,c,b,label,center,axes,width,height in skin.faces:
+        if not fitted and b.startswith("rf2_short_timer"):continue
+        if not guided and b=="rf2_guide_illuminated":continue
+        if b.startswith("rf2_chamber_"):continue
         if label=="Live LED":
             # Photograph full magazines in the workbench illustration.
             name=b.removesuffix("_illuminated").removesuffix("b")

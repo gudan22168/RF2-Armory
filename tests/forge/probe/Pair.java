@@ -74,7 +74,76 @@ public final class Pair {
         call(d,"beginIndependentSession");set(m,"enabled",true);
         side(p,R);side(q,B);call(m,"enroll",p);call(m,"enroll",q);
     }
+    static Satchel meleePad,arrowPad,gunPad,allyPanel;
+    static float hpBefore;
+    static void physicalPanelTests(int frame,String label)throws Exception{
+        if(frame<0 || frame>=12)return;
+        if(frame%3==0){
+            // Give three fresh, non-overlapping panels their normal full level ticks.
+            // TaCZ rewinds a moving hitbox; a direct call to Satchel.tick alone skips
+            // the world's old-position snapshot and the charge is not armed that tick.
+            meleePad=ContactTrial.place(p,true,new BlockPos(-1,-1,5),net.minecraft.core.Direction.UP);
+            arrowPad=ContactTrial.place(p,true,new BlockPos(1,-1,5),net.minecraft.core.Direction.UP);
+            gunPad=ContactTrial.ground();
+            log("RAY first-tick armed="+call(gunPad,"armed",w)+" fixed="+com.tacz.guns.util.HitboxHelper.getFixedBoundingBox(gunPad,q));
+        }
+        if(frame%3!=2)return;
+        boolean direct=frame<6,blast=(frame/3)%2==0;
+        flag("DIRECT",direct);flag("BLAST",blast);
+        ok((boolean)call(gunPad,"armed",w) && (boolean)call(meleePad,"armed",w) && (boolean)call(arrowPad,"armed",w),"three armed targets");
+        ok(!Modes.trips(meleePad,p) && Modes.trips(meleePad,q)!=blast,label+" touch direct="+direct+" blast="+blast);
+        ok(meleePad.m_6469_(q.m_269291_().m_269075_(q),1)!=direct && meleePad.m_213877_()!=direct,label+" melee safe="+direct);
+        var arrow=new net.minecraft.world.entity.projectile.Arrow(w,q);
+        arrow.m_6034_(1.5,1.5,5.5);arrow.m_20256_(new Vec3(0,-2.1,0));w.m_7967_(arrow);arrow.m_8119_();
+        ok(arrowPad.m_213877_()!=direct,label+" arrow safe="+direct);
+        arrow.m_146870_();
+        var bullet=ammo(q,new Vec3(.5,1.5,5.5),new Vec3(0,-2.1,0));
+        var hit=com.tacz.guns.util.EntityUtil.findEntityOnPath(bullet,bullet.m_20182_(),new Vec3(.5,0,5.5));
+        log("RAY "+label+" target="+(hit==null?"miss":hit.getEntity().m_19879_())+" wanted="+gunPad.m_19879_()+" physical="+gunPad.m_20191_()+" fixed="+com.tacz.guns.util.HitboxHelper.getFixedBoundingBox(gunPad,q)+" shooter="+(bullet.m_19749_()==q)+" gun="+bullet.getGunId());
+        bullet.m_8119_();
+        ok(hit!=null && hit.getEntity()==gunPad && gunPad.m_213877_()!=direct,label+" TaCZ safe="+direct+" removed="+gunPad.m_213877_()+" bulletRemoved="+bullet.m_213877_());
+        for(var panel:new Satchel[]{meleePad,arrowPad,gunPad})panel.m_146870_();
+        bullet.m_146870_();flag("DIRECT",true);flag("BLAST",true);
+    }
+    static void humanPanels(ServerLevel l)throws Exception{
+        if(tick==47){
+            var server=w.m_7654_();
+            var gate=ContactTrial.ground();
+            ok(Modes.trips(gate,q) && !Modes.trips(gate,p),"human opponent can trip panel");
+            flag("MONSTERS_ONLY",true);
+            var mob=husk(-4,8);
+            ok(!Modes.trips(gate,q) && Modes.trips(gate,mob),"monster filter excludes human opponents");
+            mob.m_146870_();flag("MONSTERS_ONLY",false);
+            server.m_129997_(false);
+            ok(!Modes.trips(gate,q)&&!gate.strike(q),"server PvP off protects opponent");
+            server.m_129997_(true);
+            w.m_6188_().m_6546_(q.m_6302_(),red);
+            flag("DIRECT",false);flag("BLAST",false);
+            ok(!Modes.trips(gate,q) && !gate.strike(q),"scoreboard friendly fire off overrides RF2");
+            flag("DIRECT",true);flag("BLAST",true);
+            gate.m_146870_();red.m_83355_(true);
+        }
+        physicalPanelTests(tick-48,"scoreboard");
+        // The hostile HUD list is published at a four-tick interval.
+        // Leave two full sync cycles before the pre-existing tick 70 check.
+        if(tick==60){w.m_6188_().m_6519_(q.m_6302_(),red);red.m_83355_(false);}
+        physicalPanelTests(tick-71,"FTB");
+        if(tick==83){
+            allyPanel=ContactTrial.ground();
+            q.m_8999_(l,.5,0,5.5,180,0);
+        }
+        if(tick==87){
+            ok(!allyPanel.m_213877_(),"ally standing on active panel while protected");
+            hpBefore=q.m_21223_();flag("BLAST",false);
+        }
+        if(tick==91){
+            ok(allyPanel.m_213877_() && q.m_21223_()<hpBefore,"ally sets off charge when allowed");
+            flag("BLAST",true);
+            q.m_8999_(l,.5,0,6.5,180,0);q.m_20256_(Vec3.f_82478_);q.f_19802_=0;
+        }
+    }
     static void run(ServerLevel l,ServerPlayer player)throws Exception{
+        humanPanels(l);
         if(tick==25){
             setup(l,player);
             q=w.m_6907_().stream().filter(x->x!=p).findFirst().orElseThrow();

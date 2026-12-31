@@ -1,0 +1,10 @@
+{
+  "page": "guide",
+  "version": "1.2.0-alpha.7",
+  "html": "15933092cf5fabf9386501eabebb30c847016ecdc071c6a90251576cfa534b5d",
+  "sha256": "9cad2426fadea4658a76efd59e0fb1d957d57a998337825f6abaaeefbf70dff0",
+  "cases": [
+    "catalog and conversion batches",
+    "ten measured angles, two trace comparisons"
+  ]
+}

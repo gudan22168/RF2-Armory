@@ -24,7 +24,8 @@ public final class IntegrationPlugin implements IMixinConfigPlugin {
     @Override public void onLoad(String mixinPackage){}
     @Override public String getRefMapperConfig(){return null;}
     @Override public boolean shouldApplyMixin(String target,String mixin){
-        if(mixin.endsWith(".CsCombat") || mixin.endsWith(".CsCatalog")){
+        if(mixin.endsWith(".CsCombat") || mixin.endsWith(".CsCatalog")
+                || mixin.endsWith(".CsTeam") || mixin.endsWith(".CsInfection")){
             String id=target.startsWith("com.taczarmory.")?"tacz_armory":"taczcsbot";
             return LoadingModList.get().getModFileById(id)!=null;
         }

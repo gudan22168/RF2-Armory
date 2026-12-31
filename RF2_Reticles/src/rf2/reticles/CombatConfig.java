@@ -7,7 +7,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 /** Server-owned world settings, including the integrated server in single-player. */
 public final class CombatConfig {
     private static final ForgeConfigSpec SPEC;
-    static final ForgeConfigSpec.BooleanValue DIRECT, BLAST, EFFECTS, SPIDERS, FTB, ARENAS, TACTICS;
+    static final ForgeConfigSpec.BooleanValue DIRECT, BLAST, EFFECTS, SPIDERS, FTB, ARENAS, TACTICS, MONSTERS_ONLY;
     static final ForgeConfigSpec.IntValue GRENADES, DRONES, RAIL_LOCK, RAIL_GAP;
     static final ForgeConfigSpec.DoubleValue RAIL_ERROR, IMPACT, BREACH;
     static final ForgeConfigSpec.IntValue RAIL_CUTS;
@@ -19,6 +19,9 @@ public final class CombatConfig {
         BLAST=b.comment("Block blast damage and its impulse, including charges and thrown grenades.").define("explosions",true);
         EFFECTS=b.comment("Block new ignition, shock, disorientation, stagger and debuffs.").define("effects",true);
         SPIDERS=b.comment("Protect allies from spider targeting and splash, and their devices from friendly fire.").define("spiders",true);
+        b.pop().push("satchel");
+        MONSTERS_ONLY=b.comment("Only hostile mobs trigger contact satchels. Players and match bots can still hit them.")
+                .define("monstersOnly",false);
         b.pop().push("teams");
         FTB=b.comment("Use FTB Teams membership outside a shared match when installed.").define("ftbTeams",true);
         ARENAS=b.comment("Use live teams in TACZ CS Bot or Armory Protocol matches. Install just one.").define("matchTeams",true);

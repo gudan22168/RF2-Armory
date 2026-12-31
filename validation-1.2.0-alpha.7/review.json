@@ -1,0 +1,15 @@
+{
+  "page": "review",
+  "version": "1.2.0-alpha.7",
+  "html": "f306ca360a254409f4096c8993b4fa10fd44a5f833535d136e10e8e7e9459642",
+  "sha256": "9cad2426fadea4658a76efd59e0fb1d957d57a998337825f6abaaeefbf70dff0",
+  "cases": [
+    "fresh build and default station",
+    "slider pointer, keyboard and end stops",
+    "shader pair and neighbor",
+    "unlock, modules, JEI and restored state",
+    "recipe and raw PNG dialog",
+    "offline image index and complete logs",
+    "narrow display and compact controls"
+  ]
+}

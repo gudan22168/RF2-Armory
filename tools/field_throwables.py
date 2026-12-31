@@ -36,7 +36,6 @@ def localize():
         'item.rf2_reticles.fire_grenade.desc':('炸开一团烈焰，落进水里便会熄灭。','A burst of flame that water can quench.'),
         'item.rf2_reticles.shock_grenade.desc':('蓝光扰乱方向，让地面上的追兵踉跄失足。','A blue flash scrambles direction and makes pursuers stumble.'),
         'item.rf2_reticles.satchel.desc':('能贴在墙上的定时炸药，贴牢后便开始倒计时。','A timed charge that starts ticking the moment it sticks.'),
-        'screen.rf2_reticles.controls':('鼠标或滚轮选择   /   松开挂载   /   Esc 取消','Move or scroll   /   Release to equip   /   Esc to cancel'),
         'screen.rf2_reticles.loadout':('投掷物挂载','EQUIP THROWABLE'),
     })
     # Append the original satchel sound subtitles after the shared item names

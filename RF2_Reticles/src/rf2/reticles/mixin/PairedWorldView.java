@@ -15,6 +15,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import rf2.reticles.DualClient;
+import rf2.reticles.DrumGrip;
+import rf2.reticles.NanoFuse;
 import rf2.reticles.GrenadePose;
 import rf2.reticles.DualPistols;
 import rf2.reticles.RailShot;
@@ -30,14 +32,19 @@ abstract class PairedHeldItems {
                                 float a,float b,float partial,float d,float e,float f) {
         if(right || !(actor instanceof Player))return right;
         var main=actor.m_21205_();
-        return main.m_41720_() instanceof IGun gun && RailShot.GUN.equals(gun.getGunId(main));
+        return NanoFuse.launcher(main) || main.m_41720_() instanceof IGun gun && RailShot.GUN.equals(gun.getGunId(main));
     }
 
     @Inject(method="m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
         at=@At("HEAD"),cancellable=true)
     private void rf2$bothHands(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity,
                               float a,float b,float partial,float d,float e,float f,CallbackInfo ci) {
+        DrumGrip.clear();
         if (!(entity instanceof Player p)) return;
+        if (NanoFuse.launcher(p.m_21205_()) && ((RenderLayer<?,?>)(Object)this).m_117386_() instanceof PlayerModel<?> player){
+            DrumGrip.wrist(p,player,pose);
+            return;
+        }
         if (GrenadePose.active(p) && ((RenderLayer<?,?>)(Object)this).m_117386_() instanceof PlayerModel<?> model) {
             GrenadePose.draw(p,model,pose,buffers,light,partial);
             ci.cancel();return;
@@ -48,6 +55,10 @@ abstract class PairedHeldItems {
             ci.cancel();
         }
     }
+
+    @Inject(method="m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
+        at=@At("RETURN"))
+    private void rf2$endGrip(CallbackInfo ci){DrumGrip.clear();}
 }
 
 @Mixin(value=PlayerModel.class,priority=900,remap=false)
@@ -58,6 +69,10 @@ abstract class PairedArmPose {
         var model=(PlayerModel<?>)(Object)this;
         if (GrenadePose.active(p)) {
             GrenadePose.animate(p,model);
+            return;
+        }
+        if (NanoFuse.launcher(p.m_21205_())){
+            DrumGrip.animate(p,model);
             return;
         }
         if (!DualPistols.paired(p)) return;

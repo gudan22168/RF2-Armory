@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "Arsenal RF2",
-  "pack.rf2.desc": "Bancada de RF2, 14 armas de fogo, 6 arremessáveis e munição.",
+  "pack.rf2.desc": "Bancada de RF2, 14 armas de fogo, 7 arremessáveis e munição.",
   "rf2.gun.pistol": "Pistola de serviço RF2",
   "rf2.gun.pistol.desc": "Uma velha conhecida nos cintos de guardas e mineiros.",
   "rf2.block.armory": "Bancada de armamento RF2",
-  "rf2.block.armory.desc": "Fabrica equipamentos e munição de RF2.",
+  "rf2.block.armory.desc": "Fabrique equipamentos e munições RF2. Instale um núcleo para liberar modificações.",
   "rf2.tab.ammo": "Munição e arremessáveis",
   "rf2.gun.nicw": "Arma individual de combate NICW",
   "rf2.gun.nicw_gl": "NICW · Granada",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "SMT · Automática",
   "rf2.tab.machine_guns": "SMTs e metralhadoras",
   "rf2.gun.nicw.rifle": "NICW · Fuzil",
-  "rf2.gun.nicw.launcher": "NICW · Granada"
+  "rf2.gun.nicw.launcher": "NICW · Granada",
+  "rf2.gun.nano_gl.short": "Nano GL · Quique curto"
 }

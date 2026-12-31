@@ -30,7 +30,9 @@
     "PairedHolster",
     "PairedLeftLocator",
     "YsmPairedHolster",
-    "YsmPairedPose"
+    "YsmPairedPose",
+    "WorkshopIndex",
+    "WorkshopRender"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -46,7 +48,11 @@
     "BlastSurface",
     "CsCatalog",
     "CsCombat",
+    "CsTeam",
+    "CsInfection",
     "ArmoryData",
-    "ArmoryRecipes"
+    "ArmoryRecipes",
+    "RefitMenu",
+    "RefitAccess"
   ]
 }

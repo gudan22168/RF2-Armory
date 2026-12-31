@@ -30,11 +30,14 @@ final class Squads {
         warned=true;
     }
     static UUID id(LivingEntity e){
-        if(API==null || !(e instanceof Player) || !CombatConfig.FTB.get())return null;
+        return e instanceof Player?byId(e.m_20148_()):null;
+    }
+    static UUID byId(UUID player){
+        if(API==null || player==null || !CombatConfig.FTB.get())return null;
         try{
             Object api=API.api.invoke(null);
             if(api==null || !Boolean.TRUE.equals(API.ready.invoke(api)))return null;
-            var team=(Optional<?>)API.lookup.invoke(API.manager.invoke(api),e.m_20148_());
+            var team=(Optional<?>)API.lookup.invoke(API.manager.invoke(api),player);
             return team.isEmpty()?null:(UUID)API.id.invoke(team.get());
         }catch(ReflectiveOperationException | RuntimeException | LinkageError ex){warn(ex);return null;}
     }

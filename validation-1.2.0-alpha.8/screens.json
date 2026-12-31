@@ -1,0 +1,550 @@
+{
+  "sha256": "b77dfdb05399e89abf5d953751f4cbc6980b36e36595629e25bcc9385a8f990f",
+  "html": "373c69f0582231da7dcdf99e46adacd1a5a5da6283832ef158583f45bd75ca99",
+  "images": {
+    "core-recipe": {
+      "scenario": "station",
+      "frame": "core-recipe.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "5b685a115e23aaecb6265cf04f6ebc3a7ce06220b054326ccf8056954ee05dcc"
+    },
+    "station-before": {
+      "scenario": "station",
+      "frame": "station-before.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "dd9c03710303d7e281fa31dab474312382d3072b3e74bfc29680e25f85f088ab"
+    },
+    "station-after": {
+      "scenario": "station",
+      "frame": "station-after.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8f02c99c7ad27ebfd55510edfeec2ae8bb8809f0d636972b0dcf80c7504f63af"
+    },
+    "station-closed": {
+      "scenario": "station",
+      "frame": "station-closed.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "62740948e67083b91d3bf259b1c99582ed1c953d28d242b4fc7e543e3d92d2d7"
+    },
+    "station-open": {
+      "scenario": "station",
+      "frame": "station-open.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d5f4ab6b55631551c4b865d5d76d5256c326a0fd98cbdf88959c14d99780a94d"
+    },
+    "station-tool": {
+      "scenario": "station",
+      "frame": "station-tool.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "51b0b7f2f4ea18553977c962a2d83579d69bc575c701bc6248c85b8d7783ea22"
+    },
+    "station-pair": {
+      "scenario": "station",
+      "frame": "station-pair.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "911157900fd6cda4295d6bc8ea429ba5c1547d6ea3e5027e20d9712c4165b12b"
+    },
+    "station-reload": {
+      "scenario": "station",
+      "frame": "station-reload.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "2ee3ef6a641a7df69ea5a76b43225cdded571268466b3fa86e2a32499cb7bcaa"
+    },
+    "station-neighbor": {
+      "scenario": "station",
+      "frame": "station-neighbor.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6fb0bd378a2ab766ca28a0dafdb92ff96e66d59fbd96ac855ff443a8fd188325"
+    },
+    "lit-before": {
+      "scenario": "station+shader+ysm",
+      "frame": "station-before.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "d8dd8b590eca6687d1c484b8c25581d2a4b9f7222cf26a83c210580e34b33146"
+    },
+    "lit-after": {
+      "scenario": "station+shader+ysm",
+      "frame": "station-after.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "c8206d04dc5b2d263a8b4c9b50dec52e6f0b34700d46bde0efc6798949b832e9"
+    },
+    "lit-tool": {
+      "scenario": "station+shader+ysm",
+      "frame": "station-tool.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "52a57be9150f4be7206f74578ab793d09a37b5d42b77ff12ad9551b1bc772817"
+    },
+    "lit-pair": {
+      "scenario": "station+shader+ysm",
+      "frame": "station-pair.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "7acc1568ccf0572f1c38aa40cffe14419d56866d590c6971dcaa921e6d609e33"
+    },
+    "smith": {
+      "scenario": "ward",
+      "frame": "smith.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b5a6f6e833f60874a682c5c3cfce2ef3dc36c6b2567562d74fd4b12b7c62ef39"
+    },
+    "install": {
+      "scenario": "ward",
+      "frame": "install.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "488ae23a99f48b34ab6be3fdc9c2960ae19b05e6ff398689a5320c1e68a628e8"
+    },
+    "craft": {
+      "scenario": "ward",
+      "frame": "craft.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "11af44c284ec9e2ae2312cbad412d03348f3e0c5981adf6d9368a07fb74d01d0"
+    },
+    "conversion": {
+      "scenario": "ward",
+      "frame": "conversion.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "5bc80cc859703f831840181321be33bc2abed9429b0d86371dbd823c2fba4856"
+    },
+    "switch": {
+      "scenario": "ward",
+      "frame": "switch.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "4e1f55ca57c21792b4dff76eb908cfeb2b82de3c19f652fcbb39b23954f1a9ad"
+    },
+    "installed": {
+      "scenario": "ward",
+      "frame": "installed.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9666688bfa49e90ad8e10ca8bb288668641aa110c9bb621107f4f56dca1d81d6"
+    },
+    "jei-install": {
+      "scenario": "ward+jei",
+      "frame": "install.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a6669b325efbf0c51989adfa31dd0e31dff8337e4c600f9a9ed2018e13a6d396"
+    },
+    "jei-conversion": {
+      "scenario": "ward+jei",
+      "frame": "conversion.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6d3d4c59fcd1f5f67ae12f1b7ab65042cf8cb22d069a7d9a2160e90dd80d2731"
+    },
+    "jei-switch": {
+      "scenario": "ward+jei",
+      "frame": "switch.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b1fcf5946415eeb030a72dfa74eae775264bcdddb4d0fc7a809fd8ccd786fe87"
+    },
+    "jei-installed": {
+      "scenario": "ward+jei",
+      "frame": "installed.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "afc3955708180a1605755b156acc5f79dbdfd7cc1f2195360e9ab6b55b6b247a"
+    },
+    "jei-creative": {
+      "scenario": "ward+jei",
+      "frame": "creative.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "3ba49cd3713a6c1c11ec745bc5a88944bfea2eaccb6f9c3128ebde729e755ade"
+    },
+    "jei-refit": {
+      "scenario": "ward+jei",
+      "frame": "jei-refit.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "3e7dab37790a63f25d921d94b0122c17d9d89f68c5aae497d212ae64d7666aeb"
+    },
+    "module-craft": {
+      "scenario": "modules+locales",
+      "frame": "module-craft.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "93f29f2f2cf5921974ca3186abbd12d5862a75952b60fa2a6430881a08e44a2f"
+    },
+    "stacked": {
+      "scenario": "modules+locales",
+      "frame": "stacked.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "86821ce1c6257ec7c624fe4bad1877792d1f7c0cf1e39f418f70eb80b2062601"
+    }
+  },
+  "interface": [
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "preview-edge",
+      "xywh": [
+        285,
+        168,
+        9,
+        552
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "preview-base",
+      "xywh": [
+        285,
+        720,
+        402,
+        9
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "preview-controls",
+      "xywh": [
+        300,
+        183,
+        99,
+        30
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "scroll-arrow",
+      "xywh": [
+        713,
+        336,
+        288,
+        18
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "list-edge",
+      "xywh": [
+        695,
+        312,
+        6,
+        412
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "material-edge",
+      "xywh": [
+        1029,
+        306,
+        288,
+        9
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "action-edge",
+      "xywh": [
+        1029,
+        633,
+        288,
+        9
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "smith",
+      "area": "confirm-top",
+      "xywh": [
+        1152,
+        657,
+        144,
+        6
+      ],
+      "offsetY": 3,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "jei-install",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "jei-install",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "install",
+      "other": "jei-install",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "conversion",
+      "other": "jei-conversion",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "conversion",
+      "other": "jei-conversion",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "conversion",
+      "other": "jei-conversion",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "installed",
+      "other": "jei-installed",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "installed",
+      "other": "jei-installed",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "installed",
+      "other": "jei-installed",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "switch",
+      "other": "jei-switch",
+      "area": "choices",
+      "xywh": [
+        693,
+        306,
+        330,
+        423
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "switch",
+      "other": "jei-switch",
+      "area": "ingredients",
+      "xywh": [
+        1029,
+        306,
+        288,
+        321
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    },
+    {
+      "first": "switch",
+      "other": "jei-switch",
+      "area": "action",
+      "xywh": [
+        1029,
+        633,
+        288,
+        96
+      ],
+      "offsetY": 0,
+      "changedPixels": 0
+    }
+  ],
+  "pixels": [
+    {
+      "area": "crt",
+      "first": "before",
+      "second": "after",
+      "xyxy": [
+        366,
+        260,
+        638,
+        420
+      ],
+      "changed": 24814,
+      "threshold": 12
+    },
+    {
+      "area": "wrench",
+      "first": "before",
+      "second": "after",
+      "xyxy": [
+        852,
+        474,
+        1007,
+        556
+      ],
+      "changed": 3516,
+      "threshold": 12
+    },
+    {
+      "area": "cartridges",
+      "first": "before",
+      "second": "after",
+      "xyxy": [
+        738,
+        493,
+        819,
+        527
+      ],
+      "changed": 0,
+      "threshold": 12
+    },
+    {
+      "area": "crt-loaded",
+      "first": "after",
+      "second": "reload",
+      "xyxy": [
+        366,
+        260,
+        638,
+        420
+      ],
+      "changed": 0,
+      "threshold": 12
+    },
+    {
+      "area": "wrench-loaded",
+      "first": "after",
+      "second": "reload",
+      "xyxy": [
+        852,
+        474,
+        1007,
+        556
+      ],
+      "changed": 0,
+      "threshold": 12
+    },
+    {
+      "area": "menu",
+      "first": "closed",
+      "second": "open",
+      "xyxy": [
+        289,
+        108,
+        580,
+        162
+      ],
+      "changed": 15552,
+      "threshold": 12
+    },
+    {
+      "area": "independent",
+      "first": "closed",
+      "second": "neighbor",
+      "xyxy": [
+        289,
+        108,
+        580,
+        162
+      ],
+      "changed": 0,
+      "threshold": 12
+    }
+  ]
+}

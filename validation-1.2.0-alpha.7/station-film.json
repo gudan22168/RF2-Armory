@@ -1,0 +1,139 @@
+{
+  "version": "1.2.0-alpha.7",
+  "jar": "9cad2426fadea4658a76efd59e0fb1d957d57a998337825f6abaaeefbf70dff0",
+  "fps": 20,
+  "audio": false,
+  "sourceFrames": 923,
+  "cuts": [
+    {
+      "scene": "original",
+      "first": 0,
+      "frames": 36,
+      "startImage": "0030_01_031.png",
+      "endImage": "0065_01_066.png",
+      "digest": "079caa231d04a76f605785d3bb918887daaf64824cc0d72123b5ef852bfc2445"
+    },
+    {
+      "scene": "stock-menu",
+      "first": 36,
+      "frames": 33,
+      "startImage": "0090_03_023.png",
+      "endImage": "0122_03_055.png",
+      "digest": "36ec083c98d87641b6b672b9ad9483aba0117c4e1d29811bf30e7aeba2fbbc85"
+    },
+    {
+      "scene": "recipe",
+      "first": 69,
+      "frames": 46,
+      "startImage": "0140_05_011.png",
+      "endImage": "0185_05_056.png",
+      "digest": "64f8957ab8cf5a8756698cfa8fd9b04bc700fb2e188f8537ec8ae35a26e7ac39"
+    },
+    {
+      "scene": "core",
+      "first": 115,
+      "frames": 27,
+      "startImage": "0320_07_134.png",
+      "endImage": "0346_07_160.png",
+      "digest": "e93658bb44ec2324931f8f082a5ca8ea157b00b61c32186b37c9a0dd16a9a6c5"
+    },
+    {
+      "scene": "upgrade",
+      "first": 142,
+      "frames": 55,
+      "startImage": "0347_10_001.png",
+      "endImage": "0401_10_055.png",
+      "digest": "d7aede043a30e6e7d32668ce27242b6e8af2e5860799f186db6a75a1a849fc76"
+    },
+    {
+      "scene": "detail",
+      "first": 197,
+      "frames": 38,
+      "startImage": "0435_12_023.png",
+      "endImage": "0472_12_060.png",
+      "digest": "4695f8072b2c630d4d7df64ab23296d251f3c39c433c5ccc12616d32ba919960"
+    },
+    {
+      "scene": "unlocked",
+      "first": 235,
+      "frames": 33,
+      "startImage": "0680_16_138.png",
+      "endImage": "0712_16_170.png",
+      "digest": "529cb76efa85a3b63eeb266fb075d5b8b4228e06cdf338595e7091ae3be38b62"
+    },
+    {
+      "scene": "refit",
+      "first": 268,
+      "frames": 21,
+      "startImage": "0714_31_002.png",
+      "endImage": "0734_31_022.png",
+      "digest": "ecf9d4168819cc7c0c330abadf6da04bbc0fa9e8fce8275e4e0943574d2a10c5"
+    },
+    {
+      "scene": "fuse",
+      "first": 289,
+      "frames": 40,
+      "startImage": "0741_32_007.png",
+      "endImage": "0780_32_046.png",
+      "digest": "d0a0d43480077ad711a9c336934c1de9cb618c7bde6d217ec795a0d1f1a5b1af"
+    },
+    {
+      "scene": "module",
+      "first": 329,
+      "frames": 40,
+      "startImage": "0787_33_007.png",
+      "endImage": "0826_33_046.png",
+      "digest": "649639403e0f185ac478ecd9e13f3cea85d1a776c3b10583116f9560d0699155"
+    },
+    {
+      "scene": "crafted",
+      "first": 369,
+      "frames": 26,
+      "startImage": "0833_34_007.png",
+      "endImage": "0858_34_032.png",
+      "digest": "83b7987f89ddf63cbd42b3e8adaae12b5a8233e09bf85bd7ddebd3f9c548ecf7"
+    },
+    {
+      "scene": "fit",
+      "first": 395,
+      "frames": 26,
+      "startImage": "0865_35_007.png",
+      "endImage": "0890_35_032.png",
+      "digest": "12080865aa1c77d48f6c438043ff248a689924d8f15748ec4baecf97771daec4"
+    },
+    {
+      "scene": "installed",
+      "first": 421,
+      "frames": 26,
+      "startImage": "0897_36_007.png",
+      "endImage": "0922_36_032.png",
+      "digest": "36f5b73addd5cbd1262b2ec96adf719b42f85d849adfd91df28b483928b5c4d4"
+    },
+    {
+      "scene": "pair",
+      "first": 447,
+      "frames": 41,
+      "startImage": "0501_14_024.png",
+      "endImage": "0541_14_064.png",
+      "digest": "b6045edd314312f0322f51a3e6dbb13cf6d008c7f21c9b4bce0440b8ad581419"
+    }
+  ],
+  "installation": [
+    "owning a core gives no access",
+    "STATION client use SUCCESS",
+    "live use charged once and left other bench locked",
+    "recorded input PART from MAKE",
+    "recorded input MAKE_GUIDE from MAKE_GUIDE",
+    "recorded input CONFIRM from MAKE_GUIDE",
+    "recorded input GUIDE from FIT_GUIDE",
+    "recorded input CONFIRM from FIT_GUIDE",
+    "recorded guide installed on selected launcher",
+    "recorded 923 game frames",
+    "recorded guide paid once and fitted on server"
+  ],
+  "restart": "core survived server restart only on upgraded table",
+  "openCapture": "b39bb8ef53630f06379dba33a0c75c9073aa1a726041d203c97a7b800219fcc4",
+  "sha256": "85f436a4bc0c7feddc59145868d3eab3715fa684e8450e2210cf32b2ba53f235",
+  "frames": 488,
+  "seconds": 24.4
+}

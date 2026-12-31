@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "field": {
+    "nano_gl": {
+      "bounce_ticks": 30
+    }
+  },
+  "recipes": {
+    "ammo/trajectory_module": {
+      "materials": {
+        "minecraft:copper_ingot": 2,
+        "minecraft:amethyst_shard": 2,
+        "minecraft:redstone": 2
+      }
+    },
+    "ammo/short_fuse": {
+      "materials": {
+        "minecraft:copper_ingot": 2,
+        "minecraft:quartz": 1,
+        "minecraft:redstone": 1
+      }
+    },
+    "refit/satchel_contact": {
+      "materials": {
+        "minecraft:stone_pressure_plate": 1,
+        "minecraft:redstone": 2
+      }
+    }
+  }
+}

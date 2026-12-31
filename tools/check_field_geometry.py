@@ -16,12 +16,12 @@ def inspect(i,tol=.019):
 def inventory(key,tol):
     from field_grenades import MODELS,WORKSHOP
     from field_rig import read
-    book=read(WORKSHOP/(key+'.bbmodel'))
-    sources=['satchel'] if key=='satchel' else [key+'_body','pull_pin']
+    book=read(WORKSHOP/(key+'.bbmodel')) if not key.endswith('_far') else None
+    sources=[key] if key.startswith('satchel') else [key+'_body','pull_pin']
     boxes=[]
     for src in sources:
         for part in read(MODELS/(src+'.json'))['elements']:
-            item=book['elements'][len(boxes)]
+            item=book['elements'][len(boxes)] if book else {'name':'Distance shell '+str(len(boxes)+1)}
             lo,hi=[np.asarray(part[s],dtype=float) for s in ('from','to')]
             rotation=np.eye(3)
             center=(lo+hi)/2
@@ -82,6 +82,6 @@ if __name__=='__main__':
     if not 0<=args.tolerance<.8:
         parser.error('tolerance must be below the broad-phase search margin')
     results=[inspect(i,args.tolerance) for i in range(len(MAKERS))]
-    results.extend(inventory(k,args.tolerance) for k in ('satchel','frag_grenade','fire_grenade','shock_grenade'))
+    results.extend(inventory(k,args.tolerance) for k in ('satchel','satchel_contact','satchel_contact_far','frag_grenade','fire_grenade','shock_grenade'))
     raise SystemExit(0 if all(results) else 1)
 

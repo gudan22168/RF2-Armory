@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF2 军械库 · Nano GL 转膛、换弹与选枪</title>
+<style>
+:root{--fg:#202322;--weak:#565e5a;--line:#c5c6bf;--bg:#eeeee9;--accent:#007066;--hot:#75efe0;--warm:#ff7455;--panel:#202322}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--bg);font:15px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif}main,.row{width:min(1410px,94%);margin:auto}
+button,a,select{font:inherit;cursor:pointer;color:inherit}button,a{border:0;background:transparent;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #da663d;outline-offset:3px}
+header{background:#202222;color:#fff}.row,.bar,.menu,.labels,.modes,figcaption,.name,.tools{display:flex;align-items:center;gap:18px}.row,.bar,.labels,figcaption{justify-content:space-between}
+.row{height:69px}.name{font-weight:650;letter-spacing:.04em}.logo{display:inline-flex;font:italic 900 27px/1 Arial,sans-serif;letter-spacing:-.035em;align-items:center}.logo:before{content:"";display:inline-block;width:4px;height:22px;transform:skew(-18deg);background:var(--warm);box-shadow:7px 0 var(--warm);margin-right:17px}
+.code,.sub,.ticket,.tag{font:600 12px/1.6 Consolas,'Microsoft YaHei UI',monospace;letter-spacing:.06em}.code{color:#c1c6c4}.tag{color:var(--hot);border-left:1px solid #53615f;padding-left:16px}
+.bar{margin:25px auto 14px;flex-wrap:wrap}.sub{color:var(--accent);letter-spacing:.15em;margin-bottom:2px}h1{font-size:clamp(23px,2.6vw,32px);font-weight:720;margin:0;letter-spacing:.035em;line-height:1.35}
+.modes{flex-wrap:wrap;gap:0;border-bottom:1px solid #bfc1bb}.modes button{font-weight:650;padding:10px 16px;color:var(--weak);border-bottom:3px solid transparent;white-space:nowrap}
+.modes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.modes button:hover{background:#e0e4de}
+.viewer{background:#222423;color:white;border:1px solid #252825;display:grid;grid-template-columns:213px minmax(0,1fr)}
+aside{background:#242625;display:flex;flex-direction:column;min-width:0;padding:19px 12px}.menu{display:block}
+.group{color:#a9b0ac;font-size:12px;letter-spacing:.16em;font-weight:550;padding:9px 14px 7px}.group:not(:first-child){margin-top:12px;border-top:1px solid #414542;padding-top:16px}
+.menu button{width:100%;display:flex;justify-content:space-between;text-align:left;color:#e2e5e2;padding:9px 11px;border-left:3px solid transparent;line-height:1.45}
+.menu button:hover{background:#363a38}.menu button[aria-pressed=true]{color:var(--hot);background:#214742;border-color:var(--hot);font-weight:650}.menu button[aria-pressed=true]:after{content:"›";font:21px/21px Arial}
+#more{width:100%;font-size:13px;margin-top:15px;padding:7px 6px}#localeBox{display:grid;gap:7px;padding:6px 5px 15px;color:#bfc5c2;font-size:13px}
+select{background:#151716;border:1px solid #535955;color:#fff;max-width:100%;padding:8px}
+figure{margin:0;min-width:0;background:#121313;display:flex;flex-direction:column}.labels{gap:10px;padding:12px 18px;background:#181a19;border-bottom:1px solid #353837}.ticket{color:#bec5c0}.tools{font-size:13px;gap:14px}.tools button{padding:0}.tools button:hover,.tools a:hover{color:var(--hot)}
+#bed{background:#111212;flex:1;display:grid;place-items:center;min-height:0;overflow:hidden}
+#stage.observer{aspect-ratio:5/3}
+#stage{position:relative;display:inline-grid;width:100%;aspect-ratio:16/9;--cut:50%;user-select:none;overflow:hidden;background:#161817}
+#stage img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#stage img:not([src]){visibility:hidden}
+#stage.four{width:min(100%,825px);aspect-ratio:4/3}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#compare,#slider{position:absolute;inset:0;width:100%;height:100%}#slider{margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#guide{position:absolute;left:var(--cut);width:2px;background:var(--hot);top:0;bottom:0;transform:translateX(-50%);pointer-events:none}
+#guide:before{content:"‹  ›";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--hot);color:#17352f;border:1px solid #174840;padding:3px 8px;font:700 20px/1.25 Arial;white-space:pre;box-shadow:0 1px 8px #0004}
+#compare:focus-within #guide:before{outline:2px solid #fff;outline-offset:2px}
+.stamp{position:absolute;top:10px;background:#121212db;padding:3px 10px;font:700 12px/1.6 Consolas,monospace;color:white}
+#then{left:10px;border-left:3px solid var(--warm)}#now{right:10px;border-right:3px solid var(--hot);color:var(--hot)}
+figcaption{align-items:baseline;padding:15px 18px 19px;background:#1a1c1b;gap:16px;flex-wrap:wrap;border-top:1px solid #313532}
+#title{font-size:17px;font-weight:650}#desc{color:#c5cbc7;font-size:14px;flex:1;min-width:min(100%,310px)}
+#bed:fullscreen{width:100%;height:100%;background:#101010}
+#bed:fullscreen #stage{width:min(100vw,177.77vh)}#bed:fullscreen #stage.four{width:min(100vw,133.33vh)}#bed:fullscreen #stage.observer{width:min(100vw,166.66vh)}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:28px 0 20px}
+.details div{border-top:1px solid #777e79;padding:13px 0 2px}.details b{display:block;font-size:16px;margin-bottom:6px}.details p{font-size:14px;color:var(--weak);margin:0}
+footer{border-top:1px solid var(--line);padding:14px 0 26px;overflow-wrap:anywhere;color:#5d645f;font-size:12px}footer code{display:inline-block;max-width:100%}[hidden]{display:none!important}
+@media(max-width:980px){.viewer{grid-template-columns:1fr}aside{padding:10px 11px;gap:7px}.menu{display:flex;flex-wrap:wrap;gap:5px;overflow:visible;max-height:none}.menu button{font-size:13px;width:auto;padding:6px 9px;background:#313432}.group,.menu button[aria-pressed=true]:after{display:none}#localeBox{display:flex;align-items:center;padding:2px}.details{gap:14px}.bar{gap:14px}}
+@media(max-width:660px){.row{height:54px}.name{gap:12px}.code{display:none}.tag{padding-left:12px}.bar{margin:18px 0 12px;gap:10px}.modes{width:100%}.modes button{flex:1;min-width:0;font-size:14px;padding:8px 5px}.viewer{margin:0 -1.6%}.labels{padding:9px 11px;gap:6px}.ticket{font-size:11px}.tools{font-size:12px;gap:10px}figcaption{padding:10px 13px 15px;gap:5px}#desc{font-size:13px;flex-basis:100%}.details{grid-template-columns:1fr}.stamp{top:4px;font-size:10px;padding:1px 5px}#then{left:4px}#now{right:4px}.menu button{font-size:12px;padding:5px 6px}.details{margin:18px 0}}
+@media(min-width:981px){.menu button{padding-block:6px}.group:not(:first-child){margin-top:6px;padding-top:10px}}
+@media(min-width:981px) and (max-width:1190px){.menu button{font-size:14px;padding-block:4px}.group{padding-block:6px 3px}}
+#stage.loupe:not(.hub) #current{transform:scale(3);transform-origin:50% 57%}
+#stage.hub.loupe img{transform:scale(3.4);transform-origin:94% 100%}
+#stage.hub.loupe #old{clip-path:inset(0 calc(100% - var(--hubcut)) 0 0)}
+#zoom[aria-pressed=true]{color:var(--hot)}
+#readings{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;background:#171c1c;padding:10px 18px;font:13px/1.5 Consolas,"Microsoft YaHei UI",monospace;color:#c3cdc9;border-top:1px solid #35403d}
+#readings b{color:var(--hot);font-size:14px;font-weight:600}
+@media(max-width:980px){.modes{max-width:100%}.modes button{padding:9px 10px}.bar{gap:12px}.menu button[aria-pressed=true]{box-shadow:inset 0 -1px var(--hot)}}
+@media(max-width:660px){.modes button{padding:8px 3px;font-size:13px;white-space:nowrap}#readings{gap:4px 13px;font-size:12px;padding:8px 11px}#readings b{font-size:12px}.labels{flex-wrap:wrap}.tools{gap:10px}.ticket{font-size:10px}.group{display:none}}
+@media(max-width:393px){.modes{display:grid;grid-template-columns:repeat(4,1fr);width:100%}}
+@media(max-width:360px){.labels{justify-content:space-between}.tools{gap:8px;font-size:11px}.ticket{letter-spacing:0}.modes{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="row"><div class="name"><span class="logo">RF2</span>军械库<span class="tag" id="build"></span></div><span class="code" id="runtime"></span></div></header>
+<main>
+<div class="bar"><div><div class="sub">FIELD CHECK　 /　实机对照</div><h1>Nano GL 转膛与换弹</h1></div>
+<nav class="modes" aria-label="查看方式"><button data-mode="motion">弹鼓</button><button data-mode="current">军械台</button><button data-mode="flight">移动</button><button data-mode="arc">弹道</button><button data-mode="bench">装拆</button><button data-mode="diff">新旧对照</button><button data-mode="lang">语言</button></nav></div>
+<div class="viewer">
+<aside>
+<label id="localeBox" hidden>语言<select id="locale" aria-label="语言"></select></label>
+<nav class="menu" aria-label="实机场景" id="menu"></nav>
+<select id="more" aria-label="更多本版画面"><option value="">更多实机画面</option></select>
+</aside>
+<figure>
+<div class="labels"><span id="dims" class="ticket"></span><div class="tools"><button id="zoom" aria-pressed="false">放大准星</button><button id="full" type="button">全屏</button><a id="save" download>保存本版原图 ↓</a></div></div>
+<div id="bed"><div id="stage"><img alt="" id="current" draggable="false"><img alt="" id="old" draggable="false" hidden>
+<div id="compare" hidden><span id="then" class="stamp"></span><span id="now" class="stamp"></span><i id="guide"></i><input id="slider" type="range" min="0" max="100" value="50" aria-label="两张实机图的分界线"></div>
+</div></div>
+<div id="readings" hidden></div>
+<figcaption aria-live="polite"><span id="title"></span><span id="desc"></span></figcaption>
+</figure></div>
+<section class="details" aria-label="验收范围">
+<div><b>转膛核对</b><p>从满鼓打到空鼓，再补入三发。换另一把同名枪再打两发，切回原枪仍为空鼓。</p></div>
+<div><b>两件各自工作</b><p>解算模块只提供提示。短引信从首次碰撞开始计时，默认从 1.9 秒缩至 1 秒。两个部件都可独立拆回背包。</p></div>
+<div><b>双客户端</b><p id="network"></p></div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script id="record" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('record').textContent);
+const items={
+motion:[
+['弹鼓转位',[
+['rotor-mid','内盘转动','开火后，刚打空的膛位离开枪管。弹底、空膛和两侧凸耳绕同一根轴转动。为看清弹鼓，前六发录制时临时隐藏了 HUD。'],
+['rotor-after','第一发就位','每次推进 60°。外壳固定，内盘在止挡处轻微回弹。'],
+['rotor-half','剩下三发','已经发射三次，下一发位于枪管后面。'],
+['rotor-last','最后一发','打空后内盘仍转完最后一格。'],
+['rotor-empty','空鼓归位','六次转位回到起始角度。空仓扣动扳机不会再次转动。']]],
+['第三人称',[
+['hand-stow','托住旧鼓','收枪后，左手接住旧鼓，向腰侧收回。'],
+['hand-lift','送入新鼓','左手带起新鼓，推回机匣，旋紧后回到护木。'],
+['ysm-stow','YSM 取下','使用 YSM 自带角色，从手部挂点读取姿势。'],
+['ysm-lift','YSM 托起','手掌先送鼓，再移到护木。换弹时暂时调整左臂关节，绘制完恢复原姿势。']]],
+['双客户端旁观',[
+['observer-stow','对方收鼓','两个独立客户端连接同一台本地服务器。旁观方上下行各增加约 80 毫秒延迟。'],
+['observer-lift','对方送鼓','左手带起新鼓。转移到枪上时先显示满鼓，装备数据同步后双方均为 3 发。']]],
+['第一人称',[
+['exchange','空鼓与新鼓同框','空仓时旧鼓松脱下落。左手从另一侧送来装有 6 发的新鼓，动作总长仍为 2.62 秒。'],
+['retained','带 3 发收鼓','左手握住旧鼓并将它收起。服务器保留这 3 发，只从备弹里补 3 发。'],
+['limited','只剩 2 发备弹','新鼓上只有 2 枚金属弹底。装填完成后枪里有 2 发，背包里剩 0 发。'],
+['interrupted','中途切枪','在装填前切走再切回。枪里仍有 2 发，12 发备弹全部保留。']]]],
+flight:[
+['创造飞行',[
+['move-hover','悬停','作为移动前的基准，保持高度和视角不动。'],
+['move-left','向左飞行','横移时菱形保持在准星下方，弹道仍受重力影响。'],
+['move-right','向右飞行','以同样的俯角向右移动，核对菱形与实际首跳的距离。'],
+['move-up','上升','垂直抬升时根据当前画面视点重新估计首跳。'],
+['move-down','下降','俯角不变，接近地面后预计首跳距离也变短。'],
+['move-diagonal','斜向飞行','同时前进和右移。画面采样和实弹发射之间仍有视点位移，实弹保留散布。'],
+['move-forward','向前飞行','移动测试使用默认服主参数。每个方向各 1 发，结果只代表这次实测。']]],
+['地面',[['move-walk','步行','保持相同视角行走，再次核对首跳位置。']]]],
+arc:[
+['同一把 Nano GL',[
+['wall-both','双件叠加','短引信亮起双箭头，解算模块点亮原灯条两端。菱形表示预计首跳位置，青色虚线表示反弹方向。'],
+['wall-module','只装解算模块','角度不变。拆下短引信，菱形仍在原处，弹跳后留给榴弹的时间更长。'],
+['fuse','只装短引信','保留倒计时与枪背双箭头，恢复带刻度的弹跳准星。'],
+['bare','原装','平直灯窗和原装准星。两件都能在军械台独立拆下。']]],
+['地形与视野',[
+['floor-both','低角度触地','借地面把榴弹送向远处。只提示第一跳，虚线末端表示预测范围的边界。'],
+['corner-both','远处墙角','利用虚线判断反弹方向。散布、移动或提前撞上生物都可能让实际落点改变。'],
+['long-both','33 格开阔射道','同一视线下，画面中央保留瞄准点，菱形随弹道下坠。'],
+['cover','矮墙遮挡','保持举枪角度，平移到掩体后。榴弹能飞越矮墙，首跳点不可见时不画提示。']]],
+['光影对照',[
+['bliss-wall-both','Bliss · 墙面','同一把双装 Nano GL。左侧为默认光照，右侧开启 Bliss 2.1.2 与 YSM。'],
+['bliss-long-both','Bliss · 远处','同一瞄准角度，远处的菱形落在枪背上方。拖动分隔线对照两种光照。']]],
+['解算范围',[
+['contact','只标首跳','客户端选择 contact，保留空心菱形。'],
+['direct','直击模式','双件都在枪上，直击模式保留原来的准星。'],
+['fast-wall-module','短倒计时 · 4 刻','测试服把原装引信设为 4 刻，同时降低初速和反弹系数。'],
+['fast-wall-both','短倒计时 · 2 刻','同一组设置，双装后只提示引爆前的方向，虚线提前截止。']]]],
+bench:[
+['军械台',[
+['module-smith','制造页','原生军械台也能直接制作解算模块。'],
+['module-craft','制作模块','默认需要铜锭 2、紫水晶碎片 1、红石粉 2。'],
+['module-fit','安装预览','左侧预览选中枪械，右侧列出材料与数量。'],
+['module-only','安装完成','当前枪械和视角保留，可以直接继续装引信。']]],
+['独立装拆',[
+['stack-fuse','加装短引信','已有解算模块，单独比较两种引信的延时。'],
+['stacked','两件都在','两行都可拆，点击所需操作即可。'],
+['module-remove','拆下解算模块','只退回解算模块。'],
+['fuse-retained','保留短引信','短引信仍在原枪上，解算模块回到背包。'],
+['remove-fuse','拆下短引信','同一把枪重新装齐后，这次单独拆引信。'],
+['guide-retained','保留解算模块','保留解算，计时恢复原装。'],
+['stock-restored','全部拆下','原枪的名称、弹量和射击模式全部保留。']]]],
+current:[
+['同名枪定位',[
+['rack-main','优先选择主手','带五把完全同名的 Nano GL 进入军械台，当前手持的那把默认选中。'],
+['rack-hotbar','悬停与选中','小枪按背包位置排列。白边跟随指针，青色只标出选中的那把。左侧保留枪名和改装效果。'],
+['rack-bag','切到背包里的枪','直接点小枪切换。按下确认之前，不消耗任何材料。'],
+['rack-offhand','副手单独改装','刚给背包里的枪装好了短引信。现在给副手这把同名枪装解算模块，另外 3 把保持原样。']]],
+['连续改装',[
+['twelve-done','改完 12 包','仍在接触型改装页。还剩一个定时包，下一批数量自动调到 1。'],
+['twelve','确认前','改装数量为 12。右侧列出本次所需材料，点击确认才会扣除。'],
+['half','第一批完成','还有足够的材料。原来的数量保留，可以直接确认下一批。'],
+['switch','定时包用尽','材料下方出现「换挂接触型」。直接离开会保留原来的挂载。'],
+['switched','完成换挂','换挂是独立操作，不消耗材料。']]],
+['Nano GL',[
+['crafted','制作完成','仍在制作引信这一项，材料按实际消耗刷新。'],
+['installed','安装完成','保留这把枪和已安装的部件，下一步可选「拆下引信」。'],
+['removed','拆卸完成','同一把枪恢复了原装小窗，引信回到背包。']]],
+['创造模式',[
+['infinite','材料无限','材料栏显示 ∞。仍需留出成品空间。'],
+['creative-repeat','连续改装','一批完成后继续显示本次选择的数量。']]]],
+diff:[['α.5  /  α.6 · 弹鼓',[
+['rotor-mid','第一发转动','拖动分隔线对照开火后的画面。左侧是旧版，右侧是新版。'],
+['rotor-after','第一发就位','对照弹底留下的空位和止挡。'],
+['rotor-half','第三发就位','旧版按显示顺序隐藏弹底。新版空膛沿内盘转过。'],
+['rotor-last','末发转动','空鼓转完最后一格。']]],
+['第三人称',[
+['hand-stow','左手收鼓','同一侧面机位，对照旧鼓取下时的位置。'],
+['hand-lift','左手送鼓','旧版弹鼓独自移动。新版新鼓由左手托起。']]],
+['军械台',[
+['rack-hotbar','悬停状态','枪名下方与指针旁不再重复显示编号。'],
+['rack-bag','选择背包中的枪','青色选中格和枪图标按背包实际位置显示。'],
+['rack-offhand','副手','副手单独列出。']]],
+['飞行复测',[
+...['left','right','diagonal'].map((k,i)=>['move-'+k,['向左','向右','斜飞'][i],'弹道未改动。两版在同一场地分别实射，检查标记仍在画面中线。'])]]],
+lang:[['双件装配',[
+['guide','安装解算模块','实机检查装配预览与材料名称。'],
+['unfit','拆下解算模块','核对返还物品和原装准星说明。']]],
+['小窗口',[
+['install','短延时引信','左侧对照弹跳延时。'],
+['convert','改装数量','核对数量框和按钮文本。'],
+['handover','换挂','原装包耗尽后可选择换挂。'],
+['list','挂载列表','两组变种展开显示。']]]]
+};
+const localeNames={zh_cn:'简体中文',zh_tw:'繁體中文',en_us:'English',de_de:'Deutsch',es_es:'Español',fr_fr:'Français',ja_jp:'日本語',ko_kr:'한국어',pt_br:'Português (Brasil)',ru_ru:'Русский'};
+for(const [iso,name] of Object.entries(localeNames))$('locale').add(new Option(name,iso));
+const more={
+ 'party-observer-stow':'FTB Teams · 后方看收鼓','party-observer-lift':'FTB Teams · 后方看送鼓',
+ fresh:'空仓 · 满鼓装入',refilled:'带余弹 · 换上满鼓','drum-third':'第三人称 · 收鼓','lit-exchange':'Bliss 与 YSM · 换弹',
+ 'rack-fitted':'背包的枪已装引信','rack-first':'副手切到快捷栏',
+ 'rotor-ready':'开火前','rotor-partial':'补入三发','rotor-third':'第三人称开火','lit-rotor':'Bliss · 内盘转动',
+ 'hand-keep':'侧后方收鼓','hand-side':'备弹仅两发','ysm-keep':'YSM · 侧后方收鼓','ysm-side':'YSM · 送入两发',
+ 'floor-module':'地面 · 仅解算','corner-module':'墙角 · 仅解算','long-module':'远处 · 仅解算',
+ 'restacked':'拆装顺序对照','hip':'腰射','off':'本地关闭解算','third':'第三人称','hidden':'隐藏界面','restored':'恢复完整提示',
+ 'fast-floor-module':'地面 · 4 刻','fast-floor-both':'地面 · 2 刻','fast-corner-module':'墙角 · 4 刻','fast-corner-both':'墙角 · 2 刻',
+ typing:'正在输入数量',shortfall:'材料不足',conversion:'生存 · 改装前',
+ 'dense-stock':'自定义 · 七项材料','dense-infinite':'自定义 · 创造',
+ 'dense-after':'自定义 · 生存确认后','dense-free-after':'自定义 · 创造确认后',
+ 'free-make':'创造 · 制作引信','free-fit':'创造 · 安装引信','mode-change':'切换游戏模式',
+ room:'背包 · 叠放余量','room-full':'背包 · 已满',
+ 'small-twelve':'小窗口 · 输入 12','small-twelve-done':'小窗口 · 完成 12 包','small-infinite':'小窗口 · 创造',
+ stock:'Nano GL · 原装',short:'Nano GL · 短延时',sight:'Nano GL · 举枪',creative:'创造标签页',
+ install:'安装预览',inspect:'旋转预览',craft:'单独制作引信',missing:'缺少引信',smith:'军械台制造页',
+ 'small-install':'小窗口 · 安装','small-conversion':'小窗口 · 改造','small-switch':'小窗口 · 换挂',
+ 'jei-install':'JEI · 安装','jei-conversion':'JEI · 改装','jei-installed':'JEI · 安装完成','jei-switch':'JEI · 换挂',
+ same:'两把同名武器',identical:'第二把完成安装',keep:'保留原挂载',loadout:'挂载列表',folded:'折叠分类',
+ depleted:'定时型用尽',remap:'自定义按键','contact-held':'手持接触型',devices:'两款包体'
+};
+for(const [id,name] of Object.entries(more))if(data.images[id])$('more').add(new Option(name,id));
+$('more').onchange=()=>{const id=$('more').value;if(id)view([id,more[id],'']);else view(items.current[0][1][0])};
+let mode='motion',active;
+function zoom(yes){
+ $('stage').classList.toggle('loupe',yes);
+ $('zoom').setAttribute('aria-pressed',String(yes));
+ $('zoom').textContent=yes?'查看全图':$('stage').classList.contains('hub')?'放大弹鼓':'放大准星';
+}
+$('zoom').onclick=()=>zoom(!$('stage').classList.contains('loupe'));
+function telemetry(key){
+ if(key.startsWith('move-')){
+  const {previous:a,current:b}=data.motion.samples[key.slice(5)];
+  const delta=data.pixels.offsetX[key.slice(5)];
+  const bar=$('readings');bar.replaceChildren();bar.hidden=false;
+  for(const [label,value] of [['α.5 开火前偏差',a.visible],['α.6 开火前偏差',b.visible],['α.6 同视点偏差',b.sameEye]]){
+   const item=document.createElement('span'),strong=document.createElement('b');
+   strong.textContent=value.toFixed(2)+' 格';item.append(label+' ',strong);bar.append(item);
+  }
+  if(delta){
+   const item=document.createElement('span'),strong=document.createElement('b');
+   strong.textContent=Math.abs(delta.previous)+' → '+Math.abs(delta.current)+' px';
+   item.append('距中线 ',strong);bar.append(item);
+  }
+  return;
+ }
+ const f=key.startsWith('bliss-')?'guide+shader+ysm':key.startsWith('fast-')?'guide4':'guide';
+ const m=data.flights[f].shots[key.replace(/^(fast|bliss)-/,'')];
+ const bar=$('readings');bar.replaceChildren();bar.hidden=!m;
+ if(!m)return;
+ const rows=[['预计距离',m.distance.toFixed(1)+' 格'],['实射首跳',m.liveTick+' 刻'],['首跳偏差',m.marker.toFixed(2)+' 格'],['碰撞后延时',Number((m.fuse/20).toFixed(2))+' 秒'],['方向线',m.length.toFixed(2)+' 格']];
+ for(const [label,value] of rows){
+  const item=document.createElement('span'),strong=document.createElement('b');
+  strong.textContent=value;item.append(label+' ',strong);bar.append(item);
+ }
+}
+function split(){
+ const n=Number($('slider').value);
+ $('stage').style.setProperty('--cut',n+'%');
+ $('stage').style.setProperty('--hubcut',((n+94*2.4)/3.4)+'%');
+ $('then').hidden=n<18;$('now').hidden=n>82;
+}
+function view(row){
+ active=row;
+ const [id,label,note]=row;
+ $('more').value=Object.hasOwn(more,id)?id:'';
+ const key=mode==='lang'?id+'-'+$('locale').value:id;
+ const [w,h,png]=data.images[key],lighting=key.startsWith('bliss-'),diff=lighting||mode==='diff';
+ telemetry(key);
+ const hub=(key.startsWith('rotor-') && key!=='rotor-third')||key==='lit-rotor';
+ $('stage').classList.toggle('hub',hub);
+ $('zoom').hidden=!hub && (mode!=='arc'||lighting);
+ zoom(hub);
+ $('stage').classList.toggle('four',w===960);
+ $('stage').classList.toggle('observer',w===800);
+ $('current').src='data:image/png;base64,'+png;$('current').alt=label+' · '+data.version;
+ $('current').dataset.frame=key;
+ $('compare').hidden=$('old').hidden=!diff;
+ if(diff){
+  const prev=lighting?data.images[key.slice(6)]:data.before[id];
+  $('then').textContent=lighting?'默认光照':data.previous;
+  $('now').textContent=lighting?'Bliss + YSM':data.version;
+  $('old').src='data:image/png;base64,'+prev[2];
+  $('old').alt=label+' · '+$('then').textContent;
+  if(lighting)$('slider').value=38;
+  split();
+ }else $('old').removeAttribute('src');
+ $('save').href=$('current').src;$('save').download='RF2-'+data.version+'-'+key+'.png';
+ $('dims').textContent=w+' × '+h;
+ $('title').textContent=label;
+ $('desc').textContent=note;
+ for(const b of $('menu').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===id));
+}
+function choose(which){
+ mode=which;$('more').hidden=mode!=='current';
+ $('menu').replaceChildren();$('localeBox').hidden=mode!=='lang';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ for(const [group,rows] of items[mode]){
+  const h=document.createElement('div');h.className='group';h.textContent=group;$('menu').append(h);
+  for(const row of rows){
+   const b=document.createElement('button');b.dataset.id=row[0];b.textContent=row[1];b.onclick=()=>view(row);$('menu').append(b);
+  }
+ }
+ $('menu').scrollTop=0;$('slider').value=50;view(items[mode][0][1][0]);
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+$('slider').oninput=split;$('locale').onchange=()=>view(active);
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{await $('bed').requestFullscreen()}catch{$('full').hidden=true}};
+$('build').textContent=data.version;
+$('runtime').textContent='MINECRAFT 1.20.1  /  FORGE 47.4.29  /  TaCZ '+data.tacz;
+$('network').textContent='同机独立服分别测试原版队伍与 FTB Teams。重连后交换武器，提示跟随接枪者，弹速取自服务端。其中一轮为一名玩家上下行各增加 80 毫秒延迟。';
+$('foot').textContent=data.cases.length+' 组实机测试　/　'+data.logCount+' 份运行记录　/　JAR SHA-256  ';
+const sum=document.createElement('code');sum.textContent=data.jar;$('foot').append(sum);
+choose(mode);
+</script>
+</body>
+</html>

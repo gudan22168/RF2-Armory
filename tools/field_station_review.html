@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RF2 军械库 · Nano GL 弹跳命中</title>
+<style>
+:root{color-scheme:dark;--bg:#141617;--fg:#f5f4ef;--sub:#b8bdbb;--edge:#434948;--gray:#222626;--hot:#60ebda;--orange:#ffb267;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{width:min(1312px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--edge)}
+.brand{display:flex;gap:10px;align-items:baseline;line-height:1}
+.brand b{font:italic 950 29px/.95 Arial,sans-serif;letter-spacing:-1.6px}
+.brand b:before{content:"//";color:var(--orange);margin-right:8px;letter-spacing:0}
+.brand span{font:700 13px/1 var(--mono);letter-spacing:.1em}
+code,.stamp{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+.stamp{color:var(--sub)}
+.title{padding:22px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,2.2vw,35px);font-weight:760;letter-spacing:.025em;line-height:1.32}
+h1 span{font-weight:400;color:#858c89;margin:0 .3em}
+.title p{color:var(--sub);margin-top:7px}
+button,summary,input{cursor:pointer;touch-action:manipulation}
+button{font:inherit;border-radius:3px;padding:7px 12px;border:1px solid transparent;color:var(--sub);background:transparent}
+button:is(:hover,:focus-visible){color:#fff;background:#373f3e}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+button[aria-pressed=true]{background:var(--hot);color:#10211d;font-weight:650}
+.group{display:flex;gap:4px;padding:4px;background:#202324;border:1px solid var(--edge);border-radius:5px}
+#scenes{margin:0 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+#scenes button{border-color:var(--edge);padding:7px 15px}
+#scenes button[aria-pressed=true]{background:#293f3c;color:#95fff1;border-color:#5fcec1}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:22px;align-items:start}
+.stage{border:1px solid #505554;background:#0b0d0d;border-radius:5px;overflow:hidden}
+.view{position:relative;overflow:hidden;aspect-ratio:16/9;--cut:0%;user-select:none}
+.view img,.view .control,.view .rail{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.view img{object-fit:contain;pointer-events:none}
+#after{clip-path:inset(0 0 0 var(--cut))}
+.view .rail{background:var(--hot);width:2px;left:clamp(0px,var(--cut),calc(100% - 2px));box-shadow:0 0 7px #0009;pointer-events:none}
+.rail:after{content:'‹ ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;height:34px;width:34px;line-height:30px;background:var(--hot);color:#0c1716;text-align:center;font-weight:900;font-size:20px;box-shadow:0 0 10px #0009}
+.view .control{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.view:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:-3px}
+.bar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:7px;background:var(--gray);border-top:1px solid var(--edge)}
+.pair{display:flex;gap:3px}
+.bar button{padding:6px 12px;font-size:14px}
+#zoom{margin-left:auto;color:#e5eae9}
+#zoom:before{content:'⛶';margin-right:7px}
+#caption{margin:13px 0 6px;color:#cdd2cf;line-height:1.7}
+#caption b{color:var(--orange);margin-right:12px}
+aside{background:#202323;border-radius:5px;border:1px solid var(--edge)}
+section{padding:17px}
+section+section{border-top:1px solid var(--edge)}
+h2{font-size:17px;letter-spacing:.02em}
+.cardhead{display:flex;align-items:center;gap:13px}
+.cardhead img{width:49px;image-rendering:pixelated}
+.cardhead small{color:var(--orange);font:12px var(--mono);letter-spacing:.11em}
+.recipe{margin:15px 0 10px;display:grid;gap:3px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.recipe i{height:41px;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center;background:#393e3d;color:#e7ebe9;border-bottom:2px solid #535958}
+.recipe .c{color:#ffc797;background:#47372d;border-color:#845e43}
+.recipe .r{color:#ffb5ac;background:#452d2c;border-color:#895450}
+.recipe .k{background:#27413d;color:#8ffde9;border-color:#49867b}
+aside p{color:#c0c6c3;font-size:14px;line-height:1.75}
+aside p+p{margin-top:8px}
+aside .link{color:var(--hot);padding:6px 0 0;font-size:14px}
+aside .link:hover{text-decoration:underline;background:none}
+hr{border:0;border-top:1px solid var(--edge);margin:14px 0}
+section h2+p{margin-top:8px}
+details{margin-top:30px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:15px 2px}
+summary{font-weight:650}
+#meta{font:13px var(--mono);color:#b5bfba;margin:0 9px;font-weight:400}
+#report{padding:12px 0 8px}
+#report p{margin:8px 0}
+#log{display:grid;gap:5px 18px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));margin-top:16px}
+#log div{color:#c1c9c6;display:flex;justify-content:space-between;font:13px/1.55 var(--mono);gap:6px}
+#log span{color:var(--hot)}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(195px,100%),1fr));gap:12px;margin:20px 0}
+#wall button{padding:0;overflow:hidden;background:var(--gray);text-align:left}
+#wall img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#101211}
+#wall span{display:block;padding:7px 10px;font-size:13px}
+footer{color:#a2aaa6;font-size:13px;margin:14px auto 24px}
+dialog{padding:0;background:#171b1a;max-width:98vw;max-height:97dvh;width:max-content;border:1px solid var(--edge);margin:auto}
+dialog::backdrop{background:#070808e8}
+dialog header{padding:5px 10px;position:sticky;top:0;left:0;width:100%;background:#232726}
+dialog header b{font-size:14px}
+dialog header div{display:flex;gap:6px}
+#full{display:block;max-width:97vw;max-height:calc(97dvh - 58px);object-fit:contain;cursor:zoom-in;margin:auto}
+#full.raw{max-width:none;max-height:none;cursor:zoom-out}
+[hidden]{display:none!important}
+@media(max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:1fr 1fr}section+section{border-top:none;border-left:1px solid var(--edge)}.title{align-items:start}.title p{font-size:14px}.bar button{font-size:13px}}
+@media(max-width:610px){header,main,footer{width:94%}header{padding:14px 0}.brand b{font-size:23px}.stamp{font-size:12px}.stamp span{display:none}.title{padding:16px 0 12px}button,#scenes button,.bar button{font-size:13px;padding:6px 9px}.bar{padding:5px}.bar #zoom{padding:6px 3px}#scenes{gap:5px;margin-bottom:10px}#scenes button{flex:auto}#caption{font-size:14px}.grid{gap:11px}aside{display:block}section+section{border-left:0;border-top:1px solid var(--edge)}#wall{grid-template-columns:1fr 1fr}#wall span{font-size:12px;padding:5px}#meta{display:block;margin:5px 0 0 18px}dialog header button{padding:5px}}
+#impact{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(272px,1fr);gap:24px;align-items:center;padding:5px 0 26px;border-bottom:1px solid var(--edge)}
+#impact video{width:100%;display:block;aspect-ratio:16/9;background:#0e1315}
+#impact h2{font-size:clamp(19px,1.7vw,25px);letter-spacing:.025em;margin-bottom:9px}
+#impact p{color:var(--sub);line-height:1.75}
+#impact dl{display:grid;grid-template-columns:minmax(80px,1fr) auto;gap:12px 16px;border-block:1px solid var(--edge);padding-block:18px;margin-block:20px}
+#impact dt{color:var(--sub)}#impact dd{margin:0;font-weight:650;color:var(--hot);text-align:right}
+@media(max-width:860px){#impact{grid-template-columns:1fr;gap:14px}#impact dl{padding-block:11px;margin-block:12px}}
+</style>
+<body>
+<header><div class="brand"><b>RF2</b><span>ARMORY</span></div><div class="stamp"><span>MINECRAFT 1.20.1　/　</span><code id="ver"></code></div></header>
+<main>
+  <div class="title"><div><h1>Nano GL <span>/</span> 弹跳命中</h1><p>同一靶位与初速，原装引信。左侧为上版，右侧为本版。</p></div></div>
+  <div id="impact">
+    <video id="clip" controls playsinline preload="auto" aria-label="Nano GL 正面命中与借墙命中实机对照"></video>
+    <div><h2>撞墙反弹，命中就炸</h2>
+      <p>榴弹直接打中敌人、借墙反弹后命中，或贴地滚到敌人脚下，都会在接触点爆炸。</p>
+      <dl><dt>正面命中</dt><dd>第 7 刻起爆</dd><dt>借墙命中</dt><dd>第 6 刻碰墙 → 第 11 刻起爆</dd></dl>
+      <p>没打中目标时，从第一次反弹开始计算。原装引信等 38 刻，短引信等 20 刻。受爆炸保护的队友能挡回榴弹，剩余时间照常扣减。</p>
+    </div>
+  </div>
+  <div class="title">
+    <div><h1>军械台<span>/</span>改装核心</h1><p>在普通工作台合成核心，手持核心右键 RF2 军械台。升级后从左上角进入改装。</p></div>
+    <div id="light" class="group" role="group" aria-label="光影"><button data-lit="0" aria-pressed="true">默认光照</button><button data-lit="1" aria-pressed="false">Bliss + YSM</button></div>
+  </div>
+  <nav id="scenes" aria-label="实机画面"></nav>
+  <div class="grid">
+    <div>
+      <div class="stage">
+        <div class="view" id="view">
+          <img id="before" alt=""><img id="after" alt="">
+          <span class="rail" aria-hidden="true" hidden></span>
+          <input class="control" id="cut" type="range" min="0" max="100" value="0" aria-label="左右拖动对照">
+        </div>
+        <div class="bar">
+          <div class="pair" id="actions" role="group" aria-label="切换画面"><button data-pos="100"></button><button data-pos="50">拖动对比</button><button data-pos="0"></button></div>
+          <button id="zoom">原图</button>
+        </div>
+      </div>
+      <p id="caption" aria-live="polite"></p>
+    </div>
+    <aside>
+      <section>
+        <div class="cardhead"><img id="core" alt=""><div><small>RF2 / REFIT</small><h2>RF2 改装核心</h2></div></div>
+        <div class="recipe" aria-label="普通工作台配方">
+          <i>铁锭</i><i class="c">铜锭</i><i>铁锭</i>
+          <i class="r">红石粉</i><i class="k">比较器</i><i class="r">红石粉</i>
+          <i>铁锭</i><i class="c">铜锭</i><i>铁锭</i>
+        </div>
+        <button class="link" id="recipe">查看工作台实机图 ↗</button>
+      </section>
+      <section>
+        <h2>每台一枚</h2>
+        <p>点桌面的任意一边都可以。所有能用这台军械台的玩家共享改装功能，旁边的台子独立。</p>
+        <p>创造模式安装不消耗核心。生存正常拆台时，核心和军械台分别掉落。</p>
+        <hr>
+        <h2>Nano GL</h2>
+        <p>短延时引信与弹道解算模块都在改装页制作。两件能一起装，也能分别拆下再用。</p>
+      </section>
+    </aside>
+  </div>
+  <details id="evidence"><summary>实机记录与全部原图 <span id="meta"></span></summary>
+    <div id="report"><p id="checks"></p><p>联机验证使用本机独立服务端和两个客户端，包含模拟延迟与 FTB Teams。未测公网。</p><code id="digest"></code></div>
+    <div id="wall"></div><div id="log"></div>
+  </details>
+</main>
+<footer>Forge 47.4.29　·　TaCZ 1.2.0-hotfix　·　隔离存档实机截图</footer>
+<dialog id="photo" aria-labelledby="name"><header><b id="name"></b><div><button id="ratio">1∶1</button><button id="close">关闭</button></div></header><img id="full" alt=""></dialog>
+<script id="record" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const data=JSON.parse($('#record').textContent);
+$('#clip').src='data:video/mp4;base64,'+data.impact;
+const names={
+ 'core-recipe':'核心合成','station-before':'原装军械台','station-after':'升级后','station-closed':'未升级的制造页','station-open':'已升级的制造页',
+ 'station-tool':'扳手与终端','station-pair':'两台并排','station-reload':'重进世界','station-neighbor':'相邻未升级的台子',
+ 'lit-before':'光影 · 原装','lit-after':'光影 · 已升级','lit-tool':'光影 · 近景','lit-pair':'光影 · 两台并排',
+ 'smith':'常规制造','install':'安装引信','craft':'制作引信','conversion':'接触型改装','switch':'换挂','installed':'已装引信',
+ 'jei-install':'JEI · 安装引信','jei-conversion':'JEI · 接触型改装','jei-switch':'JEI · 换挂','jei-installed':'JEI · 已装引信',
+ 'jei-creative':'RF2 创造标签','jei-refit':'JEI 改装配方','module-craft':'制作解算模块','stacked':'两件叠装'
+};
+const scenes=[
+  ['升级前后','station-after','station-before','升级前','升级后','终端换成带有扳手图标的改装界面，铜柄扳手放在弹药与弹匣之间。',true],
+  ['桌面近景','station-tool','','','','小扳手一头开口，一头是环形。屏幕下沿亮起 CORE ONLINE。',true],
+  ['相邻对照','station-pair','','','','左边已经安装核心。右边保留原有枪械示意图和空桌面。',true],
+  ['左上入口','station-open','station-closed','升级前','升级后','手里有核心时入口仍然隐藏。安装之后左上角出现「改装」，常规页只列基础物品。'],
+  ['改装配方','module-craft','craft','短延时引信','解算模块','在改装页选择制作项目，右边核对材料。装上解算模块时可以保留短延时引信。'],
+  ['双件叠装','stacked','','','','选中背包里的 Nano GL，分别管理引信和解算模块。'],
+  ['JEI','jei-refit','','','','JEI 单独列出改装配方，核心本身仍在普通工作台合成。'],
+  ['重进世界','station-reload','station-after','退出前','重进后','同机位比较两次加载，扳手和终端内容保持一致。']
+];
+let index=0,lit=false,ready=false;
+const pic=key=>'data:image/png;base64,'+data.images[key][2];
+function keyFor(value){return lit && scenes[index][6] ? value.replace('station-','lit-') : value}
+function setImage(el,key){
+ if(el.dataset.key===key)return;
+ el.src=pic(key);el.alt=names[key];el.dataset.key=key;
+}
+function apply(){
+ const a=+$('#cut').value;
+ $('#view').style.setProperty('--cut',a+'%');
+ $('.rail').hidden=!(a>0&&a<100);
+ all('[data-pos]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pos==='50'?a>0&&a<100:a===+b.dataset.pos));
+ $('#cut').setAttribute('aria-valuetext',scenes[index][2] ? scenes[index][3]+' '+a+'%，'+scenes[index][4]+' '+(100-a)+'%' : '');
+}
+function select(i,retain=false){
+ index=i;
+ let [title,right,left,tagL,tagR,caption,lights]=scenes[i];
+ $('#light').hidden=!lights;
+ $('#before').hidden=$('#cut').hidden=$('#actions').hidden=!left;
+ setImage($('#after'),keyFor(right));
+ if(left)setImage($('#before'),keyFor(left));
+ $('[data-pos="100"]').textContent=tagL;
+ $('[data-pos="0"]').textContent=tagR;
+ if(!retain||!left)$('#cut').value=0;
+ $('#caption').replaceChildren(Object.assign(document.createElement('b'),{textContent:title}),caption);
+ all('[data-scene]').forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+ all('[data-lit]').forEach(b=>b.setAttribute('aria-pressed',Boolean(+b.dataset.lit)===lit));
+ apply();
+}
+function scale(large){
+ $('#full').classList.toggle('raw',large);
+ $('#ratio').textContent=large?'适应窗口':'1∶1';
+ $('#photo').scrollTo(0,0);
+}
+function openImage(key){
+ setImage($('#full'),key);
+ $('#name').textContent=names[key];
+ $('#photo').showModal();scale(false);
+}
+scenes.forEach(([text],i)=>{
+ const bt=document.createElement('button');bt.textContent=text;bt.dataset.scene=i;
+ bt.onclick=()=>select(i);$('#scenes').append(bt);
+});
+all('[data-pos]').forEach(b=>b.onclick=()=>{$('#cut').value=b.dataset.pos;apply()});
+$('#cut').oninput=apply;
+all('[data-lit]').forEach(b=>b.onclick=()=>{lit=!!+b.dataset.lit;select(index,true)});
+$('#zoom').onclick=()=>openImage($(+$('#cut').value>50?'#before':'#after').dataset.key);
+$('#full').onclick=$('#ratio').onclick=()=>scale(!$('#full').classList.contains('raw'));
+$('#recipe').onclick=()=>openImage('core-recipe');
+$('#close').onclick=()=>$('#photo').close();
+$('#photo').onclick=e=>{if(e.target===$('#photo'))$('#photo').close()};
+$('#core').src='data:image/png;base64,'+data.icon;
+$('#ver').textContent=data.version;
+$('#digest').textContent='SHA-256　'+data.jar;
+const runs=Object.entries(data.runs);
+$('#meta').textContent=runs.length+' 组 · '+Object.keys(data.images).length+' 张原图';
+$('#checks').textContent=runs.reduce((s,p)=>s+p[1],0)+' 份阶段日志　/　'+data.areas.length+' 项桌面与入口对照　/　'+data.panels+' 项界面区域核验';
+$('#evidence').ontoggle=()=>{
+ if(ready || !$('#evidence').open)return;
+ ready=true;
+ for(const [k,label] of Object.entries(names)){
+  const b=document.createElement('button'),image=new Image();
+  image.loading='lazy';setImage(image,k);image.alt='';b.dataset.original=k;b.onclick=()=>openImage(k);
+  b.append(image,Object.assign(document.createElement('span'),{textContent:label}));$('#wall').append(b);
+ }
+ for(const [key,count] of runs){
+  const item=document.createElement('div');item.append(key,Object.assign(document.createElement('span'),{textContent:'✓ '+count}));$('#log').append(item);
+ }
+};
+select(0);
+</script>
+</body></html>

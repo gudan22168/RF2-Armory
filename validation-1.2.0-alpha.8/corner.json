@@ -1,0 +1,293 @@
+{
+  "sha256": "b77dfdb05399e89abf5d953751f4cbc6980b36e36595629e25bcc9385a8f990f",
+  "groups": [
+    {
+      "targets": [
+        [
+          -4,
+          12
+        ],
+        [
+          -8.2,
+          17.4
+        ]
+      ],
+      "shots": [
+        {
+          "index": 0,
+          "short": false,
+          "x": -7.3169,
+          "z": 18.9289,
+          "body": false,
+          "damage": [
+            0.0,
+            12.2992
+          ],
+          "delay": 38
+        },
+        {
+          "index": 1,
+          "short": true,
+          "x": -5.2732,
+          "z": 15.8044,
+          "body": false,
+          "damage": [
+            0.0,
+            1.9706
+          ],
+          "delay": 20
+        },
+        {
+          "index": 2,
+          "short": false,
+          "x": -7.4325,
+          "z": 18.8116,
+          "body": false,
+          "damage": [
+            0.0,
+            13.3033
+          ],
+          "delay": 38
+        },
+        {
+          "index": 3,
+          "short": true,
+          "x": -5.3623,
+          "z": 15.6966,
+          "body": false,
+          "damage": [
+            0.0,
+            2.1604
+          ],
+          "delay": 20
+        },
+        {
+          "index": 4,
+          "short": false,
+          "x": -8.3463,
+          "z": 19.8802,
+          "body": false,
+          "damage": [
+            0.0,
+            6.8788
+          ],
+          "delay": 38
+        },
+        {
+          "index": 5,
+          "short": true,
+          "x": -5.5353,
+          "z": 15.7164,
+          "body": false,
+          "damage": [
+            0.0,
+            2.8373
+          ],
+          "delay": 20
+        },
+        {
+          "index": 6,
+          "short": false,
+          "x": -8.4676,
+          "z": 19.7604,
+          "body": false,
+          "damage": [
+            0.0,
+            7.6908
+          ],
+          "delay": 38
+        },
+        {
+          "index": 7,
+          "short": true,
+          "x": -5.6223,
+          "z": 15.6103,
+          "body": false,
+          "damage": [
+            0.0,
+            2.9467
+          ],
+          "delay": 20
+        },
+        {
+          "index": 8,
+          "short": false,
+          "x": -8.5875,
+          "z": 19.642,
+          "body": false,
+          "damage": [
+            0.0,
+            8.4484
+          ],
+          "delay": 38
+        },
+        {
+          "index": 9,
+          "short": true,
+          "x": -5.7082,
+          "z": 15.5058,
+          "body": false,
+          "damage": [
+            0.0,
+            3.0112
+          ],
+          "delay": 20
+        }
+      ],
+      "hits": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "targets": [
+        [
+          -4.55,
+          15.65
+        ],
+        [
+          -8,
+          19.5
+        ]
+      ],
+      "shots": [
+        {
+          "index": 10,
+          "short": false,
+          "x": -7.3169,
+          "z": 18.9289,
+          "body": false,
+          "damage": [
+            0.0,
+            18.0934
+          ],
+          "delay": 38
+        },
+        {
+          "index": 11,
+          "short": true,
+          "x": -5.2732,
+          "z": 15.8044,
+          "body": false,
+          "damage": [
+            17.8015,
+            0.0
+          ],
+          "delay": 20
+        },
+        {
+          "index": 12,
+          "short": false,
+          "x": -7.4325,
+          "z": 18.8116,
+          "body": false,
+          "damage": [
+            0.0,
+            18.0785
+          ],
+          "delay": 38
+        },
+        {
+          "index": 13,
+          "short": true,
+          "x": -5.3623,
+          "z": 15.6966,
+          "body": false,
+          "damage": [
+            17.0692,
+            0.0
+          ],
+          "delay": 20
+        },
+        {
+          "index": 14,
+          "short": false,
+          "x": -7.887,
+          "z": 19.2,
+          "body": true,
+          "damage": [
+            0.0,
+            18.1936
+          ],
+          "delay": 34
+        },
+        {
+          "index": 15,
+          "short": true,
+          "x": -5.5353,
+          "z": 15.7164,
+          "body": false,
+          "damage": [
+            16.1459,
+            0.0
+          ],
+          "delay": 20
+        },
+        {
+          "index": 16,
+          "short": false,
+          "x": -8.0834,
+          "z": 19.2,
+          "body": true,
+          "damage": [
+            0.0,
+            18.2854
+          ],
+          "delay": 35
+        },
+        {
+          "index": 17,
+          "short": true,
+          "x": -5.6223,
+          "z": 15.6103,
+          "body": false,
+          "damage": [
+            15.6664,
+            0.0
+          ],
+          "delay": 20
+        },
+        {
+          "index": 18,
+          "short": false,
+          "x": -8.2798,
+          "z": 19.2,
+          "body": true,
+          "damage": [
+            0.0,
+            19.0164
+          ],
+          "delay": 36
+        },
+        {
+          "index": 19,
+          "short": true,
+          "x": -5.7082,
+          "z": 15.5058,
+          "body": false,
+          "damage": [
+            15.0997,
+            0.0
+          ],
+          "delay": 20
+        }
+      ],
+      "hits": [
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    }
+  ]
+}

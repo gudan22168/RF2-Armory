@@ -95,7 +95,7 @@ def build():
     for code,zh in [('zh_cn',True),('en_us',False)]:
         f=ASSETS/f'lang/{code}.json'
         L=read(f)
-        L['pack.rf2.desc']='RF2 军械台、14 种枪械、6 种投掷物及配套弹药。' if zh else 'RF2 workbench, 14 guns, 6 throwables and ammunition.'
+        L['pack.rf2.desc']='RF2 军械台、14 种枪械、7 种投掷物及配套弹药。' if zh else 'RF2 workbench, 14 guns, 7 throwables and ammunition.'
         L['rf2.tab.ammo']='弹药与投掷物' if zh else 'Ammo & throwables'
         L['rf2.gun.nano_gl.rebound']='Nano GL · 弹跳引信' if zh else 'Nano GL · Bounce'
         write(f,L)

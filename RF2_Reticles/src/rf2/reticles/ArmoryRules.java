@@ -158,6 +158,8 @@ public final class ArmoryRules {
                 for(String name:materials.keySet()){
                     require(name.indexOf(':')>0 && !name.equals("minecraft:air") &&
                         ForgeRegistries.ITEMS.containsKey(new ResourceLocation(name)),id+" unknown material "+name);
+                    if(id.equals("refit/satchel_contact"))require(!name.equals("rf2_reticles:satchel")
+                            && !name.equals("rf2_reticles:satchel_contact"),"the base charge and output are fixed");
                     number(materials.get(name),id+"."+name,1,64,true);
                 }
             }
@@ -177,6 +179,11 @@ public final class ArmoryRules {
             field.put(id,Map.copyOf(resolved));
         }
         return new Snapshot(guns,recipes,Map.copyOf(field));
+    }
+    // The irreplaceable original satchel is charged separately, even with custom materials.
+    static JsonObject conversion(){
+        var entry=object(current.recipes,"refit/satchel_contact");
+        return entry.has("materials")?entry.getAsJsonObject("materials"):SCHEMA.getAsJsonObject("conversion");
     }
     static double value(String id,String key){return current.field.get(id).get(key);}
     static int ticks(String id,String key){return current.field.get(id).get(key).intValue();}

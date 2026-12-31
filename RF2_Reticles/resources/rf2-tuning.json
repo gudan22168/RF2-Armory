@@ -207,9 +207,11 @@
     "ammo/rail_cell": 24,
     "ammo/satchel": 16,
     "ammo/shock_grenade": 16,
+    "ammo/short_fuse": 1,
     "ammo/sniper_round": 30,
     "ammo/spider_bomb": 16,
     "ammo/spider_bomb_pvp": 16,
+    "ammo/trajectory_module": 1,
     "ammo/wasp_rocket": 6,
     "gun/assault_rifle": 1,
     "gun/hmg": 1,
@@ -224,7 +226,8 @@
     "gun/shotgun": 1,
     "gun/silenced_smg": 1,
     "gun/sniper_rifle": 1,
-    "gun/wasp": 1
+    "gun/wasp": 1,
+    "refit/satchel_contact": 1
   },
   "field": {
     "frag_grenade": {
@@ -413,5 +416,9 @@
         "integer": true
       }
     }
+  },
+  "conversion": {
+    "minecraft:stone_pressure_plate": 1,
+    "minecraft:redstone": 1
   }
 }

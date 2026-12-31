@@ -1,0 +1,37 @@
+{
+  "legs": 3,
+  "samplesPerLeg": 1989,
+  "minScale": 0.396,
+  "contactMargins": {
+    "R": {
+      "Ram sleeve / Inner piston": 0.15023,
+      "Inner piston / Piston bolt": 0.08948,
+      "Piston bolt / Return clevis": 0.18,
+      "Return clevis / Sickle": 0.11,
+      "Inside head": 0.1619,
+      "Inside blade": 0.22427,
+      "Flared greave / Ram sleeve": 0.04445,
+      "Flared greave / Sickle": 0.16
+    },
+    "L": {
+      "Ram sleeve / Inner piston": 0.15023,
+      "Inner piston / Piston bolt": 0.08948,
+      "Piston bolt / Return clevis": 0.18,
+      "Return clevis / Sickle": 0.11,
+      "Inside head": 0.1619,
+      "Inside blade": 0.22427,
+      "Flared greave / Ram sleeve": 0.04445,
+      "Flared greave / Sickle": 0.16
+    },
+    "B": {
+      "Ram sleeve / Inner piston": 0.15023,
+      "Inner piston / Piston bolt": 0.08948,
+      "Piston bolt / Return clevis": 0.18,
+      "Return clevis / Sickle": 0.11,
+      "Inside head": 0.1619,
+      "Inside blade": 0.22427,
+      "Flared greave / Ram sleeve": 0.04445,
+      "Flared greave / Sickle": 0.16
+    }
+  }
+}

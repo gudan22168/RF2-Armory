@@ -27,8 +27,8 @@ header .brand{width:45px;height:45px;flex-shrink:0}
 main.frame{display:grid;grid-template-columns:244px minmax(0,1fr);gap:25px;margin:22px auto 32px}
 aside{position:sticky;top:103px;align-self:start;max-height:calc(100vh - 116px);display:flex;flex-direction:column;gap:12px}
 #search{display:block;width:100%;padding:9px 12px;background:#1a1e1f}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.tabs button{border:0;background:transparent;color:#c6cccc;border-radius:0;border-bottom:2px solid var(--line);padding:7px 0}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.tabs button{font-size:clamp(11px,1.1vw,13px);white-space:nowrap;border:0;background:transparent;color:#c6cccc;border-radius:0;border-bottom:2px solid var(--line);padding:7px 0}
 .tabs button[aria-pressed=true]{border-color:var(--red);color:white;background:#35231e}
 #list{overflow:auto;scrollbar-width:thin;min-height:0}
 .pick{display:flex;gap:10px;align-items:center;border:0;border-left:3px solid transparent;border-bottom:1px solid #2c3232;padding:6px 10px 6px 5px;border-radius:0;text-align:left;background:transparent;width:100%;min-height:51px;font-weight:500;white-space:normal}
@@ -127,13 +127,13 @@ header .brand{width:35px}header .frame{gap:9px}header button{padding:8px 11px}h1
 "use strict";
 const $=key=>document.getElementById(key);
 const {schema,items,profile,materials}=JSON.parse($("data").textContent);
-const types={frag_grenade:["#9bc071"],fire_grenade:["#ff8847"],shock_grenade:["#4fccff"],satchel:["#e45a45"],spider_bomb:["#64e2cc"],spider_bomb_pvp:["#ff5a49"]};
+const types={satchel_contact:["#cea1ff"],frag_grenade:["#9bc071"],fire_grenade:["#ff8847"],shock_grenade:["#4fccff"],satchel:["#e45a45"],spider_bomb:["#64e2cc"],spider_bomb_pvp:["#ff5a49"]};
 %%RF2_ICONS%%
 
-const groups={gun:"枪械",custom:"投掷物",ammo:"弹药",shared:"通用"};
+const groups={gun:"枪械",custom:"投掷物",part:"改装件",ammo:"弹药",shared:"通用"};
 const modes={shotgun:"普通霰弹",shotgun_fire:"燃烧霰弹",nicw:"步枪",nicw_gl:"榴弹发射器"};
 const labels={damage:["基础伤害","点"],ammo_amount:["弹匣容量","发"],rpm:["射速","RPM"],headshot:["爆头倍率","倍"],armor_ignore:["护甲穿透率","0–1"],speed:["弹速","格/秒"],blast_damage:["爆炸伤害","点"],blast_radius:["爆炸半径","格"],burst_bpm:["三连发组内射速","RPM"],radius:["作用半径","格"],fuse_ticks:["引信时间","刻"],burn_seconds:["最长燃烧","秒"],duration_ticks:["最长干扰","刻"],slow_level:["玩家缓慢等级","级"],stagger_ticks:["怪物踉跄","刻"],detect:["警戒半径","格"],reach:["起跳距离","格"],spacing_ticks:["同目标命中间隔","刻"],rebound:["法向反弹系数",""],bounce_ticks:["首次反弹后引信","刻"],sticky_ticks:["黏附延时","刻"],scatter_ticks:["散射基础延时","刻"],wave_gap_ticks:["集中命中两波间隔","刻"],lead_ticks:["玩家受击前导","刻"],grenade_ticks:["手雷投掷冷却","刻"],device_ticks:["蜘蛛与炸药冷却","刻"],count:["每次产量","个"]};
-const hints={frag_grenade:"离手开始计时。实墙能遮挡伤害。",fire_grenade:"燃烧时长填 0 可关闭持续燃烧，是否点燃仍受 TaCZ 配置控制。",shock_grenade:"玩家缓慢默认 I 级，持续时间和方向干扰一致。缓慢等级填 0 关闭玩家减速。踉跄时间填 0 关闭地面怪的强制侧移。",satchel:"引信从贴附时开始计时，地形破坏沿用 TaCZ 设置。",spider_bomb:"猎怪型和对战型共用这组数值，配方各自独立。间隔下限为 10 刻，以配合目标受击保护。",nano_gl:"系数越低，反弹越弱。高速撞击仍有限高，倒计时从第一次命中开始。",mkap97:"集中命中时第 2、4 枚延后起爆。两波间隔填 0 可关闭错峰。散射模式另有 0 至 2 刻的随机延时。",railgun:"磁轨光束先发出，经过设定刻数才结算对玩家的伤害。",throw:"影响快捷投掷和手持投掷。一次投掷会让所有投掷物进入同一段冷却。"};
+const hints={frag_grenade:"离手开始计时。实墙能遮挡伤害。",fire_grenade:"燃烧时长填 0 可关闭持续燃烧，是否点燃仍受 TaCZ 配置控制。",shock_grenade:"玩家缓慢默认 I 级，持续时间和方向干扰一致。缓慢等级填 0 关闭玩家减速。踉跄时间填 0 关闭地面怪的强制侧移。",satchel:"引信从贴附时开始计时，地形破坏沿用 TaCZ 设置。",spider_bomb:"猎怪型和对战型共用这组数值，配方各自独立。间隔下限为 10 刻，以配合目标受击保护。",nano_gl:"首次碰撞后计时。短延时引信取原装刻数 × 10/19 并四舍五入，默认 38 刻改为 20 刻。反弹和直击不受影响。",mkap97:"集中命中时第 2、4 枚延后起爆。两波间隔填 0 可关闭错峰。散射模式另有 0 至 2 刻的随机延时。",railgun:"磁轨光束先发出，经过设定刻数才结算对玩家的伤害。",throw:"影响快捷投掷和手持投掷。一次投掷会让所有投掷物进入同一段冷却。"};
 const names={pistol:"RF2 制式手枪",machine_pistol:"RF2 冲锋手枪",nano_mp:"Nano MP",silenced_smg:"消音冲锋枪",shotgun:"RF2 霰弹枪",assault_rifle:"突击步枪",nicw:"NICW",precision_rifle:"精确步枪",sniper_rifle:"狙击步枪",hmg:"重机枪",mkap97:"MKAP-97",nano_gl:"Nano GL",wasp:"WASP 火箭筒",railgun:"磁轨枪"};
 items.push({id:"throw",name:"投掷冷却",group:"shared"});
 const byId=Object.fromEntries(items.map(it=>[it.id,it]));
@@ -161,7 +161,7 @@ for(const [id,entries] of Object.entries(schema.field)){
 }
 for(const it of items)if(it.recipe){
   base.recipes[it.recipe]={materials:Object.entries(it.parts),count:it.qty};
-  if(it.group!=="gun")specs['recipes/'+it.recipe+'/count']={integer:true,base:it.qty,min:1,max:schema.recipes[it.recipe]};
+  if(schema.recipes[it.recipe]>1)specs['recipes/'+it.recipe+'/count']={integer:true,base:it.qty,min:1,max:schema.recipes[it.recipe]};
 }
 let s=clone(base),active="pistol",group="gun",history6=[],lastSaved="",lastInput="",alertTimer=0;
 const path=(section,id,k)=>section+"/"+id+"/"+k;
@@ -181,11 +181,12 @@ function numeric(p,v){
   const spec=specs[p];
   return !!spec&&typeof v==="number"&&Number.isFinite(v)&&(!spec.integer||Number.isInteger(v))&&v>=spec.min&&v<=spec.max;
 }
-function recipeIssues(arr){
+function recipeIssues(arr,id){
   const errs=new Set(),seen=new Map();
   for(let i=0;i<arr.length;i++){
     let [key,n]=arr[i];
     if(typeof key!=="string" || key.length>192 || !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(key) || key==="minecraft:air")errs.add(i);
+    if(id==="refit/satchel_contact" && ["rf2_reticles:satchel","rf2_reticles:satchel_contact"].includes(key))errs.add(i);
     if(seen.has(key)){errs.add(i);errs.add(seen.get(key))}
     seen.set(key,i);
     if(!Number.isInteger(n)||n<1||n>64)errs.add(i);
@@ -202,7 +203,7 @@ function delta(state=s){
   }
   for(const [id,r] of Object.entries(state.recipes)){
     const a="recipes",m=r.materials;
-    if(m.length<1||m.length>6||recipeIssues(m).size)issues.push({a,id,msg:id+" 的材料应为 1 至 6 种不同的物品，每种 1 至 64 个。请检查名称空间与物品 ID。"});
+    if(m.length<1||m.length>6||recipeIssues(m,id).size)issues.push({a,id,msg:id+" 的材料应为 1 至 6 种不同的物品，每种 1 至 64 个。请检查名称空间与物品 ID。"});
     if(!equal(m,base.recipes[id].materials)){
       (d.recipes[id]??={}).materials=Object.fromEntries(m);
       dirty.add("recipes/"+id);count++;
@@ -245,6 +246,9 @@ function recipeCard(it){
   const id=it.recipe,rows=s.recipes[id].materials;
   let html='<article><div class="row"><h3>军械台配方</h3><span class="chip">rf2:'+id+'</span><button class="tiny" data-reset="recipes/'+id+'">重置配方</button></div>';
   if(it.group==="gun")html+='<p class="subtle">每次制造一把武器。修改原料时请保留完整清单。</p>';
+  else if(it.id==="trajectory_module")html+='<p class="subtle">在升级后的「改装」页制作，每次 1 件。可与短延时引信叠加，弹跳瞄准时按服务端设置预测首跳。</p>';
+  else if(it.id==="short_fuse")html+='<p class="subtle">在升级后的「改装」页制作，每次 1 件。拆下时返还。</p>';
+  else if(it.id==="satchel_contact")html+='<p class="subtle">每包固定消耗一包定时型，产出一包接触型。下表只填额外材料，不要填两种炸药包本身。</p>';
   else html+='<div class="fields">'+numberBox("recipes/"+id+"/count")+'</div>';
   html+='<div class="mrow matlabel"><span>材料 ID</span><span>数量</span></div>';
   rows.forEach(([key,n],i)=>{
@@ -280,8 +284,8 @@ function curve(el){
 function panel(){
   const it=byId[active],extra=groupOf(it);
   $("art").innerHTML=glyph(it);
-  const category=groups[it.group],prefix=it.group==="custom"?"rf2_reticles:":it.group==="shared"?"field.":"rf2:";
-  const summary=it.id==="mkap97"?"两种模式都靠爆炸造成伤害。调整威力请改爆炸伤害。":it.group==="custom"?it.id==="spider_bomb"?"猎怪型只锁定怪物。":it.id==="spider_bomb_pvp"?"对战型也会锁定敌对玩家。":"引信、效果和合成用料可单独修改。":it.group==="shared"?"所有投掷物共用一个冷却计时。":it.group==="ammo"?"设置每次的产量和完整材料清单。":it.modes.length>1?"两套弹匣分别调整，共用一条武器配方。":profile[it.id]?.curve.length?"改动伤害时同步换算距离衰减。":it.id==="railgun"?"分别设置命中伤害和光束前导时间。":"直击伤害和范围伤害分别设置。";
+  const category=groups[it.group],prefix=it.group==="custom"||it.group==="part"?"rf2_reticles:":it.group==="shared"?"field.":"rf2:";
+  const summary=it.id==="satchel_contact"?"只在改装页批量改造。威力和范围沿用定时型，触发对象在服务器设置中调整。":it.id==="short_fuse"?"适用于 Nano GL 的弹跳模式。短延时随原装计时自动调整。":it.group==="part"?"举枪时预估首跳。弹速和反弹强度在 Nano GL 项目调整。":it.id==="mkap97"?"两种模式都靠爆炸造成伤害。调整威力请改爆炸伤害。":it.group==="custom"?it.id==="spider_bomb"?"猎怪型只锁定怪物。":it.id==="spider_bomb_pvp"?"对战型也会锁定敌对玩家。":"引信、效果和合成用料可单独修改。":it.group==="shared"?"所有投掷物共用一个冷却计时。":it.group==="ammo"?"设置每次的产量和完整材料清单。":it.modes?.length>1?"两套弹匣分别调整，共用一条武器配方。":profile[it.id]?.curve.length?"改动伤害时同步换算距离衰减。":it.id==="railgun"?"分别设置命中伤害和光束前导时间。":"直击伤害和范围伤害分别设置。";
   $("summary").innerHTML='<div class="kicker">'+category+' &nbsp;/&nbsp; '+(it.group==="ammo"?"rf2:"+it.recipe:prefix+it.id)+'</div><h2>'+title(it)+'</h2><p>'+summary+'</p>';
   let content="";
   if(it.modes)for(const id of it.modes)content+=card("guns",id,modes[id]||"枪械参数");
@@ -310,7 +314,7 @@ function refresh(){
   });
   const it=byId[active];
   if(it.recipe){
-    const rows=s.recipes[it.recipe].materials,errs=recipeIssues(rows);
+    const rows=s.recipes[it.recipe].materials,errs=recipeIssues(rows,it.recipe);
     document.querySelectorAll("[data-row]").forEach(el=>{
       const n=Number(el.dataset.row),key=rows[n][0];
       const caption=document.querySelector('[data-label="'+n+'"]');

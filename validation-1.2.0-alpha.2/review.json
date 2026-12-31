@@ -1,0 +1,14 @@
+{
+  "page": "review",
+  "version": "1.2.0-alpha.2",
+  "html": "7b6b8f85bf5da7aeff683ca278dc756af006b005a52d32b26403e2a16be75ed2",
+  "sha256": "acc11d5d0977c2e29d110556de341fc7c33a3a469d8096d184d76b40fd2d10da",
+  "cases": [
+    "workbench and loadout frames match the tested JAR",
+    "four before/after pairs and keyboard split",
+    "four screens in each locale and compact layout",
+    "extra screenshots and current version references",
+    "save unedited PNG of the selected scene",
+    "mobile and desktop layouts from 320 to 1440 pixels"
+  ]
+}

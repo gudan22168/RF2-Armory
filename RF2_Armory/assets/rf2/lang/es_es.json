@@ -1,10 +1,10 @@
 {
   "pack.rf2.name": "Arsenal RF2",
-  "pack.rf2.desc": "Banco de RF2, 14 armas de fuego, 6 armas arrojadizas y munición.",
+  "pack.rf2.desc": "Banco de RF2, 14 armas de fuego, 7 armas arrojadizas y munición.",
   "rf2.gun.pistol": "Pistola reglamentaria RF2",
   "rf2.gun.pistol.desc": "Es habitual verla en el cinturón de guardias y mineros.",
   "rf2.block.armory": "Banco de armería RF2",
-  "rf2.block.armory.desc": "Permite fabricar equipo y munición de RF2.",
+  "rf2.block.armory.desc": "Fabrica equipo y munición RF2. Instala un núcleo para desbloquear las modificaciones.",
   "rf2.tab.ammo": "Munición y arrojadizas",
   "rf2.gun.nicw": "Arma individual de combate NICW",
   "rf2.gun.nicw_gl": "NICW · Granada",
@@ -51,5 +51,6 @@
   "rf2.gun.silenced_smg.auto": "Subfusil · Auto",
   "rf2.tab.machine_guns": "Subfusiles y ametralladoras",
   "rf2.gun.nicw.rifle": "NICW · Fusil",
-  "rf2.gun.nicw.launcher": "NICW · Granada"
+  "rf2.gun.nicw.launcher": "NICW · Granada",
+  "rf2.gun.nano_gl.short": "Nano GL · Rebote corto"
 }

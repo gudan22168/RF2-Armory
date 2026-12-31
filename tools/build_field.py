@@ -1,4 +1,4 @@
-"""Rebuild six firearms, six throwables and the 1.0.0 balance pass.
+"""Rebuild six firearms, seven throwables and the first refits.
 
 Run with Python 3.11 from any directory. Sources in the other eight weapon
 packs are inputs. Native TaCZ animation data lives outside Blockbench files.
@@ -35,6 +35,10 @@ def main():
     field_balance.build()
     if not args.data_only:
         field_satchel.build(True)
+        import field_refit
+        field_refit.build()
+        import field_station
+        field_station.build()
     if args.sounds:
         import field_foley
         field_foley.build()
@@ -45,6 +49,8 @@ def main():
     if not args.data_only:
         import field_sights
         field_sights.build()
+    import field_refit_lang
+    field_refit_lang.build()
 
 if __name__=='__main__':
     main()

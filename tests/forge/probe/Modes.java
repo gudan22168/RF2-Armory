@@ -47,7 +47,39 @@ public final class Modes {
            && (sp.phase()==SpiderBomb.WAIT || sp.m_213877_()),label);
         sp.m_146870_();
     }
+    static Satchel pad(LivingEntity owner)throws Exception{
+        ContactTrial.stone(ContactTrial.FACE);
+        return ContactTrial.place(owner,true,ContactTrial.FACE,net.minecraft.core.Direction.NORTH);
+    }
+    static boolean active(Satchel c)throws Exception{return (boolean)call(c,"current",true);}
+    static boolean trips(Satchel c,LivingEntity actor)throws Exception{return (boolean)call(c,"triggers",actor);}
+    static void chargeTeams()throws Exception{
+        var mine=pad(p);
+        ok(trips(mine,opponent) && !trips(mine,shooter) && !trips(mine,p),"contact bot affiliations");
+        side(opponent,R);ok(!trips(mine,opponent) && active(mine),"target changes team only");side(opponent,B);
+        flag("MONSTERS_ONLY",true);ok(!trips(mine,opponent),"exclude hostile bots in mob-only mode");flag("MONSTERS_ONLY",false);
+        set(d,"paused",true);ok(active(mine) && !trips(mine,opponent),"pause preserves and suspends panel");set(d,"paused",false);
+        ok(trips(mine,opponent),"resumed panel");
+        for(boolean direct:List.of(true,false))for(boolean blast:List.of(true,false)){
+            flag("DIRECT",direct);flag("BLAST",blast);
+            var test=pad(p);
+            ok(trips(test,shooter)!=blast && test.strike(shooter)!=direct && test.m_213877_()!=direct,"bot direct="+direct+" blast="+blast);
+            test.m_146870_();
+        }
+        flag("DIRECT",true);flag("BLAST",true);
+        var tag=mine.m_20240_(new net.minecraft.nbt.CompoundTag());
+        mine.m_146870_();var keep=pad(shooter);
+        var flying=ContactTrial.launch(p,true,new Vec3(4,5,5),new Vec3(0,-.2,0));
+        side(p,B);side(p,R);
+        var restored=new Satchel(FieldKit.PROJECTILE.get(),w);restored.m_20258_(tag);
+        ok(!active(restored) && !active(flying) && active(keep),"same-tick switch invalidates unloaded and airborne only");
+        var next=pad(p);ok(active(next),"new generation after return");
+        side(shooter,B);side(shooter,R);
+        ok(!active(keep) && active(next),"bot owner same-tick return");
+        next.m_146870_();
+    }
     static void switchTeam()throws Exception{
+        chargeTeams();
         var window=cs("server.TeamSpawnProtection");
         call(window,"grant",opponent);check(shooter,opponent,Combat.Relation.BLOCKED,"spawn protection");
         call(window,"clear",opponent);check(shooter,opponent,Combat.Relation.OTHER,"immunity ends");
@@ -94,10 +126,14 @@ public final class Modes {
         check(p,opponent,Combat.Relation.BLOCKED,"infection respawn grace");
         set(other,"protectionTicks",0);
         var sp=drop(p,SpiderBomb.LEAP);
+        var contact=pad(p);
         ok((boolean)call(r,"infect",call(z,"member",p)),"live infection API");
         check(shooter,p,Combat.Relation.OTHER,"old squad now hostile after infection");
         check(opponent,p,Combat.Relation.FRIEND,"new infection team");
         failSafe(sp,"infection interrupted leap");
+        ok(!active(contact),"infection removed contact");
+        var human=pad(shooter);value(r,"phase","BETWEEN");
+        ok(!active(human),"infection between-round removal");value(r,"phase","LIVE");
         var next=drop(shooter,SpiderBomb.WAIT);
         set(r,"round",(int)field(r,"round")+1);failSafe(next,"new infection round safe");
         value(r,"phase","OFF");map(r,"members").clear();
@@ -124,6 +160,10 @@ public final class Modes {
         setOf(dm,"alive").remove(key(opponent));
         check(p,opponent,Combat.Relation.BLOCKED,"demolition eliminated actor");
         var sp=drop(shooter,SpiderBomb.WAIT);
+        var timed=pad(shooter);
+        setOf(dm,"alive").remove(key(shooter));ok(active(timed),"elimination preserves panel until round settlement");
+        setOf(dm,"alive").add(key(shooter));
+        value(dm,"phase","SETTLING");ok(!active(timed),"demolition settlement removal");value(dm,"phase","LIVE");
         set(dm,"round",(int)field(dm,"round")+1);failSafe(sp,"new bomb round disarmed previous device");
         value(dm,"phase","OFF");map(dm,"participants").clear();setOf(dm,"alive").clear();
     }

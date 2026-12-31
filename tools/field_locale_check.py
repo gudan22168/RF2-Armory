@@ -38,14 +38,17 @@ def check():
                 require(not any(unicodedata.category(ch) in ('Cc','Cs') for ch in text),loc,'control characters',key)
                 require(args(text)==args(catalog[key]),loc,'placeholders',key)
                 if key.endswith('.desc') and (key.startswith('rf2.gun.') or key.startswith('item.')):
-                    require(not any(c.isdigit() for c in text),loc,'numeric tooltip',key)
+                    # RF2 is the proper name of the only bench that accepts the core.
+                    prose=text.replace('RF2','') if key=='item.rf2_reticles.refit_core.desc' else text
+                    require(not any(c.isdigit() for c in prose),loc,'numeric tooltip',key)
                 require(key not in saved,loc,'duplicate between namespaces',key)
                 saved[key]=text
     for loc,data in result.items():
         for k,v in data.items():
             if k.startswith('mode.rf2_reticles.'):
                 require('rf2.gun.'+k.split('.',2)[-1] in data,loc,'unknown gun mode',k)
-        require(len(set(data['screen.rf2_reticles.'+k] for k in ('frag_grenade','fire_grenade','shock_grenade','satchel','hunter','duel')))==6,loc,'ambiguous wheel')
+        require(len(set(data['screen.rf2_reticles.'+k] for k in ('frag_grenade','fire_grenade','shock_grenade','satchel','satchel_contact','hunter','duel')))==7,loc,'ambiguous loadout')
+        require(re.findall(r'[0-9]+',data['pack.rf2.desc'])==['2','14','7'],loc,'outdated pack description')
         for s in load(BASES[1]/'sounds.json').values():
             if 'subtitle' in s:require(s['subtitle'] in data,loc,'missing subtitle',s['subtitle'])
     return dict(languages=LANGS,keys=size,perLanguage=sum(size.values()),total=sum(map(len,result.values())))

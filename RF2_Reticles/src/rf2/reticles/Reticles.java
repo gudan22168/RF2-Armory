@@ -12,6 +12,7 @@ public final class Reticles {
         RailShot.register();
         APBounce.register();
         FieldKit.register(context);
+        Refit.register();
         ResourceManager.registerExportResource(Reticles.class, "/packs/rf2_armory");
     }
 }

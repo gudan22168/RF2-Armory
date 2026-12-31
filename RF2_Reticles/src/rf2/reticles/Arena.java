@@ -41,13 +41,29 @@ final class Arena {
     }
     static boolean bot(Entity e){return API!=null && API.botType.isInstance(e);}
     static boolean actor(Entity e){return e instanceof Player || bot(e);}
-    static Seat seat(Entity e){
-        if(API==null || !actor(e) || !(e.m_9236_() instanceof ServerLevel level) || !CombatConfig.ARENAS.get())return null;
+    static Seat seat(Entity e){return CombatConfig.ARENAS.get()?participantSeat(e):null;}
+    static Seat participantSeat(Entity e){
+        if(API==null || !actor(e) || !(e.m_9236_() instanceof ServerLevel level))return null;
         try{return API.resolve(level,(LivingEntity)e);}
         catch(ReflectiveOperationException | RuntimeException | LinkageError ex){
             warn(ex);
             return new Seat("unavailable","unknown",true,true);
         }
+    }
+    static boolean ended(ServerLevel level,Seat seat){
+        if(API==null || seat==null)return true;
+        try{
+            Object data=API.data(level);
+            if(seat.session.startsWith("infection/")){
+                String phase=((Enum<?>)API.zPhase.get(API.zRules.get(API.zombie.get(data)))).name();
+                return phase.equals("BETWEEN") || phase.equals("OFF");
+            }
+            if(seat.session.startsWith("demolition/")){
+                String phase=((Enum<?>)API.demPhase.get(API.demolition.get(data))).name();
+                return phase.equals("SETTLING") || phase.equals("FINISHED") || phase.equals("OFF");
+            }
+            return seat.session.equals("unavailable");
+        }catch(ReflectiveOperationException | RuntimeException | LinkageError ex){warn(ex);return true;}
     }
     static boolean protectedMap(ServerLevel level){
         if(API==null)return warned;
@@ -59,7 +75,7 @@ final class Arena {
     private final Method get,protects,sessionToken,sessionLevel,paused,manuallyPaused,team,identity,
             arenaLevel,epoch,standings,participant,grace,pending,guardian,demEnabled,demMember,demActive,
             ffaMember,ffaLive,ffaLocked,ffaGrace,zEnabled,zMember,zActive,infected;
-    private final Field match,enabled,entryId,entryActive,respawns,demolition,round,ffa,ffaEnabled,
+    private final Field match,enabled,entryId,entryActive,respawns,demolition,round,demPhase,ffa,ffaEnabled,
             zombie,zSession,zRules,zPhase,zRound,zGrace,population,practice;
     private final Field br,brEnabled;
     private final Method brMember,brParticipant,brLive,brDowned,brTeam,brLocked;
@@ -106,6 +122,7 @@ final class Arena {
         demMember=d.getMethod("member",LivingEntity.class);
         demActive=d.getMethod("active",LivingEntity.class);
         round=d.getField("round");
+        demPhase=d.getField("phase");
         ffa=data.getField("ffa");
         var f=ffa.getType();
         ffaEnabled=f.getField("enabled");

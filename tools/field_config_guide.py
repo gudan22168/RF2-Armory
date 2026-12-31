@@ -22,6 +22,7 @@ EXAMPLE={
         'minecraft:copper_ingot':3,'minecraft:redstone':4,'minecraft:gunpowder':3,'minecraft:spider_eye':1}}},
     'field':{'spider_bomb':{'damage':14,'spacing_ticks':16},'nano_gl':{'rebound':0.55}}
 }
+REFIT_EXAMPLE={'version': 1, 'field': {'nano_gl': {'bounce_ticks': 30}}, 'recipes': {'ammo/trajectory_module': {'materials': {'minecraft:copper_ingot': 2, 'minecraft:amethyst_shard': 2, 'minecraft:redstone': 2}}, 'ammo/short_fuse': {'materials': {'minecraft:copper_ingot': 2, 'minecraft:quartz': 1, 'minecraft:redstone': 1}}, 'refit/satchel_contact': {'materials': {'minecraft:stone_pressure_plate': 1, 'minecraft:redstone': 2}}}}
 def build():
     from field_combat import reference
     schema=rules()
@@ -29,7 +30,7 @@ def build():
     version=read(ROOT/'RF2_Armory/assets/rf2/gunpack_info.json')['version']
     doc="""# RF2 Armory VERSION · 整合包配置指南
 
-只改数值或配方时，用浏览器打开安装包里的 `整合包编辑器.html`。页面可以离线运行，不访问游戏目录。没有配置时，武器和配方沿用 1.0.0 的默认平衡。
+只改数值或配方时，用浏览器打开安装包里的 `整合包编辑器.html`。页面可以离线运行，不访问游戏目录。未填写的项目沿用本版内置参数。
 
 ## 友军保护、战术和物理破坏
 
@@ -38,7 +39,13 @@ def build():
 - 已有世界使用 `<存档>/serverconfig/rf2-combat.toml`。专用服务器通常使用 `world/serverconfig/rf2-combat.toml`。退出世界或关闭服务端后替换，重进或重启生效。
 - 整合包可以把新世界的初始值放进 `defaultconfigs/rf2-combat.toml`。原有世界继续使用各自的文件。
 - 每秒 20 刻时，默认的磁轨枪瞄准需 0.9 秒，冷却至少 3.5 秒。只有两种适配机器人的射击会附加散布，玩家的精准度保持原样。
-- 对局中途换边或感染后，原先部署的蜘蛛会停用。已飞出的弹药按命中时的关系结算。服务器 PvP 禁令与复活保护仍然生效。
+- 对局中途换边或感染后，原先部署的蜘蛛和对局内的接触包会停用。已飞出的弹药按命中时的关系结算。服务器 PvP 禁令与复活保护仍然生效。
+
+### 接触型炸药包的触发规则
+
+世界配置文件内的 `[satchel]` 分组有一项 `monstersOnly`，默认为 `false`。设为 `true` 时仅由敌对怪物触发，玩家与两款受支持的对局 Bot 都不能触发。只限制触发者，爆炸伤害仍按爆炸保护判定。所有情况下放置者本人都不会触发，定时包照常计时。对局填充机器人需参与当前对局。
+
+常规模式下，队友能否踩响跟随 `friendlyProtection.explosions`，能否直接打坏跟随 `friendlyProtection.gunHits`。保护开着时队友不能执行相应操作。服务器 PvP、原版队伍和对局的额外限制仍然有效。
 
 ### 调整掩体
 
@@ -66,7 +73,7 @@ COMBAT_OPTIONS
 | 独立服务端 | 服务端工作目录下的 `config/rf2-armory.json`。远程玩家跟随服务端数据。双方都要装 VERSION。 |
 | 发布整合包 | 随整合包分发上述 config 文件。升级时保留服主自定义值。无需解包 JAR 或修改 TaCZ 的导出目录。 |
 
-同一实例的多个世界共用这个文件。首次加载世界时会创建空模板。客户端的 `rf2-armory-client.toml` 只记录挂载等本地偏好。离线“军械台速查”展示原版配方和默认弹道。自定义后以实际军械台为准。
+同一实例的多个世界共用这个文件。首次加载世界时会创建空模板。客户端的 `config/rf2-armory-client.toml` 记录挂载和弹道显示偏好。设置 `trajectory = "full"` 显示首跳和方向，`"contact"` 只保留首跳，`"off"` 恢复标准准星。关闭显示无需拆件。离线“军械台速查”展示原版配方和默认弹道。自定义后以实际军械台为准。
 
 ## 可直接导入的示例
 
@@ -82,7 +89,7 @@ EXAMPLE
 - 配置文件通过整体验证后生效。看到 `Rejected` 时，沿日志中的字段名检查。当前世界保留上一次成功加载的配置，第一次失败时用默认值。文件不会被纠错覆盖。将内容改为 `{}` 并重新加载可清空全部覆盖。
 - 游戏会核对材料是否已注册。浏览器可以校验格式与数量，无法确认本地是否安装了对应模组。物品名使用完整小写注册 ID，例 `minecraft:iron_ingot`。此入口不接受空气、标签、物品 NBT 或多选材料。
 - 本版本覆盖 TaCZ 载入的 RF2 枪械数据和 RF2 军械台配方。其他模组若再次改写同一配方，最终结果取决于加载顺序。请在实际整合包测试。发现 `Skipped incompatible RF2` 时检查自定义枪包是否改变了原结构。
-- 复杂条件、原版工作台上的军械台本体配方、动画、弹种、枪械行为脚本和新物品不属于这个编辑器的调整范围。源码包附带 Java、Lua、JSON、生成工具和可编辑模型。
+- 复杂条件、普通工作台上的军械台和改装核心配方、动画、弹种、枪械行为脚本和新物品不属于这个编辑器的调整范围。源码包附带 Java、Lua、JSON、生成工具和可编辑模型。
 
 ## 枪械参数 `guns`
 
@@ -105,7 +112,7 @@ EXAMPLE
     doc+="""
 ## 玩法参数 `field`
 
-正常 20 TPS 时，20 刻为 1 秒。手雷在离手后计时，炸药包贴牢再开始。电击手雷的玩家缓慢等级和怪物踉跄时间可分别设置。两者设为 0 时分别关闭，不改变原有方向干扰、视野效果或生物的缓慢与虚弱。
+正常 20 TPS 时，20 刻为 1 秒。手雷在离手后计时，定时型炸药包贴牢再开始计时。接触型贴牢后等待触碰。电击手雷的玩家缓慢等级和怪物踉跄时间可分别设置。两者设为 0 时分别关闭，不改变原有方向干扰、视野效果或生物的缓慢与虚弱。
 
 - 电击手雷默认给玩家缓慢 I，基础移速降低 15%。持续时间与方向干扰一致，取决于距离和遮挡。完全遮挡或受友方状态保护时，两者都不施加。重复受击按原版规则合并同类效果。
 - MKAP-97 每轮最多 5 发。同一轮命中同一目标或相距不超过 2 格的相邻落点时，按命中顺序把第 2、4 枚放到第二波，其他榴弹沿用原引信。默认两波间隔约 12 刻，散射基础延时仍有 0 至 2 刻的随机浮动。单枚、分开的落点及不同射手分别计时。间隔填 0 可关闭错峰。设得过短时，第二波可能还在受伤保护期内。
@@ -121,15 +128,49 @@ EXAMPLE
     doc+="""
 ## 军械台配方 `recipes`
 
-`materials` 会替换整张材料清单。每份配方支持 1 至 6 种不同的物品，每种 1 至 64 个。只改产量时可省略材料。枪械固定产出一把，不填写 `count`。其余配方的 `count` 是每批产量，取 1 到下表上限的整数。两款蜘蛛的配方各自独立。
+### 改装核心与工作台
+
+普通工作台的合成配方为 `rf2:refit_core`，产出 `rf2_reticles:refit_core`。上、下两排各放铁锭、铜锭、铁锭，中间放红石粉、红石比较器、红石粉。要改图案或材料，用数据包覆盖 `data/rf2/recipes/refit_core.json`。游戏内使用核心升级一张 RF2 军械台，全体使用者共享这张台的入口。旧存档的未升级工作台需要安装核心，已经装在枪上的模块继续生效。
+
+### 改装材料与产量
+
+以下两条模块配方沿用原有 `ammo/` 配置键，实际只在已升级工作台的改装页制作。安装 JEI 后，可在独立的改装分类中查配方。
+
+- `ammo/trajectory_module` 默认用 2 个铜锭、1 个紫水晶碎片和 2 份红石粉制作 1 个弹道解算模块。它与引信分别保存在每把 Nano GL 上。配方可以独立改价，产量固定为 1。
+- `ammo/short_fuse` 默认一只需要铜锭、下界石英和红石粉各一份。改装页的「制作引信」读取当前军械台配方。每项材料请使用唯一的物品 ID。带有 NBT 或多个候选物品的材料无法在改装页结算。已装的零件按原物返还，调价不会补扣。
+- `refit/satchel_contact` 是改装页的一对一转换。生存模式每包固定消耗一个 `rf2_reticles:satchel`，另收石质压力板和红石粉各一份。覆盖 `materials` 时只写附加材料，不能把原包或成品作为附加材料。数量框可直接输入 1 至 16。「最大」同时检查可用原料、合并空间和扣料后能腾出的背包格。\n- 创造模式下，改装页的材料持有量显示为 ∞，服务端跳过耗材。枪械、配方和成品存放空间仍然检查。切换游戏模式后不能沿用旧的预览。
+- 以上三项每次的产量都固定为 1，省略 `count`。定时型的原制造配方 `ammo/satchel` 单独设置。确认前若物品、材料价格发生变化，需刷新预览，不能用旧报价结算。
+- 解算提示采用服务端的 `guns.nano_gl.speed`、TaCZ 全局弹速倍率、`field.nano_gl.rebound` 与实际引信时间。默认显示到首次可见碰撞，再画最多 4.4 格反弹方向。遇到第二次碰撞、遮挡或引信截止时提前结束。预测只看已加载地形，最远 96 格、最多 80 刻，不计算移动目标、随机散布或最终爆点。创造飞行时使用当前视点，已去掉额外的本地飞行速度。渲染帧与实际发射的时差仍会影响落点。
+- 同款武器按原版背包位置区分，预览用当前物品，确认时服务端复查格子与物品数据。选枪不会给武器添加识别标签，也没有增加服主必填项。
+- `field.nano_gl.bounce_ticks` 设定原装弹跳延时。改装后的刻数取原装乘 10/19 后四舍五入。从首次反弹起计时。后续反弹不重置，途中换枪不重算。两种引信直接或反弹后碰到可受爆炸伤害的活体目标都在接触处立即起爆。受保护的队友仍会挡回弹丸，友军保护按接触时的关系判断。调 `rebound` 会同时影响两种引信的反弹。直击模式不使用这只引信。
+- `field.satchel.damage` 与 `radius` 影响两种包体，`fuse_ticks` 仅用于定时型。接触型触发条件见世界配置的 `[satchel]` 分组。
+
+| 原装刻数 | 改装后刻数 | 20 TPS 下的改装后时长 |
+|---:|---:|---:|
+| 4 | 2 | 0.10 秒 |
+| 10 | 5 | 0.25 秒 |
+| 38 | 20 | 1.00 秒 |
+| 120 | 63 | 3.15 秒 |
+
+以下 JSON 仅演示改装相关覆盖。先把现用文件导入编辑器，逐项修改或合并字段，避免覆盖自己的其余配置。
+
+```json
+REFIT_EXAMPLE
+```
+
+
+`materials` 会替换整张材料清单。每份配方支持 1 至 6 种不同的物品，每种 1 至 64 个。只改产量时可省略材料。枪械与标为「固定」的改件产量为一件，不能填写 `count`。其余配方的 `count` 是每批产量，取 1 到下表上限的整数。两款蜘蛛的配方各自独立。
 
 | 配方 ID | 默认产量 | 产量上限 |
 |---|---:|---:|
 """
     for name,cap in schema['recipes'].items():
+        if name=='refit/satchel_contact':
+            doc+='| `refit/satchel_contact` | 1 | 固定 |\n'
+            continue
         result=read(DATA/'recipes'/(name+'.json'))['result']
         doc+=f"| `{name}` | {result.get('item',result).get('count',1)} | {cap if cap>1 else '固定'} |\n"
     out=ROOT/f'RF2-Armory-{version}-配置指南.md'
-    out.write_text(doc.replace('VERSION',version).replace('COMBAT_OPTIONS',reference()).replace('EXAMPLE',json.dumps(EXAMPLE,indent=2,ensure_ascii=False)),'utf8',newline='\n')
+    out.write_text(doc.replace('VERSION',version).replace('COMBAT_OPTIONS',reference()).replace('REFIT_EXAMPLE',json.dumps(REFIT_EXAMPLE,indent=2,ensure_ascii=False)).replace('EXAMPLE',json.dumps(EXAMPLE,indent=2,ensure_ascii=False)),'utf8',newline='\n')
     print(out.name)
 if __name__=='__main__':build()

@@ -59,7 +59,7 @@ def normalize(candidate, dest, date):
             info.external_attr=0x10 if name.endswith('/') else 0x20
             out.writestr(info,src.read(name),compress_type=ZIP_DEFLATED,compresslevel=9)
 
-def build(mc, tacz, javac, ysm=None, profile='1.20.1-forge-47.4.16', lint=False):
+def build(mc, tacz, javac, ysm=None, profile='1.20.1-forge-47.4.16', lint=False, jei=None):
     here = Path(__file__).resolve().parent
     root = here.parent
     metadata = json.loads((root/'RF2_Armory/assets/rf2/gunpack_info.json').read_text(encoding='utf8'))
@@ -94,6 +94,14 @@ def build(mc, tacz, javac, ysm=None, profile='1.20.1-forge-47.4.16', lint=False)
             raise SystemExit('Pass --ysm with the Yes Steve Model 2.5.2 jar to compile the optional model integration.')
         shutil.copyfile(ysm, out/'ysm.jar')
         cp.append(out/'ysm.jar')
+        # The plugin entry point is discovered only when JEI is present at runtime.
+        if jei is None:
+            jei=next((p for p in (tacz.parent/'jei.jar',*(mc/'versions').glob('*/mods/*jei-1.20.1-forge-15*.jar'))
+                      if p.is_file()),None)
+        if jei is None:
+            raise SystemExit('Pass --jei with the JEI 15.x Forge 1.20.1 jar to compile recipe lookup support.')
+        shutil.copyfile(jei,out/'jei.jar')
+        cp.append(out/'jei.jar')
         generated=out/'FieldTracks.java'
         bake(root,generated)
         spider=out/"SpiderMesh.java"
@@ -160,7 +168,8 @@ if __name__=='__main__':
     parser.add_argument('tacz',type=Path)
     parser.add_argument('--javac',default='javac')
     parser.add_argument('--ysm',type=Path)
+    parser.add_argument('--jei',type=Path)
     parser.add_argument('--profile',default='1.20.1-forge-47.4.16',help='Folder name in .minecraft/versions')
     parser.add_argument('--lint',action='store_true',help='Check source warnings with javac')
     args=parser.parse_args()
-    build(args.minecraft,args.tacz,args.javac,args.ysm,args.profile,args.lint)
+    build(args.minecraft,args.tacz,args.javac,args.ysm,args.profile,args.lint,args.jei)

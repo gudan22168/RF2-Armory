@@ -5,3 +5,5 @@
 *.bbmodel -diff
 # Keep the original Java line endings, including older CRLF files.
 *.java whitespace=cr-at-eol
+# JSON exported on Windows may use CRLF. Preserve it when checking whitespace.
+*.json whitespace=cr-at-eol

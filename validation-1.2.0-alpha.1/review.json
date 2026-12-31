@@ -1,0 +1,14 @@
+{
+  "page": "review",
+  "version": "1.2.0-alpha.1",
+  "html": "5591ed29ae71f8457fd6599d7c9235ba176aaff118467463c14ccd172cb297c1",
+  "sha256": "e082ae6f253ebd0b3452ddbaf4d41f5de4286935023e54ba63922ed5fecfcf7a",
+  "cases": [
+    "all pairs match unscaled game sizes, with slider and keyboard",
+    "native size and grayscale compare keep the true originals",
+    "extra views and full-size PNG download",
+    "40 locale captures load and all attached images can be reached",
+    "34 timing samples, distribution table and verified compressed CSV",
+    "workbench, language and metric views from 320 to 1440 pixels"
+  ]
+}
